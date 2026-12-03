@@ -33,8 +33,17 @@ export const publicService = {
         })),
       };
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.post('/public/verify-land', searchParams);
+    const khasra =
+      typeof searchParams === 'string'
+        ? searchParams
+        : searchParams?.khasraNumber || searchParams?.khasra || '';
+    const params = new URLSearchParams();
+    if (searchParams?.district) params.append('district', searchParams.district);
+    if (searchParams?.tehsil) params.append('tehsil', searchParams.tehsil);
+    if (searchParams?.village) params.append('village', searchParams.village);
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    const res = await apiClient.get(`/verify/${encodeURIComponent(khasra)}${qs}`);
+    return res?.data || res;
   },
 };
 

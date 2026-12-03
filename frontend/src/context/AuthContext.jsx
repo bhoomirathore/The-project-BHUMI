@@ -8,12 +8,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO(auth-mechanism): real mechanism (JWT/session) not yet decided in Architecture
-    const existing = authService.getCurrentUser();
-    if (existing) {
-      setUser(existing);
-    }
-    setLoading(false);
+    const initAuth = async () => {
+      const existing = authService.getCurrentUser();
+      if (existing) {
+        setUser(existing);
+        try {
+          const freshUser = await authService.getMe();
+          if (freshUser) setUser(freshUser);
+        } catch {
+          authService.logout();
+          setUser(null);
+        }
+      }
+      setLoading(false);
+    };
+    initAuth();
   }, []);
 
   const login = async (email, password) => {

@@ -8,16 +8,16 @@ export const applicationService = {
     if (isMockMode()) {
       return await mockStore.lookupBuyer(query, currentUserId);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(`/users/lookup?q=${encodeURIComponent(query)}`);
+    const res = await apiClient.get(`/citizen/buyers/lookup?q=${encodeURIComponent(query || '')}`);
+    const buyers = res?.data?.buyers || [];
+    return buyers[0] || null;
   },
 
   async getUserApplications(userId) {
     if (isMockMode()) {
       return await mockStore.getUserApplications(userId);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(`/applications?userId=${encodeURIComponent(userId)}`);
+    return [];
   },
 
   async getAllApplications(statusFilter) {

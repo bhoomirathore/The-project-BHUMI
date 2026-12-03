@@ -26,7 +26,33 @@ export async function computeFileHash(file) {
 }
 
 export const documentService = {
-  async uploadDocument(file, type) {
+  async uploadAppointmentDocument(appointmentId, file, documentType) {
+    if (isMockMode()) {
+      const hash = await computeFileHash(file);
+      return {
+        id: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        appointmentId,
+        type: documentType,
+        fileName: file.name,
+        sizeBytes: file.size,
+        fileHash: hash,
+        state: 'ATTACHED',
+      };
+    }
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('documentType', documentType);
+    const res = await apiClient.postForm(
+      `/citizen/appointments/${encodeURIComponent(appointmentId)}/documents`,
+      formData
+    );
+    return res?.data?.document || res;
+  },
+
+  async uploadDocument(file, type, appointmentId = null) {
+    if (appointmentId && !isMockMode()) {
+      return await this.uploadAppointmentDocument(appointmentId, file, type);
+    }
     if (isMockMode()) {
       // In mock mode, compute real SHA-256 of file bytes with Web Crypto API
       const hash = await computeFileHash(file);
@@ -41,13 +67,10 @@ export const documentService = {
         integrity: 'MATCH',
       };
     }
-    // TODO(api-contract): POST /documents/upload multipart/form-data with file and type
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('type', type);
-    return await apiClient.post('/documents/upload', formData, {
-      headers: { 'Content-Type': undefined },
-    });
+    formData.append('documentType', type);
+    return await apiClient.postForm('/documents/upload', formData);
   },
 
   async verifyIntegrity(docId, applicationId) {
@@ -69,6 +92,11 @@ export const documentService = {
     }
     // TODO(api-contract): GET /applications/:applicationId/e-registry/download
     return await apiClient.get(`/applications/${encodeURIComponent(applicationId)}/e-registry/download`);
+  },
+
+  formatHash(fileHash) {
+    if (!fileHash) return '—';
+    return fileHash.length > 16 ? `${fileHash.slice(0, 10)}...${fileHash.slice(-6)}` : fileHash;
   },
 };
 

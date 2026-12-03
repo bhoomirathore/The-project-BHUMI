@@ -13,42 +13,46 @@ export const appointmentService = {
     return getSROOfficesByDistrict(district);
   },
 
-  async bookAppointment(applicationId, { office, date, slot }) {
+  async bookAppointment(applicationId, { office, date, slot, ...rest }) {
     if (isMockMode()) {
       return await mockStore.bookAppointment(applicationId, { office, date, slot });
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.post(`/applications/${encodeURIComponent(applicationId)}/appointment`, {
+    const res = await apiClient.post('/citizen/appointments', {
+      propertyId: rest.propertyId || applicationId,
       office,
       date,
       slot,
+      ...rest,
     });
+    return res?.data?.appointment || res;
   },
 
   async createAppointment(data) {
     if (isMockMode()) {
       return await mockStore.createAppointment(data);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.post('/appointments', data);
+    const res = await apiClient.post('/citizen/appointments', data);
+    return res?.data?.appointment || res;
   },
 
   async getUserAppointments(userId) {
     if (isMockMode()) {
       return await mockStore.getUserAppointments(userId);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(`/appointments?userId=${encodeURIComponent(userId)}`);
+    const res = await apiClient.get('/citizen/appointments');
+    return res?.data?.appointments || [];
+  },
+
+  async getAppointmentById(appointmentId) {
+    if (isMockMode()) {
+      return null;
+    }
+    const res = await apiClient.get(`/citizen/appointments/${encodeURIComponent(appointmentId)}`);
+    return res?.data?.appointment || null;
   },
 
   async getSlotAvailability(office, date) {
-    if (isMockMode()) {
-      return mockStore.getSlotAvailability(office, date);
-    }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(
-      `/appointments/slots?office=${encodeURIComponent(office)}&date=${encodeURIComponent(date)}`
-    );
+    return mockStore.getSlotAvailability(office, date);
   },
 };
 

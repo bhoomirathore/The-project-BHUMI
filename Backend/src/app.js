@@ -133,10 +133,36 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
-// ── Future Routes (placeholders) ──────────────────────────────────────────────
-// app.use("/api/auth",       require("./routes/auth.routes"));
-// app.use("/api/citizen",    require("./routes/citizen.routes"));
-// app.use("/api/registrar",  require("./routes/registrar.routes"));
-// app.use("/api/hq",         require("./routes/hq.routes"));
+// ── API Routes ────────────────────────────────────────────────────────────────
+const authRoutes = require("./routes/auth.routes");
+const { errorHandler } = require("./middlewares/error.middleware");
+
+// Phase 1: Authentication & RBAC Routes
+app.use("/api/auth", authRoutes);
+
+// Phase 3: Citizen Portal Routes
+const citizenRoutes = require("./routes/citizen.routes");
+app.use("/api/citizen", citizenRoutes);
+
+// Phase 4: Registrar Portal Routes
+const registrarRoutes = require("./routes/registrar.routes");
+app.use("/api/registrar", registrarRoutes);
+
+// Phase 5: Payment Gateway Routes
+const paymentRoutes = require("./routes/payment.routes");
+app.use("/api/payments", paymentRoutes);
+
+// Phase 6: Blockchain Settlement & Public Verification Routes
+const blockchainRoutes = require("./routes/blockchain.routes");
+const publicRoutes = require("./routes/public.routes");
+app.use("/api/registry", blockchainRoutes);
+app.use("/api/verify", publicRoutes);
+
+// Phase 7: State Government HQ Portal Routes
+const hqRoutes = require("./routes/hq.routes");
+app.use("/api/hq", hqRoutes);
+
+// ── Global Error Handler ──────────────────────────────────────────────────────
+app.use(errorHandler);
 
 module.exports = app;

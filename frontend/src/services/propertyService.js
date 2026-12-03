@@ -8,16 +8,16 @@ export const propertyService = {
     if (isMockMode()) {
       return await mockStore.getUserProperties(userId);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(`/properties?userId=${encodeURIComponent(userId)}`);
+    const res = await apiClient.get('/citizen/properties');
+    return res?.data?.properties || [];
   },
 
   async getPropertyById(propertyId) {
     if (isMockMode()) {
       return await mockStore.getPropertyById(propertyId);
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get(`/properties/${encodeURIComponent(propertyId)}`);
+    const properties = await this.getUserProperties();
+    return properties.find((p) => p.propertyId === propertyId) || null;
   },
 };
 
