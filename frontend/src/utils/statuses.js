@@ -148,3 +148,28 @@ export function getPaymentStatusMeta(status) {
       return { label: 'Payment Initiated', variant: 'warning' };
   }
 }
+
+export const STAGE_STATES = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  DONE: 'DONE',
+  RETURNED: 'RETURNED',
+};
+
+export const WORKFLOW_STAGES = [
+  { number: 1, key: 'submitted', label: 'Submitted' },
+  { number: 2, key: 'identity_docs', label: 'Identity & Document Verification' },
+  { number: 3, key: 'biometrics_signatures', label: 'Biometrics & Signatures' },
+  { number: 4, key: 'registry_draft', label: 'Registry Document (Draft)' },
+  { number: 5, key: 'payment_simulated', label: 'Payment (Simulated)' },
+  { number: 6, key: 'final_approval', label: 'Final Review & Approval' },
+  { number: 7, key: 'blockchain_completion', label: 'Blockchain Sync & Completion' },
+];
+
+export function mapStageToOverallStatus(stageNumber, { approved = false, syncing = false, completed = false } = {}) {
+  if (completed) return APPLICATION_STATUSES.COMPLETED;
+  if (syncing) return APPLICATION_STATUSES.PROCESSING;
+  if (approved || stageNumber === 7) return APPLICATION_STATUSES.APPROVED;
+  if (stageNumber >= 2 && stageNumber <= 6) return APPLICATION_STATUSES.UNDER_VERIFICATION;
+  return APPLICATION_STATUSES.SUBMITTED;
+}

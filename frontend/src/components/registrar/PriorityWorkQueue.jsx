@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import EmptyState from '@/components/common/EmptyState';
 import TransactionStatusPill from '@/components/TransactionStatusPill';
-import { getApplicationStatusMeta } from '@/utils/statuses';
+import { WORKFLOW_STAGES, getApplicationStatusMeta } from '@/utils/statuses';
 
 function ageStr(dateStr) {
   if (!dateStr) return '';
@@ -64,6 +64,17 @@ function PriorityWorkQueue({
     const list = applications.filter((app) => {
       if (!app) return false;
       if (!stageFilter) return true;
+      if (stageFilter.startsWith('STAGE_')) {
+        const targetStage = Number(stageFilter.replace('STAGE_', ''));
+        if (
+          app.applicationStatus === 'FAILED' ||
+          app.applicationStatus === 'REJECTED' ||
+          app.applicationStatus === 'RESUBMISSION'
+        ) {
+          return false;
+        }
+        return app.currentStage === targetStage;
+      }
       if (stageFilter === 'FAILED') {
         return app.applicationStatus === 'FAILED' || app.blockchainStatus === 'SYNC_FAILED';
       }
@@ -86,6 +97,16 @@ function PriorityWorkQueue({
     });
   }, [applications, stageFilter]);
 
+  const filterLabel = useMemo(() => {
+    if (!stageFilter) return null;
+    if (stageFilter.startsWith('STAGE_')) {
+      const n = Number(stageFilter.replace('STAGE_', ''));
+      const s = WORKFLOW_STAGES.find((st) => st.number === n);
+      return s ? `${s.number}. ${s.label}` : stageFilter;
+    }
+    return getApplicationStatusMeta(stageFilter).label;
+  }, [stageFilter]);
+
   if (loading) {
     return (
       <Card>
@@ -100,8 +121,6 @@ function PriorityWorkQueue({
       </Card>
     );
   }
-
-  const filterLabel = stageFilter ? getApplicationStatusMeta(stageFilter).label : null;
 
   return (
     <Card>

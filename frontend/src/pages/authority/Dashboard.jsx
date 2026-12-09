@@ -27,17 +27,13 @@ import StatusDonut from '@/components/registrar/StatusDonut';
 import PipelineFunnel from '@/components/registrar/PipelineFunnel';
 import KeyFigures from '@/components/registrar/KeyFigures';
 import ParcelMapPreviewCard from '@/components/registrar/ParcelMapPreviewCard';
-import { APPLICATION_STATUSES, getApplicationStatusMeta } from '@/utils/statuses';
+import {
+  APPLICATION_STATUSES,
+  WORKFLOW_STAGES,
+  getApplicationStatusMeta,
+} from '@/utils/statuses';
 import { REGISTRAR_OFFICE_NAME } from '@/api/mock/mockData';
 import { cn } from '@/lib/utils';
-
-const MAIN_PIPELINE = [
-  APPLICATION_STATUSES.SUBMITTED,
-  APPLICATION_STATUSES.UNDER_VERIFICATION,
-  APPLICATION_STATUSES.APPROVED,
-  APPLICATION_STATUSES.PROCESSING,
-  APPLICATION_STATUSES.COMPLETED,
-];
 
 const EXCEPTION_STATUSES = [
   APPLICATION_STATUSES.REJECTED,
@@ -78,15 +74,23 @@ export default function Dashboard() {
   const todayYmd = getTodayYmd();
 
   // Single-source-of-truth metric derivations
-  const stageCounts = useMemo(() => {
-    const counts = {};
-    for (const s of Object.values(APPLICATION_STATUSES)) counts[s] = 0;
+  const { stageCounts, exceptionCounts } = useMemo(() => {
+    const sCounts = {};
+    for (const s of WORKFLOW_STAGES) sCounts[s.number] = 0;
+    const eCounts = {
+      [APPLICATION_STATUSES.REJECTED]: 0,
+      [APPLICATION_STATUSES.RESUBMISSION]: 0,
+      [APPLICATION_STATUSES.FAILED]: 0,
+    };
     for (const a of applications) {
-      if (a?.applicationStatus && counts[a.applicationStatus] !== undefined) {
-        counts[a.applicationStatus] += 1;
+      if (!a) continue;
+      if (eCounts[a.applicationStatus] !== undefined) {
+        eCounts[a.applicationStatus] += 1;
+      } else if (a.currentStage && sCounts[a.currentStage] !== undefined) {
+        sCounts[a.currentStage] += 1;
       }
     }
-    return counts;
+    return { stageCounts: sCounts, exceptionCounts: eCounts };
   }, [applications]);
 
   const needingAttention = useMemo(
@@ -100,11 +104,23 @@ export default function Dashboard() {
     [applications]
   );
 
-  const pendingReviews =
-    (stageCounts[APPLICATION_STATUSES.SUBMITTED] || 0) +
-    (stageCounts[APPLICATION_STATUSES.UNDER_VERIFICATION] || 0);
+  const pendingReviews = useMemo(
+    () =>
+      applications.filter(
+        (a) =>
+          a.applicationStatus === APPLICATION_STATUSES.SUBMITTED ||
+          a.applicationStatus === APPLICATION_STATUSES.UNDER_VERIFICATION
+      ).length,
+    [applications]
+  );
 
-  const completedCount = stageCounts[APPLICATION_STATUSES.COMPLETED] || 0;
+  const completedCount = useMemo(
+    () =>
+      applications.filter(
+        (a) => a.applicationStatus === APPLICATION_STATUSES.COMPLETED
+      ).length,
+    [applications]
+  );
 
   const { todayAppointments, upcomingAppointments } = useMemo(() => {
     let today = 0;
@@ -132,22 +148,26 @@ export default function Dashboard() {
   };
 
   const headerDescription = (
-    <div className="space-y-1">
-      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <span className="block space-y-1">
+      <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <span>{REGISTRAR_OFFICE_NAME}</span>
         <span aria-hidden>·</span>
         <span>{todayStr}</span>
         <span aria-hidden>·</span>
         {needingAttention > 0 ? (
-          <Badge variant="error">Ledger: {needingAttention} retry needed</Badge>
+          <span className="inline-flex items-center rounded-full border border-destructive/30 bg-destructive/15 px-2.5 py-0.5 text-xs font-semibold text-destructive">
+            Ledger: {needingAttention} retry needed
+          </span>
         ) : (
-          <Badge variant="success">Ledger: synced</Badge>
+          <span className="inline-flex items-center rounded-full border border-success/30 bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success-foreground">
+            Ledger: synced
+          </span>
         )}
-      </div>
-      <p className="text-xs text-muted-foreground">
+      </span>
+      <span className="block text-xs text-muted-foreground">
         Review submitted applications → approve or reject → system records ownership on the blockchain.
-      </p>
-    </div>
+      </span>
+    </span>
   );
 
   const headerActions = (
@@ -232,28 +252,30 @@ export default function Dashboard() {
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
-            {/* Interactive Status Pipeline */}
+            {/* Interactive 7-Stage Pipeline */}
             <Card>
               <CardContent className="flex flex-col gap-3 p-4">
-                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Application workflow stages">
-                  {MAIN_PIPELINE.map((stage, idx) => {
-                    const meta = getApplicationStatusMeta(stage);
-                    const count = stageCounts[stage] || 0;
-                    const active = stageFilter === stage;
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="7-stage workflow pipeline">
+                  {WORKFLOW_STAGES.map((stage, idx) => {
+                    const filterKey = `STAGE_${stage.number}`;
+                    const count = stageCounts[stage.number] || 0;
+                    const active = stageFilter === filterKey;
                     return (
-                      <React.Fragment key={stage}>
+                      <React.Fragment key={stage.key}>
                         <button
                           type="button"
                           aria-pressed={active}
-                          onClick={() => toggleStage(stage)}
+                          onClick={() => toggleStage(filterKey)}
                           className={cn(
-                            'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                            'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
                             active
                               ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                               : 'bg-background/50 text-foreground hover:bg-accent'
                           )}
                         >
-                          <span>{meta.label}</span>
+                          <span>
+                            {stage.number}. {stage.label}
+                          </span>
                           <span
                             className={cn(
                               'rounded-full px-1.5 py-0.5 font-mono text-[11px] font-bold',
@@ -263,7 +285,7 @@ export default function Dashboard() {
                             {count}
                           </span>
                         </button>
-                        {idx < MAIN_PIPELINE.length - 1 && (
+                        {idx < WORKFLOW_STAGES.length - 1 && (
                           <ChevronRight
                             className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                             aria-hidden="true"
@@ -279,16 +301,16 @@ export default function Dashboard() {
                   <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                     Exceptions:
                   </span>
-                  {EXCEPTION_STATUSES.map((stage) => {
-                    const meta = getApplicationStatusMeta(stage);
-                    const count = stageCounts[stage] || 0;
-                    const active = stageFilter === stage;
+                  {EXCEPTION_STATUSES.map((status) => {
+                    const meta = getApplicationStatusMeta(status);
+                    const count = exceptionCounts[status] || 0;
+                    const active = stageFilter === status;
                     return (
                       <button
-                        key={stage}
+                        key={status}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => toggleStage(stage)}
+                        onClick={() => toggleStage(status)}
                         className={cn(
                           'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
                           active
