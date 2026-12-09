@@ -16,7 +16,7 @@ function TrendChart({ data = [] }) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold">
-          Registration &amp; Mutation Trends (6 months)
+          Application &amp; Approval Activity
         </CardTitle>
       </CardHeader>
       <CardContent>

@@ -1,32 +1,57 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
   CalendarCheck,
   CheckCircle2,
+  ChevronRight,
   Clock,
-  FileStack,
 } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
 import PageHeader from '@/components/common/PageHeader';
 import StatCard from '@/components/common/StatCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import applicationService from '../../services/applicationService';
 import transactionService from '../../services/transactionService';
-import { trendData } from './dashboardMock';
+import { buildTrendData } from './dashboardMock';
 import LiveClock from '@/components/registrar/LiveClock';
 import PriorityWorkQueue from '@/components/registrar/PriorityWorkQueue';
 import AppointmentsTimeline from '@/components/registrar/AppointmentsTimeline';
-import LedgerActivityFeed from '@/components/registrar/LedgerActivityFeed';
 import RecentActivityFeed from '@/components/registrar/RecentActivityFeed';
 import TrendChart from '@/components/registrar/TrendChart';
 import StatusDonut from '@/components/registrar/StatusDonut';
 import PipelineFunnel from '@/components/registrar/PipelineFunnel';
 import KeyFigures from '@/components/registrar/KeyFigures';
 import ParcelMapPreviewCard from '@/components/registrar/ParcelMapPreviewCard';
+import { APPLICATION_STATUSES, getApplicationStatusMeta } from '@/utils/statuses';
+import { REGISTRAR_OFFICE_NAME } from '@/api/mock/mockData';
+import { cn } from '@/lib/utils';
+
+const MAIN_PIPELINE = [
+  APPLICATION_STATUSES.SUBMITTED,
+  APPLICATION_STATUSES.UNDER_VERIFICATION,
+  APPLICATION_STATUSES.APPROVED,
+  APPLICATION_STATUSES.PROCESSING,
+  APPLICATION_STATUSES.COMPLETED,
+];
+
+const EXCEPTION_STATUSES = [
+  APPLICATION_STATUSES.REJECTED,
+  APPLICATION_STATUSES.RESUBMISSION,
+  APPLICATION_STATUSES.FAILED,
+];
+
+function getTodayYmd() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -35,48 +60,65 @@ export default function Dashboard() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [txLoading, setTxLoading] = useState(true);
+  const [stageFilter, setStageFilter] = useState(null);
 
   useEffect(() => {
     applicationService
       .getAllApplications()
-      .then(setApplications)
+      .then((list) => setApplications(Array.isArray(list) ? list : []))
       .catch(console.error)
       .finally(() => setLoading(false));
     transactionService
       .getAllTransactions()
-      .then(setTransactions)
+      .then((list) => setTransactions(Array.isArray(list) ? list : []))
       .catch(console.error)
       .finally(() => setTxLoading(false));
   }, []);
 
-  // Metric derivations
-  const pendingReviews = applications.filter(
-    (a) => a.applicationStatus === 'UNDER_VERIFICATION'
-  ).length;
-  const completedThisMonth = applications.filter(
-    (a) => a.applicationStatus === 'COMPLETED'
-  ).length;
-  const needingAttention = applications.filter(
-    (a) =>
-      a.applicationStatus === 'FAILED' ||
-      a.blockchainStatus === 'FAILED' ||
-      a.blockchainStatus === 'SYNC_FAILED'
-  ).length;
-  const scheduledAppointments = applications.filter((a) => a.appointment).length;
+  const todayYmd = getTodayYmd();
 
-  // Trend hint for "Completed This Month"
-  const lastTwo = trendData.slice(-2);
-  const completedTrend =
-    lastTwo.length === 2
-      ? (() => {
-          const pct = Math.round(
-            ((lastTwo[1].registrations - lastTwo[0].registrations) /
-              lastTwo[0].registrations) *
-              100
-          );
-          return pct >= 0 ? `+${pct}% vs last month` : `${pct}% vs last month`;
-        })()
-      : null;
+  // Single-source-of-truth metric derivations
+  const stageCounts = useMemo(() => {
+    const counts = {};
+    for (const s of Object.values(APPLICATION_STATUSES)) counts[s] = 0;
+    for (const a of applications) {
+      if (a?.applicationStatus && counts[a.applicationStatus] !== undefined) {
+        counts[a.applicationStatus] += 1;
+      }
+    }
+    return counts;
+  }, [applications]);
+
+  const needingAttention = useMemo(
+    () =>
+      applications.filter(
+        (a) =>
+          a.applicationStatus === APPLICATION_STATUSES.FAILED ||
+          a.blockchainStatus === 'FAILED' ||
+          a.blockchainStatus === 'SYNC_FAILED'
+      ).length,
+    [applications]
+  );
+
+  const pendingReviews =
+    (stageCounts[APPLICATION_STATUSES.SUBMITTED] || 0) +
+    (stageCounts[APPLICATION_STATUSES.UNDER_VERIFICATION] || 0);
+
+  const completedCount = stageCounts[APPLICATION_STATUSES.COMPLETED] || 0;
+
+  const { todayAppointments, upcomingAppointments } = useMemo(() => {
+    let today = 0;
+    let upcoming = 0;
+    for (const a of applications) {
+      const date = a?.appointment?.date;
+      if (!date) continue;
+      if (date === todayYmd) today += 1;
+      else if (date > todayYmd) upcoming += 1;
+    }
+    return { todayAppointments: today, upcomingAppointments: upcoming };
+  }, [applications, todayYmd]);
+
+  const trendData = useMemo(() => buildTrendData(applications), [applications]);
 
   const todayStr = new Date().toLocaleDateString('en-IN', {
     weekday: 'long',
@@ -85,17 +127,26 @@ export default function Dashboard() {
     day: 'numeric',
   });
 
+  const toggleStage = (stage) => {
+    setStageFilter((prev) => (prev === stage ? null : stage));
+  };
+
   const headerDescription = (
-    <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-      <span>Sub-Registrar Office, Sadar</span>
-      <span aria-hidden>·</span>
-      <span>{todayStr}</span>
-      <span aria-hidden>·</span>
-      {needingAttention > 0 ? (
-        <Badge variant="error">Ledger: {needingAttention} need attention</Badge>
-      ) : (
-        <Badge variant="success">Ledger: synced</Badge>
-      )}
+    <div className="space-y-1">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <span>{REGISTRAR_OFFICE_NAME}</span>
+        <span aria-hidden>·</span>
+        <span>{todayStr}</span>
+        <span aria-hidden>·</span>
+        {needingAttention > 0 ? (
+          <Badge variant="error">Ledger: {needingAttention} retry needed</Badge>
+        ) : (
+          <Badge variant="success">Ledger: synced</Badge>
+        )}
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Review submitted applications → approve or reject → system records ownership on the blockchain.
+      </p>
     </div>
   );
 
@@ -106,7 +157,7 @@ export default function Dashboard() {
       onClick={() => navigate('/authority/applications')}
     >
       Open Application Queue
-      <ArrowRight className="ml-2 h-4 w-4" />
+      <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
     </Button>
   );
 
@@ -127,16 +178,20 @@ export default function Dashboard() {
           actions={headerActions}
         />
 
-        {/* KPI Row */}
+        {/* KPI Row — every count computed directly from applications */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Needing Attention"
             value={needingAttention}
             icon={AlertTriangle}
             tone="warning"
-            hint="Failed or sync retry needed"
+            hint={
+              needingAttention > 0
+                ? 'Failed blockchain sync — retry needed'
+                : 'No failed syncs'
+            }
             loading={loading}
-            onClick={() => navigate('/authority/applications')}
+            onClick={() => setStageFilter(APPLICATION_STATUSES.FAILED)}
             delay={0}
           />
           <StatCard
@@ -144,56 +199,125 @@ export default function Dashboard() {
             value={pendingReviews}
             icon={Clock}
             tone="info"
-            hint="Awaiting officer audit"
+            hint="Submitted & under verification"
             loading={loading}
-            onClick={() => navigate('/authority/applications')}
+            onClick={() => setStageFilter(APPLICATION_STATUSES.UNDER_VERIFICATION)}
             delay={1}
           />
           <StatCard
-            label="Completed This Month"
-            value={completedThisMonth}
+            label="Completed"
+            value={completedCount}
             icon={CheckCircle2}
             tone="success"
-            hint={completedTrend ?? 'All time completions'}
+            hint="Recorded on blockchain"
             loading={loading}
+            onClick={() => setStageFilter(APPLICATION_STATUSES.COMPLETED)}
             delay={2}
           />
           <StatCard
-            label="Scheduled Appointments"
-            value={scheduledAppointments}
+            label="Today's Appointments"
+            value={todayAppointments}
             icon={CalendarCheck}
             tone="primary"
-            hint="Upcoming appointments"
+            hint={`${upcomingAppointments} upcoming`}
             loading={loading}
             delay={3}
           />
         </div>
 
-        {/* Tabbed content */}
         <Tabs defaultValue="overview">
           <TabsList className="mb-4">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="overview">
+          <TabsContent value="overview" className="space-y-6">
+            {/* Interactive Status Pipeline */}
+            <Card>
+              <CardContent className="flex flex-col gap-3 p-4">
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Application workflow stages">
+                  {MAIN_PIPELINE.map((stage, idx) => {
+                    const meta = getApplicationStatusMeta(stage);
+                    const count = stageCounts[stage] || 0;
+                    const active = stageFilter === stage;
+                    return (
+                      <React.Fragment key={stage}>
+                        <button
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => toggleStage(stage)}
+                          className={cn(
+                            'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                            active
+                              ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                              : 'bg-background/50 text-foreground hover:bg-accent'
+                          )}
+                        >
+                          <span>{meta.label}</span>
+                          <span
+                            className={cn(
+                              'rounded-full px-1.5 py-0.5 font-mono text-[11px] font-bold',
+                              active ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-muted text-foreground'
+                            )}
+                          >
+                            {count}
+                          </span>
+                        </button>
+                        {idx < MAIN_PIPELINE.length - 1 && (
+                          <ChevronRight
+                            className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+
+                {/* Exception / side row */}
+                <div className="flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Exceptions:
+                  </span>
+                  {EXCEPTION_STATUSES.map((stage) => {
+                    const meta = getApplicationStatusMeta(stage);
+                    const count = stageCounts[stage] || 0;
+                    const active = stageFilter === stage;
+                    return (
+                      <button
+                        key={stage}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleStage(stage)}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+                          active
+                            ? 'border-destructive bg-destructive text-destructive-foreground'
+                            : 'bg-background/40 text-muted-foreground hover:text-foreground'
+                        )}
+                      >
+                        <span>{meta.label}</span>
+                        <span className="font-mono font-bold">{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr] lg:gap-8">
-              {/* Left: Priority Work Queue */}
               <PriorityWorkQueue
                 applications={applications}
                 loading={loading}
                 navigate={navigate}
+                stageFilter={stageFilter}
+                onClearFilter={() => setStageFilter(null)}
               />
-              {/* Right column: stack of cards */}
               <div className="flex flex-col gap-6">
                 <ParcelMapPreviewCard />
                 <AppointmentsTimeline
                   applications={applications}
                   loading={loading}
-                />
-                <LedgerActivityFeed
-                  transactions={transactions}
-                  loading={txLoading}
                 />
                 <RecentActivityFeed
                   applications={applications}
