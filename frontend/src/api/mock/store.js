@@ -745,16 +745,16 @@ class MockStore {
     await delay();
     const app = this.applications.find((a) => a.id === applicationId);
     if (!app) throw new Error('Application not found');
+    if (!reason || !String(reason).trim()) {
+      throw new Error('A rejection reason is required.');
+    }
 
     app.applicationStatus = APPLICATION_STATUSES.REJECTED;
     app.rejectionReason = reason;
-    app.rejectionComments = comments;
+    app.rejectionComments = comments || '';
 
-    // Reset property status to Active
     const prop = this.properties.find((p) => p.propertyId === app.propertyId);
-    if (prop) {
-      prop.status = 'Active';
-    }
+    if (prop) prop.status = 'Active';
 
     return deepClone(app);
   }
@@ -763,46 +763,277 @@ class MockStore {
     await delay();
     const app = this.applications.find((a) => a.id === applicationId);
     if (!app) throw new Error('Application not found');
+    if (!remarks || !String(remarks).trim()) {
+      throw new Error('A reason is required to request resubmission.');
+    }
 
     app.applicationStatus = APPLICATION_STATUSES.RESUBMISSION;
+    app.resubmissionReason = remarks;
     app.resubmissionRemarks = remarks;
 
     return deepClone(app);
   }
 
-  // --- RETRY TRANSACTION ---
-  async retryTransaction(applicationId) {
-    await delay();
+  // --- 7-STAGE WORKFLOW ENFORCEMENT ---
+  _ensureStageMap(app) {
+    if (!app.stageStates) {
+      app.stageStates = {};
+      for (let s = 1; s <= 7; s++) {
+        app.stageStates[s] = s < (app.currentStage || 1) ? 'DONE' : s === (app.currentStage || 1) ? 'IN_PROGRESS' : 'NOT_STARTED';
+      }
+    }
+  }
+
+  async advanceFromSubmitted(applicationId) {
+    await delay(150);
     const app = this.applications.find((a) => a.id === applicationId);
     if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 1) throw new Error('Application is not at Stage 1.');
+    this._ensureStageMap(app);
+    app.stageStates[1] = 'DONE';
+    app.stageStates[2] = 'IN_PROGRESS';
+    app.currentStage = 2;
+    app.applicationStatus = APPLICATION_STATUSES.UNDER_VERIFICATION;
+    return deepClone(app);
+  }
 
+  async markDocumentOpened(applicationId, docId) {
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    const doc = (app.documents || []).find((d) => d.docId === docId);
+    if (doc) doc.opened = true;
+    return deepClone(app);
+  }
+
+  async reviewDocument(applicationId, docId, status, note = '') {
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    const doc = (app.documents || []).find((d) => d.docId === docId);
+    if (!doc) throw new Error('Document not found');
+    if (status === 'OK' && !doc.opened) {
+      throw new Error('You must open and preview this document before marking it OK.');
+    }
+    doc.reviewStatus = status; // 'OK' | 'PROBLEM'
+    doc.reviewNote = note;
+    return deepClone(app);
+  }
+
+  async setIdentityVerified(applicationId, verified) {
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    app.identityVerified = Boolean(verified);
+    return deepClone(app);
+  }
+
+  async completeStage2(applicationId) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 2) throw new Error('Application is not at Stage 2.');
+    const docs = app.documents || [];
+    if (!docs.every((d) => d.opened && d.reviewStatus === 'OK')) {
+      throw new Error('All uploaded documents must be opened and marked OK.');
+    }
+    if (!app.identityVerified) {
+      throw new Error('Identity verification checkbox must be confirmed.');
+    }
+    this._ensureStageMap(app);
+    app.stageStates[2] = 'DONE';
+    app.stageStates[3] = 'IN_PROGRESS';
+    app.currentStage = 3;
+    app.applicationStatus = APPLICATION_STATUSES.UNDER_VERIFICATION;
+    return deepClone(app);
+  }
+
+  async updateBiometrics(applicationId, patch) {
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    app.biometrics = { ...(app.biometrics || {}), ...patch };
+    if (app.draftDocument) {
+      app.draftDocument.stale = true;
+    }
+    return deepClone(app);
+  }
+
+  async completeStage3(applicationId) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 3) throw new Error('Application is not at Stage 3.');
+    const b = app.biometrics || {};
+    const required = [
+      'buyerPhoto',
+      'sellerPhoto',
+      'buyerSignature',
+      'sellerSignature',
+      'witness1Signature',
+      'witness2Signature',
+    ];
+    if (required.some((k) => !b[k])) {
+      throw new Error('Buyer & seller photos and all 4 signatures are required.');
+    }
+    this._ensureStageMap(app);
+    app.stageStates[3] = 'DONE';
+    app.stageStates[4] = 'IN_PROGRESS';
+    app.currentStage = 4;
+    app.applicationStatus = APPLICATION_STATUSES.UNDER_VERIFICATION;
+    return deepClone(app);
+  }
+
+  async saveDraftDocument(applicationId, { sha256, blobUrl }) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    app.draftDocument = {
+      status: 'DRAFT',
+      sha256,
+      blobUrl,
+      stale: false,
+      generatedAt: new Date().toISOString(),
+    };
+    return deepClone(app);
+  }
+
+  async completeStage4(applicationId) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 4) throw new Error('Application is not at Stage 4.');
+    if (!app.draftDocument || app.draftDocument.stale) {
+      throw new Error('Generate an up-to-date draft registry PDF before continuing.');
+    }
+    this._ensureStageMap(app);
+    app.stageStates[4] = 'DONE';
+    app.stageStates[5] = 'IN_PROGRESS';
+    app.currentStage = 5;
+    app.applicationStatus = APPLICATION_STATUSES.UNDER_VERIFICATION;
+    return deepClone(app);
+  }
+
+  async simulateCitizenPayment(applicationId) {
+    await delay(250);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    app.paymentStatus = 'PAID';
+    return deepClone(app);
+  }
+
+  async completeStage5(applicationId) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 5) throw new Error('Application is not at Stage 5.');
+    if (app.paymentStatus !== 'PAID' && app.paymentStatus !== 'SUCCESSFUL') {
+      throw new Error('Demo payment must be PAID before advancing to Final Review.');
+    }
+    this._ensureStageMap(app);
+    app.stageStates[5] = 'DONE';
+    app.stageStates[6] = 'IN_PROGRESS';
+    app.currentStage = 6;
+    app.applicationStatus = APPLICATION_STATUSES.UNDER_VERIFICATION;
+    return deepClone(app);
+  }
+
+  async approveStage6(applicationId) {
+    await delay(200);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 6) throw new Error('Application is not at Stage 6.');
+    const docsOk = (app.documents || []).every((d) => d.opened && d.reviewStatus === 'OK');
+    if (!docsOk || !app.identityVerified) {
+      throw new Error('Stage 2 identity & document verification is incomplete.');
+    }
+    const b = app.biometrics || {};
+    if (!b.buyerPhoto || !b.sellerPhoto || !b.buyerSignature || !b.sellerSignature || !b.witness1Signature || !b.witness2Signature) {
+      throw new Error('Stage 3 biometrics & signatures are incomplete.');
+    }
+    if (!app.draftDocument || app.draftDocument.stale) {
+      throw new Error('Stage 4 draft registry document is missing or stale.');
+    }
+    if (app.paymentStatus !== 'PAID' && app.paymentStatus !== 'SUCCESSFUL') {
+      throw new Error('Stage 5 payment is still pending.');
+    }
+
+    this._ensureStageMap(app);
+    app.stageStates[6] = 'DONE';
+    app.stageStates[7] = 'IN_PROGRESS';
+    app.currentStage = 7;
+    app.applicationStatus = APPLICATION_STATUSES.APPROVED;
+    app.approvedAt = new Date().toISOString();
+    return deepClone(app);
+  }
+
+  async runStage7Sync(applicationId, { simulateFailure = false } = {}) {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (app.currentStage !== 7) throw new Error('Application is not at Stage 7.');
+
+    this._ensureStageMap(app);
     app.applicationStatus = APPLICATION_STATUSES.PROCESSING;
-    app.blockchainStatus = BLOCKCHAIN_STATUSES.SUBMITTED;
+    app.blockchainStatus = BLOCKCHAIN_STATUSES.PENDING;
     app.blockchainError = null;
+    app.txHash =
+      app.txHash ||
+      `0x${Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('')}`;
 
     setTimeout(() => {
-      app.blockchainStatus = BLOCKCHAIN_STATUSES.PENDING;
+      if (simulateFailure) {
+        app.blockchainStatus = BLOCKCHAIN_STATUSES.SYNC_FAILED;
+        app.applicationStatus = APPLICATION_STATUSES.FAILED;
+        app.blockchainError =
+          'Simulated ledger sync timeout. Click Retry blockchain sync to recover.';
+        return;
+      }
+      app.blockchainStatus = BLOCKCHAIN_STATUSES.CONFIRMED;
+      setTimeout(() => {
+        app.blockchainStatus = BLOCKCHAIN_STATUSES.SYNCED;
+        app.applicationStatus = APPLICATION_STATUSES.COMPLETED;
+        app.completedAt = new Date().toISOString();
+        app.stageStates[7] = 'DONE';
+        app.hasERegistry = true;
+        app.registryNumber = `REG/2026/${app.id.replace('APP-2026-', '')}`;
+        if (app.draftDocument) {
+          app.draftDocument.status = 'FINAL';
+        }
+        const prop = this.properties.find((p) => p.propertyId === app.propertyId);
+        if (prop) {
+          prop.status = 'Active';
+          prop.ownerId = app.buyerId;
+          prop.ownerName = app.buyerName;
+        }
+      }, 1200);
     }, 1200);
 
-    setTimeout(() => {
-      app.blockchainStatus = BLOCKCHAIN_STATUSES.CONFIRMED;
-    }, 2800);
-
-    setTimeout(() => {
-      app.blockchainStatus = BLOCKCHAIN_STATUSES.SYNCED;
-      app.applicationStatus = APPLICATION_STATUSES.COMPLETED;
-      app.hasERegistry = true;
-      app.registryNumber = `REG/2026/${app.id.replace('APP-2026-', '')}`;
-
-      const prop = this.properties.find((p) => p.propertyId === app.propertyId);
-      if (prop) {
-        prop.status = 'Active';
-        prop.ownerId = app.buyerId;
-        prop.ownerName = app.buyerName;
-      }
-    }, 4500);
-
     return deepClone(app);
+  }
+
+  async returnToStage(applicationId, targetStage, reason = '') {
+    await delay(150);
+    const app = this.applications.find((a) => a.id === applicationId);
+    if (!app) throw new Error('Application not found');
+    if (targetStage < 1 || targetStage >= app.currentStage) {
+      throw new Error('Can only return to an earlier stage.');
+    }
+    this._ensureStageMap(app);
+    for (let s = 1; s <= 7; s++) {
+      if (s < targetStage) app.stageStates[s] = 'DONE';
+      else if (s === targetStage) app.stageStates[s] = 'IN_PROGRESS';
+      else if (s <= app.currentStage) app.stageStates[s] = 'RETURNED';
+      else app.stageStates[s] = 'NOT_STARTED';
+    }
+    app.currentStage = targetStage;
+    app.applicationStatus =
+      targetStage === 1
+        ? APPLICATION_STATUSES.SUBMITTED
+        : APPLICATION_STATUSES.UNDER_VERIFICATION;
+    app.lastReturnReason = reason || `Returned to Stage ${targetStage}`;
+    return deepClone(app);
+  }
+
+  // --- RETRY TRANSACTION ---
+  async retryTransaction(applicationId) {
+    return this.runStage7Sync(applicationId, { simulateFailure: false });
   }
 }
 

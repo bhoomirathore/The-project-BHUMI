@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
+import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 
 import LandingPage from './pages/LandingPage';
 import PublicVerify from './pages/PublicVerify';
@@ -131,49 +132,61 @@ export default function App() {
           <Route
             path="/authority/dashboard"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityDashboard />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityDashboard />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
           <Route
             path="/authority/applications"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityApplicationQueue />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityApplicationQueue />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
           <Route
             path="/authority/applications/:id"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityVerification />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityVerification />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
           <Route
             path="/authority/ekyc"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityEKYC />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityEKYC />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
           <Route
             path="/authority/registry"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityRegistry />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityRegistry />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
           <Route
             path="/authority/map"
             element={
-              <ProtectedRoute allowedRoles={['REGISTRAR']}>
-                <AuthorityParcelMap />
-              </ProtectedRoute>
+              <RouteErrorBoundary>
+                <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                  <AuthorityParcelMap />
+                </ProtectedRoute>
+              </RouteErrorBoundary>
             }
           />
 
