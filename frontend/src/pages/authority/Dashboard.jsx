@@ -26,6 +26,7 @@ import TrendChart from '@/components/registrar/TrendChart';
 import StatusDonut from '@/components/registrar/StatusDonut';
 import PipelineFunnel from '@/components/registrar/PipelineFunnel';
 import KeyFigures from '@/components/registrar/KeyFigures';
+import ParcelMapPreviewCard from '@/components/registrar/ParcelMapPreviewCard';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -183,8 +184,9 @@ export default function Dashboard() {
                 loading={loading}
                 navigate={navigate}
               />
-              {/* Right column: stack of 3 cards */}
+              {/* Right column: stack of cards */}
               <div className="flex flex-col gap-6">
+                <ParcelMapPreviewCard />
                 <AppointmentsTimeline
                   applications={applications}
                   loading={loading}

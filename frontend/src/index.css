@@ -173,6 +173,37 @@
     content: '';
     @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-background/60 to-transparent;
   }
+
+  /* Parcel map plot labels */
+  .parcel-plot-label-wrapper {
+    background: transparent;
+    border: none;
+  }
+  .parcel-plot-label {
+    display: inline-block;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+  .parcel-plot-label-dark {
+    background: rgba(15, 23, 42, 0.78);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .parcel-plot-label-light {
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+  }
+  /* Dark-mode CSS filter applied only to OSM street tile pane (never polygons or satellite) */
+  .osm-dark-tiles .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

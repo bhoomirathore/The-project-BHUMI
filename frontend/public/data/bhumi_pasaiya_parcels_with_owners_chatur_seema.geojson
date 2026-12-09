@@ -1,0 +1,4966 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 178,
+        "shape": "Polygon",
+        "sourceFeatureId": 178,
+        "plotNumber": "PAS-001",
+        "khasraNumber": "DEMO-KH-3001",
+        "ownerName": "Sandeep Piplotia",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 22304.72,
+        "areaHectares": 2.2305,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-008",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 148.5
+              },
+              {
+                "plotNumber": "PAS-014",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 46.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-013 (Ashutosh Gautam); PAS-014 (Imraan Ali)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 111.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-012 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-003",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 126.4
+              },
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 82.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-003 (Adil Hashmi); PAS-002 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-006",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 109.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-006 (Sikha S Indurkar)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.399048,
+              23.740508
+            ],
+            [
+              77.400958,
+              23.740361
+            ],
+            [
+              77.400969,
+              23.73935
+            ],
+            [
+              77.39893,
+              23.739527
+            ],
+            [
+              77.399048,
+              23.740508
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 181,
+        "shape": "Polygon",
+        "sourceFeatureId": 181,
+        "plotNumber": "PAS-002",
+        "khasraNumber": "DEMO-KH-3002",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 29268.61,
+        "areaHectares": 2.9269,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 80.4
+              },
+              {
+                "plotNumber": "PAS-006",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 32.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-001 (Sandeep Piplotia); PAS-006 (Sikha S Indurkar)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-005",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 143.7
+              },
+              {
+                "plotNumber": "PAS-003",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 136.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-005 (Sikha S Indurkar); PAS-003 (Adil Hashmi)"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 105.7,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-008",
+                "ownerName": null,
+                "sharedLengthM": 166.7
+              },
+              {
+                "plotNumber": "PAS-007",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 98.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-008 (no owner recorded); PAS-007 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.398643,
+              23.739636
+            ],
+            [
+              77.398211,
+              23.73727
+            ],
+            [
+              77.399198,
+              23.736975
+            ],
+            [
+              77.399728,
+              23.739458
+            ],
+            [
+              77.39893,
+              23.739527
+            ],
+            [
+              77.398643,
+              23.739636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 183,
+        "shape": "Polygon",
+        "sourceFeatureId": 183,
+        "plotNumber": "PAS-003",
+        "khasraNumber": "DEMO-KH-3003",
+        "ownerName": "Adil Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 16604.98,
+        "areaHectares": 1.6605,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-009",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 127.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-001 (Sandeep Piplotia)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-010",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 139.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-010 (Bhoomi Rathore)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-005",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 58.1
+              },
+              {
+                "plotNumber": "PAS-004",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 58.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.1,
+            "text": "PAS-005 (Sikha S Indurkar); PAS-004 (Imraan Ali)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 135.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-002 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.399728,
+              23.739458
+            ],
+            [
+              77.400969,
+              23.73935
+            ],
+            [
+              77.400604,
+              23.738133
+            ],
+            [
+              77.399472,
+              23.738257
+            ],
+            [
+              77.399728,
+              23.739458
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 185,
+        "shape": "Polygon",
+        "sourceFeatureId": 185,
+        "plotNumber": "PAS-004",
+        "khasraNumber": "DEMO-KH-3004",
+        "ownerName": "Imraan Ali",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 9233.5,
+        "areaHectares": 0.9234,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-011",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-003",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 58.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-003 (Adil Hashmi)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-011",
+                "ownerName": "Ayush Malviya",
+                "sharedLengthM": 89.9
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 76.4,
+            "text": "PAS-011 (Ayush Malviya); outside demo area"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 52.6,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-005",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 168.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-005 (Sikha S Indurkar)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.400604,
+              23.738133
+            ],
+            [
+              77.400271,
+              23.736661
+            ],
+            [
+              77.399756,
+              23.736691
+            ],
+            [
+              77.400039,
+              23.738195
+            ],
+            [
+              77.400604,
+              23.738133
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 187,
+        "shape": "Polygon",
+        "sourceFeatureId": 187,
+        "plotNumber": "PAS-005",
+        "khasraNumber": "DEMO-KH-3005",
+        "ownerName": "Sikha S Indurkar",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 9349.63,
+        "areaHectares": 0.935,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-014",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-003",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 58.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-003 (Adil Hashmi)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-004",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 168.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-004 (Imraan Ali)"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 65.0,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 143.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-002 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.399198,
+              23.736975
+            ],
+            [
+              77.399756,
+              23.736691
+            ],
+            [
+              77.399852,
+              23.737199
+            ],
+            [
+              77.399905,
+              23.737482
+            ],
+            [
+              77.399955,
+              23.73775
+            ],
+            [
+              77.400038,
+              23.738195
+            ],
+            [
+              77.399469,
+              23.738244
+            ],
+            [
+              77.399198,
+              23.736975
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 189,
+        "shape": "Polygon",
+        "sourceFeatureId": 189,
+        "plotNumber": "PAS-006",
+        "khasraNumber": "DEMO-KH-3006",
+        "ownerName": "Sikha S Indurkar",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 12684.8,
+        "areaHectares": 1.2685,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-014",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-016",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 125.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-016 (Amit Purohit)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 109.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-001 (Sandeep Piplotia)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-007",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 103.0
+              },
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 33.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-007 (Adil Hashmi); PAS-002 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-017",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 88.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-017 (Seema Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.397857,
+              23.740784
+            ],
+            [
+              77.399048,
+              23.740508
+            ],
+            [
+              77.39893,
+              23.739527
+            ],
+            [
+              77.397696,
+              23.739998
+            ],
+            [
+              77.397857,
+              23.740784
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 191,
+        "shape": "Polygon",
+        "sourceFeatureId": 191,
+        "plotNumber": "PAS-007",
+        "khasraNumber": "DEMO-KH-3007",
+        "ownerName": "Adil Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 11185.77,
+        "areaHectares": 1.1186,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-009",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-006",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 104.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-006 (Sikha S Indurkar)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 96.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-002 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-008",
+                "ownerName": null,
+                "sharedLengthM": 74.2
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 37.0,
+            "text": "PAS-008 (no owner recorded); outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-009",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 113.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-009 (Ashutosh Gautam)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.397696,
+              23.739998
+            ],
+            [
+              77.39746,
+              23.738997
+            ],
+            [
+              77.398523,
+              23.73877
+            ],
+            [
+              77.398643,
+              23.739636
+            ],
+            [
+              77.397696,
+              23.739998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 193,
+        "shape": "Polygon",
+        "sourceFeatureId": 193,
+        "plotNumber": "PAS-008",
+        "khasraNumber": "DEMO-KH-3008",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 19825.19,
+        "areaHectares": 1.9825,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-007",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 74.2
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 33.5,
+            "text": "PAS-007 (Adil Hashmi); outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-002",
+                "ownerName": null,
+                "sharedLengthM": 164.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-002 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 119.6,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-042",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 96.2
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 88.9,
+            "text": "PAS-042 (Sanjay Sharma); outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.39746,
+              23.738997
+            ],
+            [
+              77.397042,
+              23.737368
+            ],
+            [
+              77.398211,
+              23.73727
+            ],
+            [
+              77.398479,
+              23.738739
+            ],
+            [
+              77.39746,
+              23.738997
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 195,
+        "shape": "Polygon",
+        "sourceFeatureId": 195,
+        "plotNumber": "PAS-009",
+        "khasraNumber": "DEMO-KH-3009",
+        "ownerName": "Ashutosh Gautam",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 12264.59,
+        "areaHectares": 1.2265,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-004",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-017",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 57.3
+              },
+              {
+                "plotNumber": "PAS-018",
+                "ownerName": null,
+                "sharedLengthM": 53.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-017 (Seema Hashmi); PAS-018 (no owner recorded)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-007",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 113.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-007 (Adil Hashmi)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-042",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 94.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-042 (Sanjay Sharma)"
+          },
+          "west": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 132.1,
+            "text": "outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.39672,
+              23.74043
+            ],
+            [
+              77.39657,
+              23.739243
+            ],
+            [
+              77.39746,
+              23.738997
+            ],
+            [
+              77.397696,
+              23.739998
+            ],
+            [
+              77.39672,
+              23.74043
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 197,
+        "shape": "Polygon",
+        "sourceFeatureId": 197,
+        "plotNumber": "PAS-010",
+        "khasraNumber": "DEMO-KH-3010",
+        "ownerName": "Bhoomi Rathore",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 14631.29,
+        "areaHectares": 1.4631,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-002",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 80.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-012 (no owner recorded)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-021",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 101.4
+              },
+              {
+                "plotNumber": "PAS-025",
+                "ownerName": null,
+                "sharedLengthM": 37.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.1,
+            "text": "PAS-021 (Dev Rajpoot); PAS-025 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-011",
+                "ownerName": "Ayush Malviya",
+                "sharedLengthM": 142.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-011 (Ayush Malviya)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-003",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 139.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-003 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.400969,
+              23.73935
+            ],
+            [
+              77.401752,
+              23.739244
+            ],
+            [
+              77.40187,
+              23.738321
+            ],
+            [
+              77.401999,
+              23.738017
+            ],
+            [
+              77.400604,
+              23.738133
+            ],
+            [
+              77.400969,
+              23.73935
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 199,
+        "shape": "Polygon",
+        "sourceFeatureId": 199,
+        "plotNumber": "PAS-011",
+        "khasraNumber": "DEMO-KH-3011",
+        "ownerName": "Ayush Malviya",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 17180.25,
+        "areaHectares": 1.718,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-003",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-010",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 142.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-010 (Bhoomi Rathore)"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 114.1,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 177.3,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-004",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 86.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-004 (Imraan Ali)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.400604,
+              23.738133
+            ],
+            [
+              77.40043,
+              23.737366
+            ],
+            [
+              77.400683,
+              23.737215
+            ],
+            [
+              77.400983,
+              23.737166
+            ],
+            [
+              77.401494,
+              23.736947
+            ],
+            [
+              77.402063,
+              23.736987
+            ],
+            [
+              77.401999,
+              23.738017
+            ],
+            [
+              77.400604,
+              23.738133
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 201,
+        "shape": "Polygon",
+        "sourceFeatureId": 201,
+        "plotNumber": "PAS-012",
+        "khasraNumber": "DEMO-KH-3012",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 14049.99,
+        "areaHectares": 1.405,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-032",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 76.9
+              },
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 25.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-032 (Seema Hashmi); PAS-035 (Shivank Soni)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 132.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-022 (Amit Purohit)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-010",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 78.7
+              },
+              {
+                "plotNumber": "PAS-021",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 16.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-010 (Bhoomi Rathore); PAS-021 (Dev Rajpoot)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 110.5
+              },
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 45.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.1,
+            "text": "PAS-001 (Sandeep Piplotia); PAS-013 (Ashutosh Gautam)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401001,
+              23.740755
+            ],
+            [
+              77.400958,
+              23.740361
+            ],
+            [
+              77.400969,
+              23.73935
+            ],
+            [
+              77.401752,
+              23.739244
+            ],
+            [
+              77.401752,
+              23.739244
+            ],
+            [
+              77.401752,
+              23.739244
+            ],
+            [
+              77.401892,
+              23.739237
+            ],
+            [
+              77.401895,
+              23.739346
+            ],
+            [
+              77.4019,
+              23.739774
+            ],
+            [
+              77.401931,
+              23.740121
+            ],
+            [
+              77.401945,
+              23.740431
+            ],
+            [
+              77.401001,
+              23.740755
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 203,
+        "shape": "Polygon",
+        "sourceFeatureId": 203,
+        "plotNumber": "PAS-013",
+        "khasraNumber": "DEMO-KH-3013",
+        "ownerName": "Ashutosh Gautam",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 18792.76,
+        "areaHectares": 1.8793,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-004",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-015",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 157.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-015 (Vipul Pardesi)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-032",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 48.0
+              },
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 42.5
+              },
+              {
+                "plotNumber": "PAS-031",
+                "ownerName": null,
+                "sharedLengthM": 34.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-032 (Seema Hashmi); PAS-012 (no owner recorded); PAS-031 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 150.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-001 (Sandeep Piplotia)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-014",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 116.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-014 (Imraan Ali)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.399413,
+              23.741521
+            ],
+            [
+              77.400958,
+              23.741491
+            ],
+            [
+              77.401001,
+              23.740755
+            ],
+            [
+              77.400958,
+              23.740361
+            ],
+            [
+              77.399485,
+              23.740474
+            ],
+            [
+              77.399413,
+              23.741521
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 205,
+        "shape": "Polygon",
+        "sourceFeatureId": 205,
+        "plotNumber": "PAS-014",
+        "khasraNumber": "DEMO-KH-3014",
+        "ownerName": "Imraan Ali",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 5579.19,
+        "areaHectares": 0.5579,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-011",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-015",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 52.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-015 (Vipul Pardesi)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 116.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-013 (Ashutosh Gautam)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-001",
+                "ownerName": "Sandeep Piplotia",
+                "sharedLengthM": 45.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-001 (Sandeep Piplotia)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-016",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 114.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-016 (Amit Purohit)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.398897,
+              23.74153
+            ],
+            [
+              77.399413,
+              23.741521
+            ],
+            [
+              77.399492,
+              23.740474
+            ],
+            [
+              77.399048,
+              23.740508
+            ],
+            [
+              77.398897,
+              23.74153
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 207,
+        "shape": "Polygon",
+        "sourceFeatureId": 207,
+        "plotNumber": "PAS-015",
+        "khasraNumber": "DEMO-KH-3015",
+        "ownerName": "Vipul Pardesi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 21904.17,
+        "areaHectares": 2.1904,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-007",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 267.5,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-031",
+                "ownerName": null,
+                "sharedLengthM": 74.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-031 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 156.0
+              },
+              {
+                "plotNumber": "PAS-014",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 54.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-013 (Ashutosh Gautam); PAS-014 (Imraan Ali)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-016",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 96.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-016 (Amit Purohit)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.398855,
+              23.742404
+            ],
+            [
+              77.398897,
+              23.74153
+            ],
+            [
+              77.400958,
+              23.741491
+            ],
+            [
+              77.401387,
+              23.742041
+            ],
+            [
+              77.401299,
+              23.742101
+            ],
+            [
+              77.401064,
+              23.74215
+            ],
+            [
+              77.400119,
+              23.742347
+            ],
+            [
+              77.399443,
+              23.742474
+            ],
+            [
+              77.399122,
+              23.742514
+            ],
+            [
+              77.398855,
+              23.742404
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 209,
+        "shape": "Polygon",
+        "sourceFeatureId": 209,
+        "plotNumber": "PAS-016",
+        "khasraNumber": "DEMO-KH-3016",
+        "ownerName": "Amit Purohit",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 20794.37,
+        "areaHectares": 2.0794,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-005",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 86.1,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-014",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 113.2
+              },
+              {
+                "plotNumber": "PAS-015",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 97.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-014 (Imraan Ali); PAS-015 (Vipul Pardesi)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-006",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 125.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-006 (Sikha S Indurkar)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-043",
+                "ownerName": null,
+                "sharedLengthM": 123.2
+              },
+              {
+                "plotNumber": "PAS-020",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 70.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-043 (no owner recorded); PAS-020 (Mayank Dubey)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.398022,
+              23.742533
+            ],
+            [
+              77.397857,
+              23.740784
+            ],
+            [
+              77.399048,
+              23.740508
+            ],
+            [
+              77.398855,
+              23.742404
+            ],
+            [
+              77.398022,
+              23.742533
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 211,
+        "shape": "Polygon",
+        "sourceFeatureId": 211,
+        "plotNumber": "PAS-017",
+        "khasraNumber": "DEMO-KH-3017",
+        "ownerName": "Seema Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4903.99,
+        "areaHectares": 0.4904,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-013",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-020",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 65.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-020 (Mayank Dubey)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-006",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 88.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-006 (Sikha S Indurkar)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-009",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 57.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-009 (Ashutosh Gautam)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-018",
+                "ownerName": null,
+                "sharedLengthM": 76.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-018 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.397234,
+              23.740913
+            ],
+            [
+              77.397192,
+              23.740221
+            ],
+            [
+              77.397696,
+              23.739998
+            ],
+            [
+              77.397857,
+              23.740784
+            ],
+            [
+              77.397234,
+              23.740913
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 213,
+        "shape": "Polygon",
+        "sourceFeatureId": 213,
+        "plotNumber": "PAS-018",
+        "khasraNumber": "DEMO-KH-3018",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 3403.12,
+        "areaHectares": 0.3403,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-019",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 48.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-019 (Shivank Soni)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-017",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 76.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-017 (Seema Hashmi)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-009",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 52.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-009 (Ashutosh Gautam)"
+          },
+          "west": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 63.3,
+            "text": "outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.396767,
+              23.741001
+            ],
+            [
+              77.397234,
+              23.740913
+            ],
+            [
+              77.397187,
+              23.740223
+            ],
+            [
+              77.39672,
+              23.74043
+            ],
+            [
+              77.396767,
+              23.741001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 215,
+        "shape": "Polygon",
+        "sourceFeatureId": 215,
+        "plotNumber": "PAS-019",
+        "khasraNumber": "DEMO-KH-3019",
+        "ownerName": "Shivank Soni",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4363.38,
+        "areaHectares": 0.4363,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-010",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 55.9,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-020",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 81.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-020 (Mayank Dubey)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-018",
+                "ownerName": null,
+                "sharedLengthM": 48.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-018 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 92.2,
+            "text": "outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.396767,
+              23.741835
+            ],
+            [
+              77.397277,
+              23.741649
+            ],
+            [
+              77.397234,
+              23.740913
+            ],
+            [
+              77.396767,
+              23.741001
+            ],
+            [
+              77.396767,
+              23.741835
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 217,
+        "shape": "Polygon",
+        "sourceFeatureId": 217,
+        "plotNumber": "PAS-020",
+        "khasraNumber": "DEMO-KH-3020",
+        "ownerName": "Mayank Dubey",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 5064.3,
+        "areaHectares": 0.5064,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-012",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-043",
+                "ownerName": null,
+                "sharedLengthM": 61.1
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 12.0,
+            "text": "PAS-043 (no owner recorded); outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-016",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 67.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-016 (Amit Purohit)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-017",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 65.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-017 (Seema Hashmi)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-019",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 81.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-019 (Shivank Soni)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.397277,
+              23.741649
+            ],
+            [
+              77.397664,
+              23.741509
+            ],
+            [
+              77.397833,
+              23.741456
+            ],
+            [
+              77.397935,
+              23.741392
+            ],
+            [
+              77.397898,
+              23.741103
+            ],
+            [
+              77.397857,
+              23.740784
+            ],
+            [
+              77.397234,
+              23.740913
+            ],
+            [
+              77.397277,
+              23.741649
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 219,
+        "shape": "Polygon",
+        "sourceFeatureId": 219,
+        "plotNumber": "PAS-021",
+        "khasraNumber": "DEMO-KH-3021",
+        "ownerName": "Dev Rajpoot",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 9879.13,
+        "areaHectares": 0.9879,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-001",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 93.0
+              },
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 16.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-022 (Amit Purohit); PAS-012 (no owner recorded)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-024",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 95.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-024 (Sanjay Sharma)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-025",
+                "ownerName": null,
+                "sharedLengthM": 90.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-025 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-010",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 102.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-010 (Bhoomi Rathore)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401752,
+              23.739244
+            ],
+            [
+              77.402824,
+              23.739187
+            ],
+            [
+              77.402759,
+              23.738324
+            ],
+            [
+              77.40187,
+              23.738321
+            ],
+            [
+              77.401752,
+              23.739244
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 221,
+        "shape": "Polygon",
+        "sourceFeatureId": 221,
+        "plotNumber": "PAS-022",
+        "khasraNumber": "DEMO-KH-3022",
+        "ownerName": "Amit Purohit",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 12620.19,
+        "areaHectares": 1.262,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-005",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-041",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 35.3
+              },
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 25.5
+              },
+              {
+                "plotNumber": "PAS-036",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 24.8
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 23.3,
+            "text": "PAS-041 (Imraan Ali); PAS-035 (Shivank Soni); PAS-036 (Adil Hashmi); outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-023",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 116.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-023 (Adil Hashmi)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-021",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 95.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-021 (Dev Rajpoot)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 132.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-012 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401945,
+              23.740431
+            ],
+            [
+              77.40299,
+              23.740226
+            ],
+            [
+              77.402824,
+              23.739187
+            ],
+            [
+              77.401892,
+              23.739237
+            ],
+            [
+              77.401945,
+              23.740431
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 223,
+        "shape": "Polygon",
+        "sourceFeatureId": 223,
+        "plotNumber": "PAS-023",
+        "khasraNumber": "DEMO-KH-3023",
+        "ownerName": "Adil Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 10377.64,
+        "areaHectares": 1.0378,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-009",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-038",
+                "ownerName": "Ayush Malviya",
+                "sharedLengthM": 15.1
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 78.1,
+            "text": "PAS-038 (Ayush Malviya); outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-029",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 37.7
+              },
+              {
+                "plotNumber": "PAS-030",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 35.7
+              },
+              {
+                "plotNumber": "PAS-028",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 33.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-029 (Sikha S Indurkar); PAS-030 (Sanjay Sharma); PAS-028 (Imraan Ali)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-024",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 78.7
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 13.9,
+            "text": "PAS-024 (Sanjay Sharma); outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 116.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-022 (Amit Purohit)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.40299,
+              23.740226
+            ],
+            [
+              77.403891,
+              23.740079
+            ],
+            [
+              77.40373,
+              23.739122
+            ],
+            [
+              77.402824,
+              23.739187
+            ],
+            [
+              77.40299,
+              23.740226
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 225,
+        "shape": "Polygon",
+        "sourceFeatureId": 225,
+        "plotNumber": "PAS-024",
+        "khasraNumber": "DEMO-KH-3024",
+        "ownerName": "Sanjay Sharma",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 10084.45,
+        "areaHectares": 1.0084,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-006",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-023",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 78.7
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 35.2,
+            "text": "PAS-023 (Adil Hashmi); outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-027",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 85.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-027 (Mayank Dubey)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-025",
+                "ownerName": null,
+                "sharedLengthM": 57.9
+              },
+              {
+                "plotNumber": "PAS-026",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 50.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.1,
+            "text": "PAS-025 (no owner recorded); PAS-026 (Dev Rajpoot)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-021",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 95.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-021 (Dev Rajpoot)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.402824,
+              23.739187
+            ],
+            [
+              77.403934,
+              23.739068
+            ],
+            [
+              77.403827,
+              23.738302
+            ],
+            [
+              77.402759,
+              23.738324
+            ],
+            [
+              77.402824,
+              23.739187
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 227,
+        "shape": "Polygon",
+        "sourceFeatureId": 227,
+        "plotNumber": "PAS-025",
+        "khasraNumber": "DEMO-KH-3025",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 11758.8,
+        "areaHectares": 1.1759,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-021",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 90.0
+              },
+              {
+                "plotNumber": "PAS-024",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 58.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-021 (Dev Rajpoot); PAS-024 (Sanjay Sharma)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-026",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 81.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-026 (Dev Rajpoot)"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 105.1,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-010",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 38.1
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 73.6,
+            "text": "PAS-010 (Bhoomi Rathore); outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.40187,
+              23.738321
+            ],
+            [
+              77.40233,
+              23.737404
+            ],
+            [
+              77.403344,
+              23.737576
+            ],
+            [
+              77.403329,
+              23.738312
+            ],
+            [
+              77.40187,
+              23.738321
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 229,
+        "shape": "Polygon",
+        "sourceFeatureId": 229,
+        "plotNumber": "PAS-026",
+        "khasraNumber": "DEMO-KH-3026",
+        "ownerName": "Dev Rajpoot",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 12393.65,
+        "areaHectares": 1.2394,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-001",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-027",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 106.9
+              },
+              {
+                "plotNumber": "PAS-024",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 51.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-027 (Mayank Dubey); PAS-024 (Sanjay Sharma)"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 76.5,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 154.8,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-025",
+                "ownerName": null,
+                "sharedLengthM": 81.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-025 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403329,
+              23.738312
+            ],
+            [
+              77.403344,
+              23.737576
+            ],
+            [
+              77.404863,
+              23.737556
+            ],
+            [
+              77.404884,
+              23.738248
+            ],
+            [
+              77.403329,
+              23.738312
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 231,
+        "shape": "Polygon",
+        "sourceFeatureId": 231,
+        "plotNumber": "PAS-027",
+        "khasraNumber": "DEMO-KH-3027",
+        "ownerName": "Mayank Dubey",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 8540.39,
+        "areaHectares": 0.854,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-012",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-028",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 72.0
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 20.6,
+            "text": "PAS-028 (Imraan Ali); outside demo area"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 85.4,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-026",
+                "ownerName": "Dev Rajpoot",
+                "sharedLengthM": 107.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-026 (Dev Rajpoot)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-024",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 85.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-024 (Sanjay Sharma)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403934,
+              23.739068
+            ],
+            [
+              77.404841,
+              23.739019
+            ],
+            [
+              77.404884,
+              23.738248
+            ],
+            [
+              77.403827,
+              23.738302
+            ],
+            [
+              77.403934,
+              23.739068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 233,
+        "shape": "Polygon",
+        "sourceFeatureId": 233,
+        "plotNumber": "PAS-028",
+        "khasraNumber": "DEMO-KH-3028",
+        "ownerName": "Imraan Ali",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4106.2,
+        "areaHectares": 0.4106,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-011",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-029",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 113.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-029 (Sikha S Indurkar)"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 38.2,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-027",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 72.0
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 41.8,
+            "text": "PAS-027 (Mayank Dubey); outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-023",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 34.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-023 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403781,
+              23.739427
+            ],
+            [
+              77.404889,
+              23.739362
+            ],
+            [
+              77.404841,
+              23.739019
+            ],
+            [
+              77.40373,
+              23.739122
+            ],
+            [
+              77.403781,
+              23.739427
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 235,
+        "shape": "Polygon",
+        "sourceFeatureId": 235,
+        "plotNumber": "PAS-029",
+        "khasraNumber": "DEMO-KH-3029",
+        "ownerName": "Sikha S Indurkar",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 3442.93,
+        "areaHectares": 0.3443,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-014",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-030",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 106.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 7.5,
+            "text": "PAS-030 (Sanjay Sharma)"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 36.0,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-028",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 113.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-028 (Imraan Ali)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-023",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 35.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-023 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403831,
+              23.739724
+            ],
+            [
+              77.403778,
+              23.739407
+            ],
+            [
+              77.404889,
+              23.739362
+            ],
+            [
+              77.404927,
+              23.739686
+            ],
+            [
+              77.404395,
+              23.739612
+            ],
+            [
+              77.403831,
+              23.739724
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 237,
+        "shape": "Polygon",
+        "sourceFeatureId": 237,
+        "plotNumber": "PAS-030",
+        "khasraNumber": "DEMO-KH-3030",
+        "ownerName": "Sanjay Sharma",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4481.44,
+        "areaHectares": 0.4481,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-006",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-038",
+                "ownerName": "Ayush Malviya",
+                "sharedLengthM": 74.4
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 29.9,
+            "text": "PAS-038 (Ayush Malviya); outside demo area"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 34.8,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-029",
+                "ownerName": "Sikha S Indurkar",
+                "sharedLengthM": 106.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 7.8,
+            "text": "PAS-029 (Sikha S Indurkar)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-023",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 36.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-023 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403891,
+              23.740079
+            ],
+            [
+              77.404911,
+              23.74
+            ],
+            [
+              77.404927,
+              23.739686
+            ],
+            [
+              77.404395,
+              23.739612
+            ],
+            [
+              77.403836,
+              23.739755
+            ],
+            [
+              77.403891,
+              23.740079
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 239,
+        "shape": "Polygon",
+        "sourceFeatureId": 239,
+        "plotNumber": "PAS-031",
+        "khasraNumber": "DEMO-KH-3031",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4692.73,
+        "areaHectares": 0.4693,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 35.8,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-033",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 120.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-033 (Shivank Soni)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-032",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 40.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-032 (Seema Hashmi)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-015",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 73.9
+              },
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 36.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-015 (Vipul Pardesi); PAS-013 (Ashutosh Gautam)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401387,
+              23.742041
+            ],
+            [
+              77.401724,
+              23.742131
+            ],
+            [
+              77.401364,
+              23.741096
+            ],
+            [
+              77.400977,
+              23.741173
+            ],
+            [
+              77.400958,
+              23.741491
+            ],
+            [
+              77.401068,
+              23.741633
+            ],
+            [
+              77.401387,
+              23.742041
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 241,
+        "shape": "Polygon",
+        "sourceFeatureId": 241,
+        "plotNumber": "PAS-032",
+        "khasraNumber": "DEMO-KH-3032",
+        "ownerName": "Seema Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4498.86,
+        "areaHectares": 0.4499,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-013",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-033",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 57.2
+              },
+              {
+                "plotNumber": "PAS-031",
+                "ownerName": null,
+                "sharedLengthM": 41.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-033 (Shivank Soni); PAS-031 (no owner recorded)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 58.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-035 (Shivank Soni)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 79.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-012 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-013",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 46.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-013 (Ashutosh Gautam)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401364,
+              23.741096
+            ],
+            [
+              77.401922,
+              23.741007
+            ],
+            [
+              77.401728,
+              23.740506
+            ],
+            [
+              77.401001,
+              23.740755
+            ],
+            [
+              77.400976,
+              23.741177
+            ],
+            [
+              77.401364,
+              23.741096
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 243,
+        "shape": "Polygon",
+        "sourceFeatureId": 243,
+        "plotNumber": "PAS-033",
+        "khasraNumber": "DEMO-KH-3033",
+        "ownerName": "Shivank Soni",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 6768.35,
+        "areaHectares": 0.6768,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-010",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 53.1,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-034",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 89.3
+              },
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 41.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-034 (Shivank Soni); PAS-035 (Shivank Soni)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-032",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 57.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-032 (Seema Hashmi)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-031",
+                "ownerName": null,
+                "sharedLengthM": 120.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-031 (no owner recorded)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.401724,
+              23.742131
+            ],
+            [
+              77.402244,
+              23.742155
+            ],
+            [
+              77.401922,
+              23.741007
+            ],
+            [
+              77.401364,
+              23.741096
+            ],
+            [
+              77.401724,
+              23.742131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 245,
+        "shape": "Polygon",
+        "sourceFeatureId": 245,
+        "plotNumber": "PAS-034",
+        "khasraNumber": "DEMO-KH-3034",
+        "ownerName": "Shivank Soni",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 2258.52,
+        "areaHectares": 0.2259,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-010",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 21.5,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-040",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 95.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-040 (Vipul Pardesi)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 28.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-035 (Shivank Soni)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-033",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 90.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-033 (Shivank Soni)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.402244,
+              23.742155
+            ],
+            [
+              77.402454,
+              23.742175
+            ],
+            [
+              77.402293,
+              23.741321
+            ],
+            [
+              77.402022,
+              23.741364
+            ],
+            [
+              77.402244,
+              23.742155
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 247,
+        "shape": "Polygon",
+        "sourceFeatureId": 247,
+        "plotNumber": "PAS-035",
+        "khasraNumber": "DEMO-KH-3035",
+        "ownerName": "Shivank Soni",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 3789.06,
+        "areaHectares": 0.3789,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-010",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-034",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 28.0
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-034 (Shivank Soni)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-041",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 103.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-041 (Imraan Ali)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-012",
+                "ownerName": null,
+                "sharedLengthM": 24.3
+              },
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 22.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-012 (no owner recorded); PAS-022 (Amit Purohit)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-032",
+                "ownerName": "Seema Hashmi",
+                "sharedLengthM": 58.0
+              },
+              {
+                "plotNumber": "PAS-033",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 41.4
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-032 (Seema Hashmi); PAS-033 (Shivank Soni)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.402022,
+              23.741363
+            ],
+            [
+              77.402293,
+              23.741321
+            ],
+            [
+              77.402161,
+              23.740389
+            ],
+            [
+              77.40172,
+              23.740508
+            ],
+            [
+              77.402022,
+              23.741363
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 249,
+        "shape": "Polygon",
+        "sourceFeatureId": 249,
+        "plotNumber": "PAS-036",
+        "khasraNumber": "DEMO-KH-3036",
+        "ownerName": "Adil Hashmi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4490.46,
+        "areaHectares": 0.449,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-009",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-037",
+                "ownerName": null,
+                "sharedLengthM": 94.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-037 (no owner recorded)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-038",
+                "ownerName": "Ayush Malviya",
+                "sharedLengthM": 43.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-038 (Ayush Malviya)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 21.8
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 72.7,
+            "text": "PAS-022 (Amit Purohit); outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-041",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 51.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-041 (Imraan Ali)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.402496,
+              23.740796
+            ],
+            [
+              77.402425,
+              23.740337
+            ],
+            [
+              77.40335,
+              23.740275
+            ],
+            [
+              77.403409,
+              23.740668
+            ],
+            [
+              77.402496,
+              23.740796
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 251,
+        "shape": "Polygon",
+        "sourceFeatureId": 251,
+        "plotNumber": "PAS-037",
+        "khasraNumber": "DEMO-KH-3037",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 4100.86,
+        "areaHectares": 0.4101,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-039",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 31.3
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 58.4,
+            "text": "PAS-039 (Bhoomi Rathore); outside demo area"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 46.7,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-036",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 94.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-036 (Adil Hashmi)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-041",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 42.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-041 (Imraan Ali)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.40255,
+              23.741178
+            ],
+            [
+              77.402496,
+              23.740796
+            ],
+            [
+              77.403409,
+              23.740668
+            ],
+            [
+              77.403425,
+              23.74109
+            ],
+            [
+              77.40255,
+              23.741178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 253,
+        "shape": "Polygon",
+        "sourceFeatureId": 253,
+        "plotNumber": "PAS-038",
+        "khasraNumber": "DEMO-KH-3038",
+        "ownerName": "Ayush Malviya",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 5727.63,
+        "areaHectares": 0.5728,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-003",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 83.2,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 71.1,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-030",
+                "ownerName": "Sanjay Sharma",
+                "sharedLengthM": 74.4
+              }
+            ],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 56.2,
+            "text": "PAS-030 (Sanjay Sharma); outside demo area"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-036",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 43.9
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-036 (Adil Hashmi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.403409,
+              23.740668
+            ],
+            [
+              77.40335,
+              23.740275
+            ],
+            [
+              77.403891,
+              23.740079
+            ],
+            [
+              77.404589,
+              23.740025
+            ],
+            [
+              77.404219,
+              23.74057
+            ],
+            [
+              77.403409,
+              23.740668
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 255,
+        "shape": "Polygon",
+        "sourceFeatureId": 255,
+        "plotNumber": "PAS-039",
+        "khasraNumber": "DEMO-KH-3039",
+        "ownerName": "Bhoomi Rathore",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 2715.79,
+        "areaHectares": 0.2716,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-002",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 23.1,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 105.6,
+            "text": "outside demo area"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-037",
+                "ownerName": null,
+                "sharedLengthM": 28.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-037 (no owner recorded)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-040",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 105.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-040 (Vipul Pardesi)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.4027,
+              23.74212
+            ],
+            [
+              77.40255,
+              23.741178
+            ],
+            [
+              77.402826,
+              23.74115
+            ],
+            [
+              77.402926,
+              23.742101
+            ],
+            [
+              77.4027,
+              23.74212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 257,
+        "shape": "Polygon",
+        "sourceFeatureId": 257,
+        "plotNumber": "PAS-040",
+        "khasraNumber": "DEMO-KH-3040",
+        "ownerName": "Vipul Pardesi",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 2724.06,
+        "areaHectares": 0.2724,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-007",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 25.8,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-039",
+                "ownerName": "Bhoomi Rathore",
+                "sharedLengthM": 105.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-039 (Bhoomi Rathore)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-041",
+                "ownerName": "Imraan Ali",
+                "sharedLengthM": 30.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-041 (Imraan Ali)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-034",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 95.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-034 (Shivank Soni)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.402454,
+              23.742175
+            ],
+            [
+              77.4027,
+              23.74212
+            ],
+            [
+              77.40255,
+              23.741178
+            ],
+            [
+              77.402293,
+              23.741321
+            ],
+            [
+              77.402454,
+              23.742175
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 259,
+        "shape": "Polygon",
+        "sourceFeatureId": 259,
+        "plotNumber": "PAS-041",
+        "khasraNumber": "DEMO-KH-3041",
+        "ownerName": "Imraan Ali",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 2843.92,
+        "areaHectares": 0.2844,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-011",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-040",
+                "ownerName": "Vipul Pardesi",
+                "sharedLengthM": 30.6
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-040 (Vipul Pardesi)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-036",
+                "ownerName": "Adil Hashmi",
+                "sharedLengthM": 51.0
+              },
+              {
+                "plotNumber": "PAS-037",
+                "ownerName": null,
+                "sharedLengthM": 42.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-036 (Adil Hashmi); PAS-037 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-022",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 29.3
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-022 (Amit Purohit)"
+          },
+          "west": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-035",
+                "ownerName": "Shivank Soni",
+                "sharedLengthM": 103.8
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-035 (Shivank Soni)"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.40255,
+              23.741178
+            ],
+            [
+              77.402293,
+              23.741321
+            ],
+            [
+              77.402139,
+              23.740393
+            ],
+            [
+              77.40242,
+              23.740338
+            ],
+            [
+              77.40255,
+              23.741178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1007,
+        "shape": "Polygon",
+        "sourceFeatureId": 1007,
+        "plotNumber": "PAS-042",
+        "khasraNumber": "DEMO-KH-3042",
+        "ownerName": "Sanjay Sharma",
+        "ownerType": "INDIVIDUAL (DEMO)",
+        "landType": "AGRICULTURAL",
+        "areaSqM": 9276.44,
+        "areaHectares": 0.9276,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "REGISTERED",
+        "mutationStatus": "NOT_INITIATED",
+        "recordStatus": "DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": "OWN-006",
+        "chaturSeema": {
+          "north": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-009",
+                "ownerName": "Ashutosh Gautam",
+                "sharedLengthM": 94.7
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-009 (Ashutosh Gautam)"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-008",
+                "ownerName": null,
+                "sharedLengthM": 93.2
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-008 (no owner recorded)"
+          },
+          "south": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 98.9,
+            "text": "outside demo area"
+          },
+          "west": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 98.2,
+            "text": "outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.39657,
+              23.739243
+            ],
+            [
+              77.396306,
+              23.738389
+            ],
+            [
+              77.397249,
+              23.738177
+            ],
+            [
+              77.39746,
+              23.738997
+            ],
+            [
+              77.39657,
+              23.739243
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1326,
+        "shape": "Polygon",
+        "sourceFeatureId": 1326,
+        "plotNumber": "PAS-043",
+        "khasraNumber": "DEMO-KH-3043",
+        "ownerName": null,
+        "ownerType": null,
+        "landType": "AGRICULTURAL",
+        "areaSqM": 6381.58,
+        "areaHectares": 0.6382,
+        "location": {
+          "village": "Pasaiya",
+          "tehsil": "Berasia",
+          "district": "Bhopal",
+          "state": "Madhya Pradesh",
+          "country": "India"
+        },
+        "registrationStatus": "UNREGISTERED",
+        "mutationStatus": "PENDING",
+        "recordStatus": "INCOMPLETE_DEMO_RECORD",
+        "blockchainStatus": "NOT_ANCHORED",
+        "disputeStatus": "NONE_RECORDED",
+        "encumbranceStatus": "NOT_VERIFIED",
+        "dataStatus": "HYPOTHETICAL_DEMO",
+        "boundaryStatus": "SOURCE_GEOMETRY_UNVERIFIED",
+        "sourceNote": "Synthetic BHUMI MVP attributes. Owner, khasra, registration, mutation and land-use values are placeholders for software demonstration, not official records.",
+        "ownerId": null,
+        "chaturSeema": {
+          "north": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 52.5,
+            "text": "outside demo area"
+          },
+          "east": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-016",
+                "ownerName": "Amit Purohit",
+                "sharedLengthM": 123.1
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-016 (Amit Purohit)"
+          },
+          "south": {
+            "neighbours": [
+              {
+                "plotNumber": "PAS-020",
+                "ownerName": "Mayank Dubey",
+                "sharedLengthM": 57.5
+              }
+            ],
+            "otherBoundary": null,
+            "otherBoundaryLengthM": 0.0,
+            "text": "PAS-020 (Mayank Dubey)"
+          },
+          "west": {
+            "neighbours": [],
+            "otherBoundary": "OUTSIDE_DEMO_AREA",
+            "otherBoundaryLengthM": 110.1,
+            "text": "outside demo area"
+          },
+          "derivedFrom": "Parcel polygon adjacency (3 m tolerance, contacts under 10 m or 15% of a side ignored). Demo only, not an official chatur seema."
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.397512,
+              23.742582
+            ],
+            [
+              77.397405,
+              23.741591
+            ],
+            [
+              77.397939,
+              23.741422
+            ],
+            [
+              77.398022,
+              23.742533
+            ],
+            [
+              77.397764,
+              23.742582
+            ],
+            [
+              77.397512,
+              23.742582
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "name": "BHUMI_Pasaiya_Berasia_Agricultural_Land_Demo",
+  "metadata": {
+    "project": "BHUMI",
+    "description": "Enriched agricultural parcel demonstration dataset based on the user's supplied GeoJSON.",
+    "location": {
+      "village": "Pasaiya",
+      "tehsil": "Berasia",
+      "district": "Bhopal",
+      "state": "Madhya Pradesh",
+      "country": "India"
+    },
+    "coordinateReferenceSystem": "WGS 84 (EPSG:4326)",
+    "featureCount": 43,
+    "geometryPreservation": "All original polygon geometries and coordinate values are preserved without modification.",
+    "dataQualityNotice": "Owner names, khasra numbers, plot numbers and registration/mutation states added here are synthetic demonstration values. Parcel areas are calculated from the supplied polygon coordinates and are not official surveyed or revenue-record measurements. The source boundaries have not been independently verified.",
+    "owners": [
+      {
+        "ownerId": "OWN-001",
+        "ownerName": "Dev Rajpoot",
+        "parcels": [
+          "PAS-026",
+          "PAS-021"
+        ]
+      },
+      {
+        "ownerId": "OWN-002",
+        "ownerName": "Bhoomi Rathore",
+        "parcels": [
+          "PAS-039",
+          "PAS-010"
+        ]
+      },
+      {
+        "ownerId": "OWN-003",
+        "ownerName": "Ayush Malviya",
+        "parcels": [
+          "PAS-011",
+          "PAS-038"
+        ]
+      },
+      {
+        "ownerId": "OWN-004",
+        "ownerName": "Ashutosh Gautam",
+        "parcels": [
+          "PAS-013",
+          "PAS-009"
+        ]
+      },
+      {
+        "ownerId": "OWN-005",
+        "ownerName": "Amit Purohit",
+        "parcels": [
+          "PAS-022",
+          "PAS-016"
+        ]
+      },
+      {
+        "ownerId": "OWN-006",
+        "ownerName": "Sanjay Sharma",
+        "parcels": [
+          "PAS-024",
+          "PAS-042",
+          "PAS-030"
+        ]
+      },
+      {
+        "ownerId": "OWN-007",
+        "ownerName": "Vipul Pardesi",
+        "parcels": [
+          "PAS-015",
+          "PAS-040"
+        ]
+      },
+      {
+        "ownerId": "OWN-008",
+        "ownerName": "Sandeep Piplotia",
+        "parcels": [
+          "PAS-001"
+        ]
+      },
+      {
+        "ownerId": "OWN-009",
+        "ownerName": "Adil Hashmi",
+        "parcels": [
+          "PAS-007",
+          "PAS-003",
+          "PAS-036",
+          "PAS-023"
+        ]
+      },
+      {
+        "ownerId": "OWN-010",
+        "ownerName": "Shivank Soni",
+        "parcels": [
+          "PAS-034",
+          "PAS-019",
+          "PAS-033",
+          "PAS-035"
+        ]
+      },
+      {
+        "ownerId": "OWN-011",
+        "ownerName": "Imraan Ali",
+        "parcels": [
+          "PAS-004",
+          "PAS-014",
+          "PAS-028",
+          "PAS-041"
+        ]
+      },
+      {
+        "ownerId": "OWN-012",
+        "ownerName": "Mayank Dubey",
+        "parcels": [
+          "PAS-020",
+          "PAS-027"
+        ]
+      },
+      {
+        "ownerId": "OWN-013",
+        "ownerName": "Seema Hashmi",
+        "parcels": [
+          "PAS-017",
+          "PAS-032"
+        ]
+      },
+      {
+        "ownerId": "OWN-014",
+        "ownerName": "Sikha S Indurkar",
+        "parcels": [
+          "PAS-005",
+          "PAS-006",
+          "PAS-029"
+        ]
+      }
+    ],
+    "ownerAssignment": {
+      "method": "Random, seed 20261208, then adjusted by hand: Sandeep Piplotia keeps PAS-001 only; PAS-027 moved to Mayank Dubey and PAS-032 to Seema Hashmi. The 8 unregistered parcels have no owner.",
+      "registeredParcels": 35,
+      "unregisteredParcels": 8,
+      "ownerCount": 14
+    },
+    "chaturSeemaNotice": "Chatur seema is derived from the parcel polygons for demonstration. Sides with no neighbouring parcel in this file are marked OUTSIDE_DEMO_AREA. Not an official record."
+  }
+}

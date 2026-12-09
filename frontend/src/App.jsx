@@ -20,6 +20,7 @@ import AuthorityApplicationQueue from './pages/authority/ApplicationQueue';
 import AuthorityVerification from './pages/authority/Verification';
 import AuthorityEKYC from './pages/authority/EKYC';
 import AuthorityRegistry from './pages/authority/Registry';
+import AuthorityParcelMap from './pages/authority/ParcelMapPage';
 
 import GovernmentDashboard from './pages/government/Dashboard';
 import GovernmentAnalytics from './pages/government/Analytics';
@@ -164,6 +165,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['REGISTRAR']}>
                 <AuthorityRegistry />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/authority/map"
+            element={
+              <ProtectedRoute allowedRoles={['REGISTRAR']}>
+                <AuthorityParcelMap />
               </ProtectedRoute>
             }
           />

@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Fingerprint,
   Blocks,
+  Map,
   Activity,
   BarChart3,
   Scale,
@@ -50,6 +51,7 @@ export const PORTAL_NAV = {
       label: 'Operations',
       links: [
         { to: '/authority/applications', label: 'Applications', icon: ClipboardList, keywords: 'queue review verify' },
+        { to: '/authority/map', label: 'Parcel Map', icon: Map, keywords: 'gis map parcels pasaiya khasra chatur seema' },
         { to: '/authority/ekyc', label: 'KYC Status', icon: Fingerprint, keywords: 'biometric identity' },
         { to: '/authority/registry', label: 'Transactions', icon: Blocks, keywords: 'blockchain ledger retry' },
       ],
