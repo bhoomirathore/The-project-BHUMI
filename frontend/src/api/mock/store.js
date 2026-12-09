@@ -41,12 +41,6 @@ class MockStore {
     this.properties = deepClone(INITIAL_PROPERTIES);
     this.applications = deepClone(INITIAL_APPLICATIONS);
 
-    // Make APP-2026-002 appointment date relative (+5 days) for a live upcoming demo appointment
-    const app2 = this.applications.find((a) => a.id === 'APP-2026-002');
-    if (app2 && app2.appointment) {
-      app2.appointment.date = getRelativeDate(5);
-    }
-
     // Seed appointments from existing application appointments
     this.appointments = [];
     let aptCount = 1;
@@ -72,7 +66,7 @@ class MockStore {
           notes: '',
           status: 'SCHEDULED',
           userId: a.sellerId,
-          createdAt: '2026-01-10T10:00:00Z',
+          createdAt: a.submittedAt || new Date().toISOString(),
         };
         this.appointments.push(apt);
         // Ensure application.appointment has reference and purpose
