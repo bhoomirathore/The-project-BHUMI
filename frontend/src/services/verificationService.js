@@ -68,8 +68,8 @@ export const verificationService = {
     return await mockStore.completeStage4(applicationId);
   },
 
-  async simulateCitizenPayment(applicationId) {
-    return await mockStore.simulateCitizenPayment(applicationId);
+  async toggleStage5PaymentConfirmation(applicationId, confirmed, registrarName) {
+    return await mockStore.toggleStage5PaymentConfirmation(applicationId, confirmed, registrarName);
   },
 
   async completeStage5(applicationId) {

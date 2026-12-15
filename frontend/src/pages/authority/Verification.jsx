@@ -55,6 +55,7 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import applicationService from '@/services/applicationService';
+import authService from '@/services/authService';
 import propertyService from '@/services/propertyService';
 import verificationService from '@/services/verificationService';
 import { WORKFLOW_STAGES } from '@/utils/statuses';
@@ -193,8 +194,7 @@ export default function Verification() {
     const docs = application.documents || [];
     const b = application.biometrics || {};
     const draft = application.draftDocument;
-    const isPaid =
-      application.paymentStatus === 'PAID' || application.paymentStatus === 'SUCCESSFUL';
+    const isPaymentConfirmed = Boolean(application.paymentConfirmed);
 
     switch (stage) {
       case 1:
@@ -230,11 +230,11 @@ export default function Verification() {
           { label: 'Document hash is up to date (not stale)', ok: Boolean(draft && !draft.stale) },
         ];
       case 5:
-        return [{ label: 'Simulated demo fees marked PAID', ok: isPaid }];
+        return [{ label: 'Payment confirmed by registrar', ok: isPaymentConfirmed }];
       case 6:
         return [
-          { label: 'Stages 2–5 verified & complete', ok: Boolean(draft && !draft.stale && isPaid) },
-          { label: 'Ready for irreversible approval', ok: Boolean(draft && !draft.stale && isPaid) },
+          { label: 'Stages 2–5 verified & complete', ok: Boolean(draft && !draft.stale && isPaymentConfirmed) },
+          { label: 'Ready for irreversible approval', ok: Boolean(draft && !draft.stale && isPaymentConfirmed) },
         ];
       case 7:
       default:
@@ -292,7 +292,7 @@ export default function Verification() {
     if (stage === 4) {
       return runAction(
         () => verificationService.completeStage4(application.id),
-        'Stage 4 complete — moved to Payment (Simulated)'
+        'Stage 4 complete — moved to Payment Confirmation'
       );
     }
     if (stage === 5) {
@@ -313,7 +313,7 @@ export default function Verification() {
     1: 'Begin Verification (Stage 2)',
     2: 'Complete Document Verification',
     3: 'Continue to Registry Draft',
-    4: 'Continue to Payment (Stage 5)',
+    4: 'Continue to Payment Confirmation (Stage 5)',
     5: 'Proceed to Final Review',
     6: 'Approve Application',
   }[stage];
@@ -496,7 +496,23 @@ export default function Verification() {
                 )}
 
                 {stage === 5 && (
-                  <StagePaymentPanel paymentStatus={application.paymentStatus} />
+                  <StagePaymentPanel
+                    application={application}
+                    busy={busy}
+                    onToggleConfirm={(confirmed) =>
+                      runAction(
+                        () =>
+                          verificationService.toggleStage5PaymentConfirmation(
+                            application.id,
+                            confirmed,
+                            authService.getCurrentUser()?.name || 'Sub-Registrar'
+                          ),
+                        confirmed
+                          ? 'Payment confirmed by registrar'
+                          : 'Payment confirmation unchecked'
+                      )
+                    }
+                  />
                 )}
 
                 {stage === 6 && <StageApprovalPanel application={application} />}
@@ -635,11 +651,18 @@ export default function Verification() {
                       <DetailRow label="Submitted On">
                         {formatSubmittedOn(application.submittedAt)}
                       </DetailRow>
-                      <DetailRow label="Payment Status">
-                        {application.paymentStatus === 'PAID' ||
-                        application.paymentStatus === 'SUCCESSFUL'
-                          ? 'PAID'
-                          : 'PENDING'}
+                      <DetailRow label="Payment Confirmation">
+                        {application.paymentConfirmed
+                          ? `Confirmed by ${application.paymentConfirmedBy || 'Sub-Registrar'}${
+                              application.paymentConfirmedAt
+                                ? ` on ${new Date(application.paymentConfirmedAt).toLocaleDateString('en-IN', {
+                                    day: '2-digit',
+                                    month: 'short',
+                                    year: 'numeric',
+                                  })}`
+                                : ''
+                            }`
+                          : 'Pending registrar confirmation'}
                       </DetailRow>
                     </dl>
                   </CardContent>
