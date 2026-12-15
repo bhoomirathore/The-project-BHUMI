@@ -110,10 +110,6 @@ enum AppointmentPurpose {
 
 enum AppointmentStatus {
   SCHEDULED
-<<<<<<< HEAD
-  COMPLETED
-  CANCELLED
-=======
   PENDING
   OFFLINE_VERIFIED
   DOCS_VERIFIED
@@ -126,7 +122,6 @@ enum AppointmentStatus {
   COMPLETED
   CANCELLED
   REJECTED
->>>>>>> 732c958 (Blockchain- integration)
 }
 
 enum AttendeeType {
@@ -164,13 +159,8 @@ model User {
   id           String   @id @default(uuid())
   name         String
   email        String   @unique
-<<<<<<< HEAD
-  phone        String   @unique // 10 digits (frontend register form)
-  passwordHash String // bcrypt/argon2 hash, never the plain password
-=======
   phone        String?  @unique // 10 digits (optional for Google OAuth)
   passwordHash String?  // bcrypt hash, optional for Google OAuth citizens
->>>>>>> 732c958 (Blockchain- integration)
   role         Role     @default(CITIZEN)
   address      String?
 
@@ -178,15 +168,11 @@ model User {
   // address (or an opaque owner reference). OPEN QUESTION: custodial address vs bytes32 owner ref.
   chainAddress String?  @unique
 
-<<<<<<< HEAD
-=======
   // Phase 1 Auth extensions
   googleId            String?   @unique
   resetPasswordToken  String?
   resetPasswordExpiry DateTime?
   isActive            Boolean   @default(true)
-
->>>>>>> 732c958 (Blockchain- integration)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -196,10 +182,7 @@ model User {
   ownershipRecords     PropertyOwner[]
   uploadedDocuments    Document[]
   appointments         Appointment[]
-<<<<<<< HEAD
-=======
   payments             Payment[]                  @relation("UserPayments")
->>>>>>> 732c958 (Blockchain- integration)
   verifications        VerificationRecord[]
   statusChanges        ApplicationStatusHistory[]
   auditLogs            AuditLog[]
@@ -226,14 +209,10 @@ model Property {
   chainPropertyId String?       @unique
   metadata        Json?
 
-<<<<<<< HEAD
-=======
   // Phase 3 Extensions (Khasra hierarchy & Chatur Seema)
   parentKhasra    String?
   totalAreaBigha  Decimal?       @db.Decimal(12, 2)
   chaturSeema     Json?          // { north, south, east, west }
-
->>>>>>> 732c958 (Blockchain- integration)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -338,20 +317,6 @@ model ApplicationStatusHistory {
 // This model assumes a payments table (PRD FR-07, Architecture section 26: "Payment records are stored in PostgreSQL").
 // Alternative: drop this model and put paymentStatus + paymentFailureMessage on Application.
 model Payment {
-<<<<<<< HEAD
-  id            String        @id @default(uuid())
-  applicationId String
-  status        PaymentStatus @default(INITIATED)
-  amountPaise   Int? // nullable until a fee is defined
-  failureReason String?
-  mockReference String?       @unique
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-
-  @@index([applicationId])
-=======
   id               String        @id @default(uuid())
   applicationId    String?
   appointmentId    String?       @unique
@@ -375,7 +340,6 @@ model Payment {
   @@index([applicationId])
   @@index([appointmentId])
   @@index([payerId])
->>>>>>> 732c958 (Blockchain- integration)
 }
 
 model VerificationRecord {
@@ -451,8 +415,6 @@ model Appointment {
   assistanceNeeded Boolean    @default(false)
   notes          String?
 
-<<<<<<< HEAD
-=======
   // Phase 3 & 4 Extensions (Buyer/Seller details, Transfer Scope, Chatur Seema)
   buyerId             String?
   buyerName           String?
@@ -466,8 +428,6 @@ model Appointment {
   transferAreaUnit    String?      @default("BIGHA")
   isPartialTransfer   Boolean      @default(false)
   chaturSeema         Json?
-
->>>>>>> 732c958 (Blockchain- integration)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -475,12 +435,9 @@ model Appointment {
   application Application? @relation(fields: [applicationId], references: [id])
   property    Property?    @relation(fields: [propertyId], references: [propertyId])
   documents   Document[]
-<<<<<<< HEAD
-=======
   verificationLog VerificationLog?
   payment         Payment?
   blockchainRecord BlockchainRecord?
->>>>>>> 732c958 (Blockchain- integration)
 
   // Slot availability is counted per office + date + slot.
   @@index([office, date, slot])
@@ -489,8 +446,6 @@ model Appointment {
 }
 
 // ─────────────────────────────────────────────────────────────
-<<<<<<< HEAD
-=======
 // Verification Logs (Sub-Registrar in-person e-KYC & approval)
 // ─────────────────────────────────────────────────────────────
 
@@ -538,7 +493,6 @@ model BlockchainRecord {
 }
 
 // ─────────────────────────────────────────────────────────────
->>>>>>> 732c958 (Blockchain- integration)
 // Blockchain
 // ─────────────────────────────────────────────────────────────
 
