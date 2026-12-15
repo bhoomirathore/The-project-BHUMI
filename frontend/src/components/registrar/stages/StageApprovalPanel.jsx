@@ -17,8 +17,14 @@ export default function StageApprovalPanel({ application }) {
   );
   const draft = application?.draftDocument;
   const draftOk = Boolean(draft && !draft.stale);
-  const paymentOk =
-    application?.paymentStatus === 'PAID' || application?.paymentStatus === 'SUCCESSFUL';
+  const paymentOk = Boolean(application?.paymentConfirmed);
+  const paymentDate = application?.paymentConfirmedAt
+    ? new Date(application.paymentConfirmedAt).toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      })
+    : '—';
 
   const summaryRows = [
     {
@@ -37,9 +43,11 @@ export default function StageApprovalPanel({ application }) {
       detail: draft?.sha256 ? `${draft.sha256.slice(0, 18)}…` : 'Not generated',
     },
     {
-      label: 'Stage 5 · Payment (Simulated)',
+      label: 'Stage 5 · Payment Confirmation',
       ok: paymentOk,
-      detail: paymentOk ? 'PAID' : 'PENDING',
+      detail: paymentOk
+        ? `Payment: confirmed by ${application?.paymentConfirmedBy || 'Sub-Registrar'} on ${paymentDate}`
+        : 'Pending confirmation',
     },
   ];
 

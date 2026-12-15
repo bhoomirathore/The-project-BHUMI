@@ -8,7 +8,6 @@ import {
   FileText,
   Loader2,
   ShieldCheck,
-  CreditCard,
   CalendarClock,
   Link2,
   AlertTriangle,
@@ -22,18 +21,7 @@ import TransactionStatusPill from '../../components/TransactionStatusPill';
 import DocumentUploadList from '@/components/application/DocumentUploadList';
 import applicationService from '../../services/applicationService';
 import kycService from '../../services/kycService';
-import paymentService from '../../services/paymentService';
 import propertyService from '../../services/propertyService';
-import verificationService from '../../services/verificationService';
-import { DEMO_FEE_CONFIG, getDemoFeeTotal } from '@/config/demoFees';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { DOCUMENT_TYPE_LABELS, APPLICATION_STATUSES } from '../../utils/statuses';
 import AppShell from '@/components/layout/AppShell';
 import PageHeader from '@/components/common/PageHeader';
@@ -64,7 +52,6 @@ export default function CitizenApplicationDetail() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [copiedHash, setCopiedHash] = useState(false);
-  const [payGatewayOpen, setPayGatewayOpen] = useState(false);
 
   const loadData = async () => {
     try {
@@ -105,20 +92,6 @@ export default function CitizenApplicationDetail() {
       toast.success('Mock Aadhaar KYC verification completed successfully.');
     } catch (err) {
       toast.error(err.message || 'Mock KYC failed.');
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const handleProcessPayment = async () => {
-    setActionLoading(true);
-    try {
-      const updated = await verificationService.simulateCitizenPayment(application.id);
-      setApplication(updated);
-      setPayGatewayOpen(false);
-      toast.success('Simulated demo fee payment completed (PAID).');
-    } catch (err) {
-      toast.error(err.message || 'Simulated payment failed.');
     } finally {
       setActionLoading(false);
     }
@@ -189,8 +162,6 @@ export default function CitizenApplicationDetail() {
   }
 
   const isKycVerified = application.kycStatus === 'VERIFIED' || true;
-  const isPaymentSuccess =
-    application.paymentStatus === 'SUCCESSFUL' || application.paymentStatus === 'PAID';
 
   return (
     <AppShell portal="citizen">
@@ -382,7 +353,9 @@ export default function CitizenApplicationDetail() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-muted-foreground">Payment</dt>
-                  <dd><TransactionStatusPill status={application.paymentStatus} type="payment" /></dd>
+                  <dd className="text-right font-medium text-foreground">
+                    {application.paymentConfirmed ? 'Confirmed by registrar' : 'Pending confirmation'}
+                  </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-muted-foreground">Blockchain</dt>
@@ -423,89 +396,6 @@ export default function CitizenApplicationDetail() {
                     'Start KYC (simulated)'
                   )}
                 </Button>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Payment */}
-          <Card className="shadow-card">
-            <CardHeader className="p-5 pb-3">
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <CreditCard className="h-4 w-4 text-primary" aria-hidden="true" />
-                  Demo Fees (Stage 5)
-                </CardTitle>
-                <TransactionStatusPill status={application.paymentStatus} type="payment" />
-              </div>
-              <CardDescription className="text-xs">
-                {DEMO_FEE_CONFIG.label}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="p-5 pt-0 space-y-3">
-              <dl className="divide-y rounded-lg border bg-background/40 px-3 py-1 text-xs">
-                {DEMO_FEE_CONFIG.items.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between py-1.5">
-                    <dt className="text-muted-foreground">{item.label}</dt>
-                    <dd className="font-mono font-medium">₹{item.amount}</dd>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between py-2 font-semibold">
-                  <dt>Total Demo Fees</dt>
-                  <dd className="font-mono">₹{getDemoFeeTotal()}</dd>
-                </div>
-              </dl>
-              {isPaymentSuccess ? (
-                <div className="flex items-center gap-2 rounded-lg border border-success/30 bg-success/15 p-3 text-xs font-semibold text-success-foreground">
-                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Demo payment received (PAID).</span>
-                </div>
-              ) : (
-                <>
-                  <Button
-                    className="w-full"
-                    disabled={actionLoading}
-                    onClick={() => setPayGatewayOpen(true)}
-                  >
-                    Pay Demo Fees (Simulated)
-                  </Button>
-                  <Dialog open={payGatewayOpen} onOpenChange={setPayGatewayOpen}>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Simulated Payment Gateway</DialogTitle>
-                        <DialogDescription>
-                          Mock payment for demo application {application.id}. No real money is charged.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="rounded-lg border bg-background/50 p-3 text-xs space-y-1.5">
-                        {DEMO_FEE_CONFIG.items.map((item) => (
-                          <div key={item.id} className="flex justify-between">
-                            <span className="text-muted-foreground">{item.label}</span>
-                            <span className="font-mono">₹{item.amount}</span>
-                          </div>
-                        ))}
-                        <div className="flex justify-between border-t pt-2 font-bold">
-                          <span>Total Payable (Demo)</span>
-                          <span className="font-mono">₹{getDemoFeeTotal()}</span>
-                        </div>
-                      </div>
-                      <DialogFooter>
-                        <Button variant="outline" onClick={() => setPayGatewayOpen(false)}>
-                          Cancel
-                        </Button>
-                        <Button disabled={actionLoading} onClick={handleProcessPayment}>
-                          {actionLoading ? (
-                            <>
-                              <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                              Processing...
-                            </>
-                          ) : (
-                            'Confirm Simulated Payment'
-                          )}
-                        </Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-                </>
               )}
             </CardContent>
           </Card>

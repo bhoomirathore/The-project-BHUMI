@@ -259,7 +259,9 @@ class MockStore {
       buyerPhone: buyer.phone || '9876543211',
       applicationStatus: isDraft ? APPLICATION_STATUSES.DRAFT : APPLICATION_STATUSES.SUBMITTED,
       kycStatus: KYC_STATUSES.PENDING,
-      paymentStatus: PAYMENT_STATUSES.INITIATED,
+      paymentConfirmed: false,
+      paymentConfirmedBy: null,
+      paymentConfirmedAt: null,
       blockchainStatus: null,
       txHash: null,
       submittedAt: isDraft
@@ -910,11 +912,18 @@ class MockStore {
     return deepClone(app);
   }
 
-  async simulateCitizenPayment(applicationId) {
-    await delay(250);
+  async toggleStage5PaymentConfirmation(applicationId, confirmed, registrarName = 'Sub-Registrar') {
+    await delay(120);
     const app = this.applications.find((a) => a.id === applicationId);
     if (!app) throw new Error('Application not found');
-    app.paymentStatus = 'PAID';
+    this._ensureStageMap(app);
+    if (app.currentStage !== 5 || app.stageStates[5] === 'DONE') {
+      throw new Error('Payment confirmation can only be changed while Stage 5 is in progress.');
+    }
+    const next = Boolean(confirmed);
+    app.paymentConfirmed = next;
+    app.paymentConfirmedBy = next ? registrarName : null;
+    app.paymentConfirmedAt = next ? new Date().toISOString() : null;
     return deepClone(app);
   }
 
@@ -923,8 +932,8 @@ class MockStore {
     const app = this.applications.find((a) => a.id === applicationId);
     if (!app) throw new Error('Application not found');
     if (app.currentStage !== 5) throw new Error('Application is not at Stage 5.');
-    if (app.paymentStatus !== 'PAID' && app.paymentStatus !== 'SUCCESSFUL') {
-      throw new Error('Demo payment must be PAID before advancing to Final Review.');
+    if (!app.paymentConfirmed) {
+      throw new Error('Payment confirmation checkbox must be ticked before advancing to Final Review.');
     }
     this._ensureStageMap(app);
     app.stageStates[5] = 'DONE';
@@ -950,8 +959,8 @@ class MockStore {
     if (!app.draftDocument || app.draftDocument.stale) {
       throw new Error('Stage 4 draft registry document is missing or stale.');
     }
-    if (app.paymentStatus !== 'PAID' && app.paymentStatus !== 'SUCCESSFUL') {
-      throw new Error('Stage 5 payment is still pending.');
+    if (!app.paymentConfirmed) {
+      throw new Error('Stage 5 payment confirmation is incomplete.');
     }
 
     this._ensureStageMap(app);
