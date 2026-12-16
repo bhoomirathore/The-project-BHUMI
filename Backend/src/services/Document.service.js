@@ -24,4 +24,4 @@ async function storeDocument(fileBuffer, originalName) {
   return doc;
 }
 
-module.exports = { storeDocument };
+module.exports = { storeDocument };// import the new service function in your route handler or controller where you handle file uploads.
