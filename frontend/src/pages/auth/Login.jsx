@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { toast } from 'sonner';
 import {
   ShieldCheck,
   Blocks,
@@ -11,13 +10,8 @@ import {
   Loader2,
   AlertCircle,
   LogIn,
-  User,
-  Landmark,
-  Building2,
-  ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
-import { isMockMode } from '../../api/client';
 import BrandLogo from '@/components/common/BrandLogo';
 import ThemeToggle from '@/components/common/ThemeToggle';
 import { staggerContainer, staggerItem } from '@/components/common/Reveal';
@@ -25,7 +19,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -35,19 +28,10 @@ const TRUST_POINTS = [
   { icon: FileCheck, title: 'Verified e-Registry', text: 'Download certificates that anyone can independently verify.' },
 ];
 
-// Mock login only matches on email; any password is accepted.
-const DEMO_ACCOUNTS = [
-  { role: 'Citizen', email: 'rajesh.singh@example.com', icon: User },
-  { role: 'Registrar', email: 'ramesh.sharma@example.com', icon: Landmark },
-  { role: 'HQ', email: 'mukesh.kumar@example.com', icon: Building2 },
-];
-const DEMO_PASSWORD = 'demo1234';
-
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -74,13 +58,6 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillDemo = (acct) => {
-    setEmail(acct.email);
-    setPassword(DEMO_PASSWORD);
-    setError('');
-    toast.info(`${acct.role} demo credentials filled`, { description: acct.email });
   };
 
   return (
@@ -196,61 +173,11 @@ export default function Login() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <Checkbox
-                      id="remember"
-                      checked={remember}
-                      onCheckedChange={(v) => setRemember(v === true)}
-                    />
-                    <Label htmlFor="remember" className="cursor-pointer text-xs font-normal text-muted-foreground sm:text-sm">
-                      Remember me
-                    </Label>
-                  </div>
-
                   <Button type="submit" size="lg" disabled={loading} className="mt-1 w-full font-bold">
                     {loading ? <Loader2 className="animate-spin" /> : <LogIn />}
                     {loading ? 'Signing in...' : 'Sign In'}
                   </Button>
-
-                  <div className="mt-2 text-center text-xs text-muted-foreground sm:text-sm">
-                    Don't have an account?{' '}
-                    <Link to="/auth/register" className="font-bold text-foreground underline-offset-4 hover:underline">
-                      Sign Up
-                    </Link>
-                  </div>
                 </form>
-
-                {isMockMode() && (
-                  <div className="mt-5 rounded-lg border bg-muted/30 p-3">
-                    <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-wider text-muted-foreground">
-                      Demo Accounts
-                    </div>
-                    <ul className="flex flex-col gap-1">
-                      {DEMO_ACCOUNTS.map((acct) => {
-                        const Icon = acct.icon;
-                        return (
-                          <li key={acct.email}>
-                            <button
-                              type="button"
-                              onClick={() => fillDemo(acct)}
-                              className="group flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                            >
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                              </span>
-                              <span className="w-16 shrink-0 font-semibold">{acct.role}</span>
-                              <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground group-hover:text-foreground">
-                                {acct.email}
-                              </span>
-                              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <p className="mt-2 text-[0.68rem] text-muted-foreground">Click a row to fill the form. Any password works in demo mode.</p>
-                  </div>
-                )}
               </CardContent>
             </Card>
           </motion.div>

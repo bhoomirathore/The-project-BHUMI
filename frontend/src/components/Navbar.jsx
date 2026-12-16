@@ -85,10 +85,6 @@ export default function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           <Button variant="outline" onClick={() => navigate('/auth/login')}>Sign In</Button>
-          <Button onClick={() => navigate('/auth/register')} className="group">
-            Get Started
-            <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
-          </Button>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
@@ -120,7 +116,6 @@ export default function Navbar() {
               <SearchCheck /> Verify Land
             </Button>
             <Button variant="secondary" className="w-full" onClick={() => { setOpen(false); navigate('/auth/login'); }}>Sign In</Button>
-            <Button className="w-full" onClick={() => { setOpen(false); navigate('/auth/register'); }}>Get Started</Button>
           </div>
         </SheetContent>
       </Sheet>
