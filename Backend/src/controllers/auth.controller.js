@@ -136,7 +136,7 @@ async function signup(req, res, next) {
  */
 async function login(req, res, next) {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     if (!email || !password) {
       return res.status(400).json({
@@ -223,9 +223,10 @@ async function googleCitizenLogin(req, res, next) {
       });
       googlePayload = ticket.getPayload();
     } catch (verifyErr) {
+      console.error("[AUTH] Google token verification failed:", verifyErr);
       return res.status(401).json({
         status: "error",
-        message: `Google Token Verification Failed: ${verifyErr.message}`,
+        message: "Google authentication failed.",
       });
     }
 
