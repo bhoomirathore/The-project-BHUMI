@@ -111,7 +111,28 @@ function makeDocs({ reviewed = false, mismatch = false } = {}) {
   return base;
 }
 
-export const INITIAL_USERS = [];
+export const INITIAL_USERS = [
+  {
+    id: 'usr-registrar-ramesh',
+    name: 'Ramesh Sharma',
+    email: 'ramesh.sharma@example.com',
+    phone: '9876543212',
+    role: 'REGISTRAR',
+    avatar: 'RS',
+    badge: 'REGISTRAR',
+    token: 'mock-token-registrar-ramesh',
+  },
+  {
+    id: 'usr-hq-mukesh',
+    name: 'Mukesh Kumar',
+    email: 'mukesh.kumar@example.com',
+    phone: '9876543213',
+    role: 'GOVERNMENT_HQ',
+    avatar: 'MK',
+    badge: 'GOV HQ',
+    token: 'mock-token-hq-mukesh',
+  },
+];
 
 export const INITIAL_PROPERTIES = [
   { propertyId: 'B.H.U.M.I-2026-MP-984210', plotNumber: 'PAS-001', khasraNumber: 'DEMO-KH-3001', state: 'Madhya Pradesh', district: 'Bhopal', tehsil: 'Berasia', village: 'Pasaiya', areaSqFt: 240084, landType: 'Agricultural', status: 'Active', ownerId: 'usr-citizen-rajesh', ownerName: 'Sandeep Piplotia', history: [] },

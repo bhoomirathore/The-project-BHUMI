@@ -77,11 +77,18 @@ class MockStore {
     });
   }
 
-  // --- AUTH ---
-  async login() {
-    const err = new Error('Mock authentication is disabled.');
-    err.status = 401;
-    throw err;
+  // --- AUTH (Registrar / HQ MVP demo only; Citizen uses real backend) ---
+  async login(email, _password) {
+    await delay();
+    const user = this.users.find(
+      (u) => u.email.toLowerCase() === (email || '').trim().toLowerCase()
+    );
+    if (!user) {
+      const err = new Error('Invalid email or password.');
+      err.status = 401;
+      throw err;
+    }
+    return deepClone(user);
   }
 
   async register() {

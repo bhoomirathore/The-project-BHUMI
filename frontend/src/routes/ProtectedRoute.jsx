@@ -22,7 +22,10 @@ export default function ProtectedRoute({ allowedRoles = [], children }) {
   }
 
   if (!isAuthenticated || !user) {
-    return <Navigate to="/auth/login" state={{ from: location }} replace />;
+    let portal = 'citizen';
+    if (allowedRoles.includes('REGISTRAR')) portal = 'registrar';
+    else if (allowedRoles.includes('GOVERNMENT_HQ')) portal = 'hq';
+    return <Navigate to={`/auth/login?portal=${portal}`} state={{ from: location }} replace />;
   }
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(role)) {
