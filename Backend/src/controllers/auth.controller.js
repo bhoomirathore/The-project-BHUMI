@@ -145,25 +145,17 @@ async function login(req, res, next) {
       });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = String(email).trim().toLowerCase();
 
-    // Fetch user with credentials
+    // Fetch user by email only
     const user = await prisma.user.findUnique({
       where: { email: normalizedEmail },
     });
 
-    if (!user) {
+    if (!user || !user.passwordHash) {
       return res.status(401).json({
         status: "error",
         message: "Invalid email or password.",
-      });
-    }
-
-    // Check if account has a local password (users who signed up via Google only)
-    if (!user.passwordHash) {
-      return res.status(401).json({
-        status: "error",
-        message: "This account was registered using Google Sign-In. Please sign in with Google or reset your password.",
       });
     }
 
@@ -231,15 +223,10 @@ async function googleCitizenLogin(req, res, next) {
       });
       googlePayload = ticket.getPayload();
     } catch (verifyErr) {
-      // In development/test mode without valid Google Client ID, allow simulated payloads if explicit dev flag
-      if (process.env.NODE_ENV !== "production" && req.body.simulatedPayload) {
-        googlePayload = req.body.simulatedPayload;
-      } else {
-        return res.status(401).json({
-          status: "error",
-          message: `Google Token Verification Failed: ${verifyErr.message}`,
-        });
-      }
+      return res.status(401).json({
+        status: "error",
+        message: `Google Token Verification Failed: ${verifyErr.message}`,
+      });
     }
 
     const { sub: googleId, email, name } = googlePayload;
