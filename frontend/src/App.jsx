@@ -7,7 +7,6 @@ import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import LandingPage from './pages/LandingPage';
 import PublicVerify from './pages/PublicVerify';
 import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
 
 import CitizenDashboard from './pages/citizen/Dashboard';
 import CitizenProperties from './pages/citizen/Properties';
@@ -58,8 +57,9 @@ export default function App() {
           <Route path="/auth/login" element={<Login />} />
           <Route path="/login" element={<Navigate to="/auth/login" replace />} />
 
-          <Route path="/auth/register" element={<Register />} />
-          <Route path="/register" element={<Navigate to="/auth/register" replace />} />
+          <Route path="/auth/register" element={<Navigate to="/auth/login" replace />} />
+          <Route path="/register" element={<Navigate to="/auth/login" replace />} />
+          <Route path="/auth/signup" element={<Navigate to="/auth/login" replace />} />
 
           {/* Citizen Portal Routes (Protected: CITIZEN) */}
           <Route

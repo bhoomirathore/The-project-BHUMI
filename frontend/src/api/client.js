@@ -1,7 +1,7 @@
 // API Client fetch wrapper
 // Attaches auth session token and normalizes responses and errors
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const isMockMode = () => {
   // Default is mock mode unless explicitly set to false
