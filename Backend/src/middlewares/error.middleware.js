@@ -64,15 +64,37 @@ function errorHandler(err, req, res, next) {
     });
   }
 
-  // General HTTP status and message fallback
-  const statusCode = err.statusCode || err.status || 500;
-  const message = err.message || "Internal Server Error";
+  // Handle Prisma connection / availability errors (e.g. P1001, P1002, P1008, P1017, PrismaClientInitializationError)
+  const isPrismaDbUnavailable =
+    err.name === "PrismaClientInitializationError" ||
+    err.name === "PrismaClientRustPanicError" ||
+    (typeof err.code === "string" && /^P1\d{3}$/.test(err.code));
+
+  if (isPrismaDbUnavailable) {
+    return res.status(503).json({
+      status: "error",
+      message: "Database unavailable. Please try again.",
+    });
+  }
+
+  // Catch any other Prisma error without leaking SQL, schema, or hostnames
+  if (typeof err.name === "string" && err.name.startsWith("Prisma")) {
+    return res.status(500).json({
+      status: "error",
+      message: "Something went wrong. Please try again.",
+    });
+  }
+
+  // General HTTP status and safe message fallback (never leak internal details in any environment)
+  const rawStatus = err.statusCode || err.status || 500;
+  const statusCode = rawStatus >= 400 && rawStatus < 600 ? rawStatus : 500;
 
   res.status(statusCode).json({
     status: "error",
-    message: statusCode === 500 && process.env.NODE_ENV === "production"
-      ? "An unexpected internal server error occurred."
-      : message,
+    message:
+      statusCode >= 500
+        ? "Something went wrong. Please try again."
+        : err.message || "Request could not be processed.",
   });
 }
 
