@@ -9,9 +9,9 @@ import Reveal, { staggerContainer, staggerItem } from '@/components/common/Revea
 import { cn } from '@/lib/utils';
 
 const servicesData = [
-  { number: '01', Icon: User, title: 'For Citizens', featured: false, route: '/citizen/dashboard', items: ['Land ownership verification', 'Registry appointment booking', 'E-registry download', 'Transaction history'] },
-  { number: '02', Icon: ShieldCheck, title: 'For Local Authorities', featured: true, route: '/authority/dashboard', items: ['Document verification', 'eKYC processing', 'Registry & mutation', 'Blockchain integration'] },
-  { number: '03', Icon: Landmark, title: 'For Government HQ', featured: false, route: '/government/dashboard', items: ['Registry monitoring', 'Analytics & reports', 'Tehsil-wise tracking', 'Dispute management'] },
+  { number: '01', Icon: User, title: 'For Citizens', featured: false, route: '/auth/login?portal=citizen', items: ['Land ownership verification', 'Registry appointment booking', 'E-registry download', 'Transaction history'] },
+  { number: '02', Icon: ShieldCheck, title: 'For Local Authorities', featured: true, route: '/auth/login?portal=registrar', items: ['Document verification', 'eKYC processing', 'Registry & mutation', 'Blockchain integration'] },
+  { number: '03', Icon: Landmark, title: 'For Government HQ', featured: false, route: '/auth/login?portal=hq', items: ['Registry monitoring', 'Analytics & reports', 'Tehsil-wise tracking', 'Dispute management'] },
 ];
 
 export default function Services() {

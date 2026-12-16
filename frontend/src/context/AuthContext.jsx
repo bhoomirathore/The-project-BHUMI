@@ -25,8 +25,8 @@ export function AuthProvider({ children }) {
     initAuth();
   }, []);
 
-  const login = async (email, password) => {
-    const loggedInUser = await authService.login(email, password);
+  const login = async (email, password, portal = 'citizen') => {
+    const loggedInUser = await authService.login(email, password, portal);
     setUser(loggedInUser);
     return loggedInUser;
   };

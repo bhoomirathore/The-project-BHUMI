@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 import {
   ShieldCheck,
   Blocks,
@@ -10,6 +11,10 @@ import {
   Loader2,
   AlertCircle,
   LogIn,
+  User,
+  Landmark,
+  Building2,
+  ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import BrandLogo from '@/components/common/BrandLogo';
@@ -21,6 +26,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 const TRUST_POINTS = [
   { icon: ShieldCheck, title: 'Tamper-proof records', text: 'Every title change is sealed with a cryptographic proof.' },
@@ -28,7 +34,26 @@ const TRUST_POINTS = [
   { icon: FileCheck, title: 'Verified e-Registry', text: 'Download certificates that anyone can independently verify.' },
 ];
 
+const PORTAL_TABS = [
+  { id: 'citizen', label: 'Citizen', icon: User, description: 'Sign in with your citizen account' },
+  { id: 'registrar', label: 'Registrar', icon: Landmark, description: 'Sub-Registrar portal (MVP demo)' },
+  { id: 'hq', label: 'Government HQ', icon: Building2, description: 'Government HQ portal (MVP demo)' },
+];
+
+const DEMO_ACCOUNTS_BY_PORTAL = {
+  registrar: { role: 'Registrar', email: 'ramesh.sharma@example.com', icon: Landmark },
+  hq: { role: 'HQ', email: 'mukesh.kumar@example.com', icon: Building2 },
+};
+const DEMO_PASSWORD = 'demo1234';
+
+function normalizePortal(value) {
+  if (value === 'registrar' || value === 'hq' || value === 'citizen') return value;
+  return 'citizen';
+}
+
 export default function Login() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [portal, setPortal] = useState(() => normalizePortal(searchParams.get('portal')));
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -37,13 +62,26 @@ export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
 
+  useEffect(() => {
+    const paramPortal = normalizePortal(searchParams.get('portal'));
+    setPortal(paramPortal);
+  }, [searchParams]);
+
+  const handleTabChange = (nextPortal) => {
+    setPortal(nextPortal);
+    setError('');
+    setEmail('');
+    setPassword('');
+    setSearchParams({ portal: nextPortal }, { replace: true });
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
     try {
-      const user = await login(email, password);
+      const user = await login(email, password, portal);
       if (user.role === 'CITIZEN') {
         navigate('/citizen/dashboard');
       } else if (user.role === 'REGISTRAR') {
@@ -59,6 +97,16 @@ export default function Login() {
       setLoading(false);
     }
   };
+
+  const fillDemo = (acct) => {
+    setEmail(acct.email);
+    setPassword(DEMO_PASSWORD);
+    setError('');
+    toast.info(`${acct.role} demo credentials filled`, { description: acct.email });
+  };
+
+  const activeTab = PORTAL_TABS.find((t) => t.id === portal) || PORTAL_TABS[0];
+  const demoAccount = DEMO_ACCOUNTS_BY_PORTAL[portal] || null;
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-background p-3 text-foreground sm:p-4 md:p-6">
@@ -116,9 +164,38 @@ export default function Login() {
             <Card className="shadow-card">
               <CardHeader className="items-center text-center">
                 <CardTitle className="text-2xl font-extrabold sm:text-3xl">Welcome Back</CardTitle>
-                <CardDescription>Sign in to access your account</CardDescription>
+                <CardDescription>{activeTab.description}</CardDescription>
               </CardHeader>
               <CardContent>
+                {/* Portal selector tabs */}
+                <div
+                  role="tablist"
+                  aria-label="Portal login selector"
+                  className="mb-5 grid grid-cols-3 gap-1 rounded-lg border bg-muted/40 p-1"
+                >
+                  {PORTAL_TABS.map(({ id, label, icon: TabIcon }) => {
+                    const selected = portal === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => handleTabChange(id)}
+                        className={cn(
+                          'flex items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+                          selected
+                            ? 'bg-background text-foreground shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        )}
+                      >
+                        <TabIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
                 {error && (
                   <Alert variant="destructive" className="mb-5">
                     <AlertCircle className="h-4 w-4" />
@@ -178,6 +255,31 @@ export default function Login() {
                     {loading ? 'Signing in...' : 'Sign In'}
                   </Button>
                 </form>
+
+                {demoAccount && (
+                  <div className="mt-5 rounded-lg border bg-muted/30 p-3">
+                    <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-wider text-muted-foreground">
+                      Demo account (MVP)
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fillDemo(demoAccount)}
+                      className="group flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                        <demoAccount.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="w-16 shrink-0 font-semibold">{demoAccount.role}</span>
+                      <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground group-hover:text-foreground">
+                        {demoAccount.email}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                    </button>
+                    <p className="mt-2 text-[0.68rem] text-muted-foreground">
+                      Click the row to fill the form. Any password works in demo mode.
+                    </p>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </motion.div>
