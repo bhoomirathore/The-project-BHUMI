@@ -74,7 +74,8 @@ enum LandType {
 
 // Only ACTIVE is stored. "Transfer in progress" is derived from an open Application.
 enum PropertyStatus {
-  ACTIVE
+  ACTIVE       // registered, has a current owner
+  UNREGISTERED // demo parcel with no owner yet (no currentOwnerId)
 }
 
 enum DocumentType {
@@ -92,6 +93,14 @@ enum DocumentType {
   BUYER_IMAGE_PROOF
   CHATUR_SEEMA
   WITNESS_DOCS
+  // Registrar-captured items (7-stage workflow, stage 3). Signatures are uploaded images in the MVP demo.
+  BUYER_PHOTO
+  SELLER_PHOTO
+  BUYER_SIGNATURE
+  SELLER_SIGNATURE
+  WITNESS1_SIGNATURE
+  WITNESS2_SIGNATURE
+  // The generated registry document (stage 4) is stored in RegistryDocument, not here.
   // E_REGISTRY  -- PENDING DECISION: generated on demand or stored as a document?
 }
 
@@ -121,6 +130,18 @@ enum AppointmentStatus {
   ANCHOR_FAILED
   COMPLETED
   CANCELLED
+  REJECTED
+}
+
+// Stage 4 document stays DRAFT until the chain confirms the transfer, then FINAL.
+enum RegistryDocumentStatus {
+  DRAFT
+  FINAL
+}
+
+enum StageAction {
+  COMPLETED
+  RETURNED
   REJECTED
 }
 
@@ -168,6 +189,10 @@ model User {
   // address (or an opaque owner reference). OPEN QUESTION: custodial address vs bytes32 owner ref.
   chainAddress String?  @unique
 
+  // Demo seed link to the Pasaiya GeoJSON owner (e.g. OWN-008). NULL for registrar/HQ and any non-seeded user.
+  ownerRef            String?   @unique
+  isDemo              Boolean   @default(false)
+
   // Phase 1 Auth extensions
   googleId            String?   @unique
   resetPasswordToken  String?
@@ -203,7 +228,13 @@ model Property {
   areaSqFt       Decimal        @db.Decimal(12, 2)
   landType       LandType
   status         PropertyStatus @default(ACTIVE)
-  currentOwnerId String
+  currentOwnerId String? // NULL for UNREGISTERED demo parcels
+
+  // Pasaiya demo parcels (from the GeoJSON). MP records use hectares; the GeoJSON gives sq m and hectares.
+  plotNumber     String?        @unique // e.g. PAS-001
+  areaSqM        Decimal?       @db.Decimal(12, 2)
+  areaHectares   Decimal?       @db.Decimal(10, 4)
+  geometry       Json?          // GeoJSON Polygon, WGS84 [lng, lat]. Demo boundaries, not official survey records.
 
   // bytes32 hex used on-chain (for example keccak256 of propertyId). Fill when registered on-chain.
   chainPropertyId String?       @unique
@@ -216,7 +247,7 @@ model Property {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  currentOwner     User            @relation("PropertyCurrentOwner", fields: [currentOwnerId], references: [id])
+  currentOwner     User?           @relation("PropertyCurrentOwner", fields: [currentOwnerId], references: [id])
   ownershipRecords PropertyOwner[]
   applications     Application[]
   appointments     Appointment[]
@@ -428,6 +459,17 @@ model Appointment {
   transferAreaUnit    String?      @default("BIGHA")
   isPartialTransfer   Boolean      @default(false)
   chaturSeema         Json?
+
+  // 7-stage registrar workflow
+  // 1 Submitted, 2 Identity & document verification, 3 Biometrics & signatures,
+  // 4 Registry document (draft), 5 Payment confirmation, 6 Final review & approval, 7 Blockchain sync & completion
+  currentStage          Int       @default(1)
+  // Stage 5: payment is not integrated in the MVP. The registrar confirms fees were received.
+  paymentConfirmedAt    DateTime?
+  paymentConfirmedById  String?
+  // Stage 6: the commit point. After this the blockchain write is automatic and irreversible.
+  finalApprovedAt       DateTime?
+  finalApprovedById     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -438,11 +480,14 @@ model Appointment {
   verificationLog VerificationLog?
   payment         Payment?
   blockchainRecord BlockchainRecord?
+  registryDocument RegistryDocument?
+  stageEvents      StageEvent[]
 
   // Slot availability is counted per office + date + slot.
   @@index([office, date, slot])
   @@index([userId])
   @@index([applicationId])
+  @@index([currentStage])
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -460,7 +505,9 @@ model VerificationLog {
   liveBuyerPhotoCid         String?  // Encrypted CID
   sellerSignatureHash       String?
   buyerSignatureHash        String?
-  witnessSignatureHash      String?
+  witnessSignatureHash      String? // witness 1
+  witness2SignatureHash     String?
+  liveSellerPhotoCid        String?
   generatedKhasraNumber     String?
   remarks                   String?
   verifiedAt                DateTime @default(now())
@@ -468,6 +515,43 @@ model VerificationLog {
   appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
 
   @@index([registrarId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7-stage workflow support
+// ─────────────────────────────────────────────────────────────
+
+// The generated registry document. DRAFT at stage 4, FINAL once the chain confirms (stage 7).
+// The SHA-256 covers the exact PDF bytes, which embed the captured photos and signature images.
+model RegistryDocument {
+  id               String                 @id @default(uuid())
+  appointmentId    String                 @unique
+  status           RegistryDocumentStatus @default(DRAFT)
+  fileName         String
+  storageReference String // private storage key, never a public URL
+  sha256           String                 @db.VarChar(66)
+  generatedById    String?
+  generatedAt      DateTime               @default(now())
+  finalizedAt      DateTime?
+  // Stale = something from stage 3 changed after generation; the document must be regenerated.
+  isStale          Boolean                @default(false)
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+// Audit trail of stage movements, including returns and rejections.
+model StageEvent {
+  id            String      @id @default(uuid())
+  appointmentId String
+  stage         Int // 1 to 7
+  action        StageAction
+  actorId       String?     // NULL = system
+  note          String?
+  createdAt     DateTime    @default(now())
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([appointmentId, createdAt])
 }
 
 // ─────────────────────────────────────────────────────────────

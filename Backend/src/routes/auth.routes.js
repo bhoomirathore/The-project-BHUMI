@@ -26,22 +26,29 @@ const router = express.Router();
 const authController = require("../controllers/auth.controller");
 const { protect } = require("../middlewares/auth.middleware");
 
+const disabledEndpoint = (_req, res) => {
+  res.status(404).json({
+    status: "error",
+    message: "This authentication endpoint is disabled.",
+  });
+};
+
 // ── Public Routes ─────────────────────────────────────────────────────────────
 
-// Citizen self-registration
-router.post("/signup", authController.signup);
+// Citizen self-registration (disabled: login-only platform)
+router.post("/signup", disabledEndpoint);
 
 // Multi-role credential login (Citizen, Registrar, Government HQ)
 router.post("/login", authController.login);
 
-// Citizen-only Google OAuth verification
-router.post("/google", authController.googleCitizenLogin);
+// Citizen-only Google OAuth verification (disabled: login-only platform)
+router.post("/google", disabledEndpoint);
 
-// Request password reset token / link
-router.post("/forgot-password", authController.forgotPassword);
+// Request password reset token / link (disabled: login-only platform)
+router.post("/forgot-password", disabledEndpoint);
 
-// Verify token and set new password
-router.post("/reset-password", authController.resetPassword);
+// Verify token and set new password (disabled: login-only platform)
+router.post("/reset-password", disabledEndpoint);
 
 // ── Protected Routes ──────────────────────────────────────────────────────────
 
