@@ -137,6 +137,41 @@ export function getKycStatusMeta(status) {
   }
 }
 
+export function getAppointmentStatusMeta(status) {
+  switch (status) {
+    case 'PENDING':
+      return { label: 'Pending Review', variant: 'warning' };
+    case 'SCHEDULED':
+      return { label: 'Scheduled', variant: 'info' };
+    case 'OFFLINE_VERIFIED':
+      return { label: 'Approved · Identity Verified', variant: 'info' };
+    case 'DOCS_VERIFIED':
+      return { label: 'Approved · Docs Verified', variant: 'info' };
+    case 'TRANSFER_INITIATED':
+      return { label: 'Transfer Initiated', variant: 'info' };
+    case 'KHASRA_GENERATED':
+      return { label: 'Khasra Generated', variant: 'info' };
+    case 'PAYMENT_PENDING':
+      return { label: 'Approved · Payment Pending', variant: 'warning' };
+    case 'PAID':
+      return { label: 'Paid · Ready for Registry', variant: 'info' };
+    case 'ANCHORING':
+      return { label: 'Anchoring on Blockchain', variant: 'warning' };
+    case 'ANCHOR_FAILED':
+      return { label: 'Anchor Failed', variant: 'error' };
+    case 'APPROVED':
+      return { label: 'Approved', variant: 'success' };
+    case 'COMPLETED':
+      return { label: 'Approved & Completed', variant: 'success' };
+    case 'REJECTED':
+      return { label: 'Rejected', variant: 'error' };
+    case 'CANCELLED':
+      return { label: 'Cancelled', variant: 'neutral' };
+    default:
+      return { label: status || 'Pending', variant: 'neutral' };
+  }
+}
+
 export function getPaymentStatusMeta(status) {
   switch (status) {
     case PAYMENT_STATUSES.SUCCESSFUL:

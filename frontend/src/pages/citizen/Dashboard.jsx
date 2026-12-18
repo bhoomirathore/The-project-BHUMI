@@ -17,6 +17,8 @@ import {
   MapPin,
   RefreshCw,
   ChevronDown,
+  Trash2,
+  Clock,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '../../hooks/useAuth';
@@ -31,6 +33,7 @@ import Section from '@/components/common/Section';
 import EmptyState from '@/components/common/EmptyState';
 import { staggerContainer, staggerItem } from '@/components/common/Reveal';
 import TransactionStatusPill from '@/components/TransactionStatusPill';
+import { APPOINTMENT_PURPOSE_LABELS } from '@/utils/appointmentPurposes';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -98,6 +101,15 @@ export default function CitizenDashboard() {
   const [propertiesError, setPropertiesError] = useState(null);
   const [applications, setApplications] = useState([]);
   const [appointments, setAppointments] = useState([]);
+  const [dismissedAppointmentIds, setDismissedAppointmentIds] = useState(() => {
+    try {
+      const uid = authService.getCurrentUser()?.id || 'anon';
+      const raw = localStorage.getItem(`bhumi_dismissed_appts_${uid}`);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
   const [loading, setLoading] = useState(true);
 
   const loadProperties = async (userId) => {
@@ -147,10 +159,45 @@ export default function CitizenDashboard() {
     }
   };
 
-  const todayStr = new Date().toISOString().split('T')[0];
-  const scheduledUpcoming = appointments.filter(
-    (a) => a.status === 'SCHEDULED' && a.date >= todayStr
+  const handleDismissAppointment = (appointmentId) => {
+    setDismissedAppointmentIds((prev) => {
+      const updated = Array.from(new Set([...prev, appointmentId]));
+      try {
+        const uid = activeUser?.id || 'anon';
+        localStorage.setItem(`bhumi_dismissed_appts_${uid}`, JSON.stringify(updated));
+      } catch {
+        // ignore storage errors
+      }
+      return updated;
+    });
+    toast.success('Appointment removed from dashboard.');
+  };
+
+  const visibleAppointments = useMemo(
+    () => appointments.filter((a) => !dismissedAppointmentIds.includes(a.id)),
+    [appointments, dismissedAppointmentIds]
   );
+
+  const REMOVABLE_APPOINTMENT_STATUSES = new Set([
+    'OFFLINE_VERIFIED',
+    'DOCS_VERIFIED',
+    'TRANSFER_INITIATED',
+    'KHASRA_GENERATED',
+    'PAYMENT_PENDING',
+    'PAID',
+    'ANCHORING',
+    'APPROVED',
+    'COMPLETED',
+    'REJECTED',
+    'CANCELLED',
+  ]);
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  const scheduledUpcoming = visibleAppointments.filter((a) => {
+    const datePart = a.date ? String(a.date).slice(0, 10) : '';
+    const isFinished = ['COMPLETED', 'REJECTED', 'CANCELLED'].includes(a.status);
+    return !isFinished && datePart >= todayStr;
+  });
   const nextAppt = scheduledUpcoming[0] || null;
 
   // Derive states from property data for subtitle
@@ -645,8 +692,11 @@ export default function CitizenDashboard() {
                   </span>
 
                   {nextAppt && (
-                    <div className="flex items-center gap-2 text-xs text-primary-foreground/90 font-medium">
-                      <span>Next appointment: {nextAppt.date}, {nextAppt.slot}, {nextAppt.office}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-primary-foreground/90 font-medium">
+                      <span>
+                        Next appointment: {String(nextAppt.date).slice(0, 10)}, {nextAppt.slot}, {nextAppt.office}
+                      </span>
+                      <TransactionStatusPill status={nextAppt.status} type="appointment" className="text-[10px]" />
                       {nextAppt.isDraft && (
                         <span className="inline-flex items-center gap-1 rounded bg-warning/20 border border-warning/40 px-1.5 py-0.5 text-[10px] font-bold text-warning-foreground">
                           <AlertCircle className="h-3 w-3" />
@@ -686,6 +736,70 @@ export default function CitizenDashboard() {
           </Link>
         </div>
       </Section>
+
+      {/* 2.5 Appointment Status */}
+      {visibleAppointments.length > 0 && (
+        <Section
+          title="Appointment Status"
+          description="Track your Sub-Registrar office appointments. Approved or completed appointments can be removed."
+        >
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {visibleAppointments.map((apt) => {
+              const dateStr = apt.date ? String(apt.date).slice(0, 10) : '—';
+              const canRemove = REMOVABLE_APPOINTMENT_STATUSES.has(apt.status);
+              return (
+                <Card key={apt.id} className="border-border/80 bg-card shadow-card">
+                  <CardContent className="p-4 sm:p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-foreground">
+                            {APPOINTMENT_PURPOSE_LABELS[apt.purpose] || apt.purpose}
+                          </span>
+                          <TransactionStatusPill status={apt.status} type="appointment" />
+                        </div>
+                        {apt.propertyId && (
+                          <p className="mt-1 font-mono text-xs text-muted-foreground">
+                            Property: <span className="font-semibold text-foreground">{apt.propertyId}</span>
+                            {apt.property?.khasraNumber ? ` · Khasra ${apt.property.khasraNumber}` : ''}
+                          </p>
+                        )}
+                      </div>
+                      {canRemove && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDismissAppointment(apt.id)}
+                          className="h-8 px-2 text-xs text-muted-foreground hover:text-destructive shrink-0"
+                          title="Remove from dashboard"
+                        >
+                          <Trash2 className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+                          Remove
+                        </Button>
+                      )}
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground border-t border-border/60 pt-3">
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+                        {apt.office}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        {dateStr}
+                      </span>
+                      <span className="flex items-center gap-1.5 font-mono">
+                        <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        {apt.slot}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </Section>
+      )}
 
       {/* 3. Check Application Status (renamed from Recent Activity) */}
       <Section

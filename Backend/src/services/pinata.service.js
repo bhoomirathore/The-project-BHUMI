@@ -40,7 +40,8 @@ const PINATA_API_URL = "https://api.pinata.cloud/pinning/pinFileToIPFS";
  */
 function getGatewayUrl(cid) {
   if (!cid) return "";
-  const baseGateway = (process.env.PINATA_GATEWAY_URL || "https://gateway.pinata.cloud").replace(/\/+$/, "");
+  const rawGateway = (process.env.PINATA_GATEWAY_URL || "").trim().replace(/\/+$/, "");
+  const baseGateway = /^https?:\/\//i.test(rawGateway) ? rawGateway : "https://gateway.pinata.cloud";
   return `${baseGateway}/ipfs/${cid}`;
 }
 
@@ -55,14 +56,16 @@ function getGatewayUrl(cid) {
  * @returns {Promise<{cid: string, gatewayUrl: string, sizeBytes: number}>}
  */
 async function uploadFileToIPFS(fileBuffer, fileName, customMetadata = {}) {
-  const { PINATA_API_KEY, PINATA_SECRET_API_KEY, PINATA_JWT } = process.env;
+  const PINATA_API_KEY = (process.env.PINATA_API_KEY || "").trim();
+  const PINATA_SECRET_API_KEY = (process.env.PINATA_SECRET_API_KEY || "").trim();
+  const PINATA_JWT = (process.env.PINATA_JWT || "").trim();
+
+  const isPlaceholder = (val) =>
+    !val || val.includes("YOUR_") || val.includes("your_") || val.includes("mock_");
 
   const hasValidCredentials =
-    PINATA_JWT ||
-    (PINATA_API_KEY &&
-      PINATA_SECRET_API_KEY &&
-      !PINATA_API_KEY.includes("YOUR_") &&
-      !PINATA_API_KEY.includes("mock_"));
+    !isPlaceholder(PINATA_JWT) ||
+    (!isPlaceholder(PINATA_API_KEY) && !isPlaceholder(PINATA_SECRET_API_KEY));
 
   // Development mock fallback if Pinata keys are not yet configured
   if (!hasValidCredentials) {
@@ -99,18 +102,27 @@ async function uploadFileToIPFS(fileBuffer, fileName, customMetadata = {}) {
     ...formData.getHeaders(),
   };
 
-  if (PINATA_JWT) {
+  if (!isPlaceholder(PINATA_JWT)) {
     headers.Authorization = `Bearer ${PINATA_JWT}`;
   } else {
     headers.pinata_api_key = PINATA_API_KEY;
     headers.pinata_secret_api_key = PINATA_SECRET_API_KEY;
   }
 
-  const response = await axios.post(PINATA_API_URL, formData, {
-    maxContentLength: Infinity,
-    maxBodyLength: Infinity,
-    headers,
-  });
+  let response;
+  try {
+    response = await axios.post(PINATA_API_URL, formData, {
+      maxContentLength: Infinity,
+      maxBodyLength: Infinity,
+      timeout: 15000,
+      headers,
+    });
+  } catch (err) {
+    const detail = err.response?.data?.error?.details || err.response?.data?.error || err.message;
+    const wrapped = new Error(`Pinata upload failed: ${detail}`);
+    wrapped.statusCode = err.response?.status || 502;
+    throw wrapped;
+  }
 
   const cid = response.data.IpfsHash;
 
@@ -122,7 +134,43 @@ async function uploadFileToIPFS(fileBuffer, fileName, customMetadata = {}) {
   };
 }
 
+/**
+ * Fetches a pinned file buffer from Pinata's IPFS gateway using its CID.
+ *
+ * @param {string} cid - Plaintext IPFS Content Identifier
+ * @returns {Promise<Buffer>} - Raw binary file buffer
+ */
+async function fetchFileFromIPFS(cid) {
+  if (!cid || typeof cid !== "string") {
+    const err = new Error("Invalid IPFS CID provided for retrieval.");
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const url = getGatewayUrl(cid);
+  const headers = {};
+  const PINATA_JWT = (process.env.PINATA_JWT || "").trim();
+  if (PINATA_JWT && !PINATA_JWT.includes("YOUR_") && !PINATA_JWT.includes("your_") && !PINATA_JWT.includes("mock_")) {
+    headers.Authorization = `Bearer ${PINATA_JWT}`;
+  }
+
+  try {
+    const response = await axios.get(url, {
+      responseType: "arraybuffer",
+      timeout: 20000,
+      headers,
+    });
+    return Buffer.from(response.data);
+  } catch (err) {
+    const detail = err.response?.statusText || err.message;
+    const wrapped = new Error(`Failed to fetch document from Pinata IPFS: ${detail}`);
+    wrapped.statusCode = err.response?.status || 502;
+    throw wrapped;
+  }
+}
+
 module.exports = {
   uploadFileToIPFS,
+  fetchFileFromIPFS,
   getGatewayUrl,
 };

@@ -80,6 +80,70 @@ export const registrarService = {
     );
     return res?.data || res;
   },
+
+  async uploadBiometric(appointmentId, file, documentType) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('documentType', documentType);
+    const res = await apiClient.postForm(
+      `/registrar/appointments/${encodeURIComponent(appointmentId)}/biometrics`,
+      formData
+    );
+    return res?.data?.document || res;
+  },
+
+  async removeBiometric(appointmentId, documentType) {
+    const res = await apiClient.delete(
+      `/registrar/appointments/${encodeURIComponent(appointmentId)}/biometrics/${encodeURIComponent(documentType)}`
+    );
+    return res?.data || res;
+  },
+
+  async previewDocument(docId) {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+    let token = null;
+    try {
+      const session = sessionStorage.getItem('bhumi_session');
+      if (session) {
+        token = JSON.parse(session)?.token || null;
+      }
+    } catch {
+      token = null;
+    }
+
+    const response = await fetch(
+      `${baseUrl}/registrar/documents/${encodeURIComponent(docId)}/preview`,
+      {
+        method: 'GET',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      }
+    );
+
+    if (!response.ok) {
+      let payload = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+      const err = new Error(
+        payload?.message || `Document preview failed (HTTP ${response.status})`
+      );
+      err.status = response.status;
+      err.code = payload?.code || null;
+      err.data = payload?.data || null;
+      throw err;
+    }
+
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    return {
+      verified: true,
+      objectUrl,
+      mimeType: response.headers.get('content-type') || blob.type || 'application/octet-stream',
+      storedHash: response.headers.get('x-document-hash') || null,
+    };
+  },
 };
 
 export default registrarService;

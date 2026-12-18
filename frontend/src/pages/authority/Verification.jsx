@@ -54,9 +54,11 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { isMockMode } from '@/api/client';
 import applicationService from '@/services/applicationService';
 import authService from '@/services/authService';
 import propertyService from '@/services/propertyService';
+import registrarService from '@/services/registrarService';
 import verificationService from '@/services/verificationService';
 import { WORKFLOW_STAGES } from '@/utils/statuses';
 
@@ -153,9 +155,15 @@ export default function Verification() {
     try {
       const app = await applicationService.getApplicationById(id);
       setApplication(app);
-      if (app?.propertyId) {
-        const prop = await propertyService.getPropertyById(app.propertyId);
-        setProperty(prop);
+      if (app?.property) {
+        setProperty(app.property);
+      } else if (app?.propertyId) {
+        try {
+          const prop = await propertyService.getPropertyById(app.propertyId);
+          setProperty(prop);
+        } catch {
+          // Registrar role cannot call /citizen/properties; rely on app.property
+        }
       }
     } catch (err) {
       console.error(err);
@@ -278,12 +286,45 @@ export default function Verification() {
       );
     }
     if (stage === 2) {
+      if (!isMockMode()) {
+        return runAction(async () => {
+          await registrarService.verifyIdentity(application.id, {
+            offlinePresenceVerified: true,
+            ekycVerified: true,
+            docsVerified: true,
+          });
+          return {
+            ...application,
+            applicationStatus: 'UNDER_VERIFICATION',
+            appointmentStatus: 'OFFLINE_VERIFIED',
+            currentStage: 3,
+          };
+        }, 'Stage 2 complete — moved to Biometrics & Signatures');
+      }
       return runAction(
         () => verificationService.completeStage2(application.id),
         'Stage 2 complete — moved to Biometrics & Signatures'
       );
     }
     if (stage === 3) {
+      if (!isMockMode()) {
+        const b = application.biometrics || {};
+        return runAction(async () => {
+          await registrarService.initiateTransfer(application.id, {
+            sellerSignatureHash: b.sellerSignature?.fileHash || undefined,
+            buyerSignatureHash: b.buyerSignature?.fileHash || undefined,
+            witnessSignatureHash:
+              b.witness1Signature?.fileHash || b.witness2Signature?.fileHash || undefined,
+            mapAndChaturSeemaVerified: true,
+          });
+          return {
+            ...application,
+            applicationStatus: 'UNDER_VERIFICATION',
+            appointmentStatus: 'TRANSFER_INITIATED',
+            currentStage: 4,
+          };
+        }, 'Stage 3 complete — moved to Registry Document (Draft)');
+      }
       return runAction(
         () => verificationService.completeStage3(application.id),
         'Stage 3 complete — moved to Registry Document (Draft)'
@@ -457,17 +498,50 @@ export default function Verification() {
                     documents={application.documents || []}
                     identityVerified={Boolean(application.identityVerified)}
                     disabled={busy || isTerminal}
-                    onOpenDoc={(docId) =>
-                      runAction(() => verificationService.markDocumentOpened(application.id, docId))
-                    }
-                    onReviewDoc={(docId, status) =>
-                      runAction(() =>
+                    onOpenDoc={(docId) => {
+                      if (!isMockMode()) {
+                        setApplication((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                documents: (prev.documents || []).map((d) =>
+                                  (d.docId || d.id) === docId ? { ...d, opened: true } : d
+                                ),
+                              }
+                            : prev
+                        );
+                        return;
+                      }
+                      return runAction(() => verificationService.markDocumentOpened(application.id, docId));
+                    }}
+                    onReviewDoc={(docId, status) => {
+                      if (!isMockMode()) {
+                        setApplication((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                documents: (prev.documents || []).map((d) =>
+                                  (d.docId || d.id) === docId
+                                    ? { ...d, opened: true, reviewStatus: status }
+                                    : d
+                                ),
+                              }
+                            : prev
+                        );
+                        toast.success(status === 'OK' ? 'Document verified (OK)' : 'Document marked with problem');
+                        return;
+                      }
+                      return runAction(() =>
                         verificationService.reviewDocument(application.id, docId, status)
-                      )
-                    }
-                    onToggleIdentity={(val) =>
-                      runAction(() => verificationService.setIdentityVerified(application.id, val))
-                    }
+                      );
+                    }}
+                    onToggleIdentity={(val) => {
+                      if (!isMockMode()) {
+                        setApplication((prev) => (prev ? { ...prev, identityVerified: val } : prev));
+                        return;
+                      }
+                      return runAction(() => verificationService.setIdentityVerified(application.id, val));
+                    }}
                   />
                 )}
 
@@ -476,9 +550,45 @@ export default function Verification() {
                     biometrics={application.biometrics || {}}
                     sellerName={application.sellerName}
                     buyerName={application.buyerName}
-                    onUpdateBiometrics={(patch) =>
-                      runAction(() => verificationService.updateBiometrics(application.id, patch))
-                    }
+                    onUploadBiometric={async (slotKey, documentType, file) => {
+                      const doc = await registrarService.uploadBiometric(
+                        application.id,
+                        file,
+                        documentType
+                      );
+                      const previewUrl = URL.createObjectURL(file);
+                      setApplication((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              biometrics: {
+                                ...(prev.biometrics || {}),
+                                [slotKey]: {
+                                  docId: doc.docId || doc.id,
+                                  type: doc.type || documentType,
+                                  fileName: doc.fileName || file.name,
+                                  mimeType: doc.mimeType || file.type,
+                                  fileHash: doc.fileHash,
+                                  cid: doc.cid,
+                                  gatewayUrl: doc.gatewayUrl,
+                                  previewUrl,
+                                },
+                              },
+                            }
+                          : prev
+                      );
+                      toast.success(`${documentType.replace(/_/g, ' ')} uploaded to Pinata IPFS.`);
+                    }}
+                    onRemoveBiometric={async (slotKey, documentType) => {
+                      await registrarService.removeBiometric(application.id, documentType);
+                      setApplication((prev) => {
+                        if (!prev) return prev;
+                        const nextBio = { ...(prev.biometrics || {}) };
+                        delete nextBio[slotKey];
+                        return { ...prev, biometrics: nextBio };
+                      });
+                      toast.success(`${documentType.replace(/_/g, ' ')} removed.`);
+                    }}
                   />
                 )}
 

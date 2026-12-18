@@ -56,18 +56,28 @@ export default function Dashboard() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [txLoading, setTxLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [stageFilter, setStageFilter] = useState(null);
 
   useEffect(() => {
     applicationService
       .getAllApplications()
-      .then((list) => setApplications(Array.isArray(list) ? list : []))
-      .catch(console.error)
+      .then((list) => {
+        setLoadError('');
+        setApplications(Array.isArray(list) ? list : []);
+      })
+      .catch((err) => {
+        console.error('Failed to load registrar queue:', err);
+        setLoadError(err?.message || 'Unable to load registrar appointments.');
+      })
       .finally(() => setLoading(false));
     transactionService
       .getAllTransactions()
       .then((list) => setTransactions(Array.isArray(list) ? list : []))
-      .catch(console.error)
+      .catch((err) => {
+        console.error('Failed to load transactions:', err);
+        setTransactions([]);
+      })
       .finally(() => setTxLoading(false));
   }, []);
 
@@ -197,6 +207,12 @@ export default function Dashboard() {
           description={headerDescription}
           actions={headerActions}
         />
+
+        {loadError && (
+          <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            {loadError}
+          </div>
+        )}
 
         {/* KPI Row — every count computed directly from applications */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -30,15 +30,20 @@ async function request(endpoint, options = {}) {
     ...options.headers,
   };
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs || 20000);
+
   const config = {
     ...options,
     headers,
+    signal: options.signal || controller.signal,
   };
 
   const url = `${BASE_URL}${endpoint}`;
 
   try {
     const response = await fetch(url, config);
+    clearTimeout(timeoutId);
 
     let data;
     const contentType = response.headers.get('content-type');
@@ -51,6 +56,12 @@ async function request(endpoint, options = {}) {
     if (!response.ok) {
       if (response.status === 401) {
         sessionStorage.removeItem('bhumi_session');
+        if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/auth/login')) {
+          const isAuthority = window.location.pathname.startsWith('/authority');
+          const isGov = window.location.pathname.startsWith('/government');
+          const portalParam = isAuthority ? '?portal=registrar' : isGov ? '?portal=government' : '?portal=citizen';
+          window.location.replace(`/auth/login${portalParam}`);
+        }
       }
       const errorMessage =
         (typeof data === 'object' && data?.message) ||
@@ -64,6 +75,12 @@ async function request(endpoint, options = {}) {
 
     return data;
   } catch (err) {
+    clearTimeout(timeoutId);
+    if (err.name === 'AbortError') {
+      const timeoutErr = new Error('Request timed out. Please check if the backend server is running.');
+      timeoutErr.status = 408;
+      throw timeoutErr;
+    }
     if (!err.status) {
       err.status = 500;
     }

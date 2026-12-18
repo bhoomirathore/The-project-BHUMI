@@ -87,6 +87,7 @@ async function bookAppointment(req, res, next) {
       isPartialTransfer = false,
       chaturSeema,
       notes,
+      documents,
     } = req.body;
 
     // Validate mandatory fields
@@ -171,6 +172,23 @@ async function bookAppointment(req, res, next) {
         property: true,
       },
     });
+
+    // Attach any pre-staged documents (uploaded via POST /api/documents/upload)
+    const docIds = Array.isArray(documents)
+      ? documents.map((d) => d?.docId || d?.id).filter(Boolean)
+      : [];
+    if (docIds.length > 0) {
+      await prisma.document.updateMany({
+        where: {
+          id: { in: docIds },
+          uploadedById: userId,
+        },
+        data: {
+          appointmentId: appointment.id,
+          state: "ATTACHED",
+        },
+      });
+    }
 
     res.status(201).json({
       status: "success",

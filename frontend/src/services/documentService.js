@@ -70,7 +70,8 @@ export const documentService = {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('documentType', type);
-    return await apiClient.postForm('/documents/upload', formData);
+    const res = await apiClient.postForm('/documents/upload', formData);
+    return res?.data || res;
   },
 
   async verifyIntegrity(docId, applicationId) {

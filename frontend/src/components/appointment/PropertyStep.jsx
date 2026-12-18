@@ -33,7 +33,7 @@ export default function PropertyStep({
           className="flex flex-col gap-3"
         >
           {properties.map((prop) => {
-            const isBlocked = prop.status !== 'Active';
+            const isBlocked = prop.status?.toUpperCase() !== 'ACTIVE';
             const isSelected = selectedPropertyId === prop.propertyId;
             const inputId = `prop-${prop.propertyId}`;
 

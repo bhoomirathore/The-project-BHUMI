@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import {
   getApplicationStatusMeta,
+  getAppointmentStatusMeta,
   getTransactionStatusMeta,
   getKycStatusMeta,
   getPaymentStatusMeta,
@@ -23,6 +24,8 @@ export default function TransactionStatusPill({ status, type = 'application', cl
   let meta;
   if (type === 'blockchain') {
     meta = getTransactionStatusMeta(status);
+  } else if (type === 'appointment') {
+    meta = getAppointmentStatusMeta(status);
   } else if (type === 'kyc') {
     meta = getKycStatusMeta(status);
   } else if (type === 'payment') {

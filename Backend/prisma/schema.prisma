@@ -1,31 +1,371 @@
-// B.H.U.M.I. Prisma schema (MVP, v2)
-//
-// Written against the current frontend (frontend/src) and the decisions made so far:
-//   1. One table for the whole transaction (Application) instead of applications + transfers + mutations.
-//   2. Vocabulary follows the PRD (statuses, KYC, payment values).
-//   3. Three roles only: CITIZEN, REGISTRAR, GOVERNMENT_HQ.
-//   5. Staged document uploads (a Document can exist before it is attached).
-//   6. HQ screens are sample-only, so there are no HQ/analytics/dispute tables.
-//   7. KYC status lives on the Application (no KycRecord table).
-//
-// Still open (marked PENDING DECISION below): payments, E_REGISTRY document type,
-// and whether appointment documents move onto the application.
-//
-// Rules Prisma cannot express (partial unique indexes, CHECK constraints, sequence) are in
-// partial-indexes.sql and must be added to the migration by hand.
-
 generator client {
   provider = "prisma-client-js"
 }
 
+// prisma/schema.prisma
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url  	    = env("DATABASE_URL")
+  // uncomment next line if you use Prisma <5.10
+  // directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
-// ─────────────────────────────────────────────────────────────
-// Enums
-// ─────────────────────────────────────────────────────────────
+model User {
+  id                   String                     @id @default(uuid())
+  name                 String
+  email                String                     @unique
+  role                 Role                       @default(CITIZEN)
+  createdAt            DateTime                   @default(now())
+  address              String?
+  chainAddress         String?                    @unique
+  passwordHash         String?
+  phone                String?                    @unique
+  updatedAt            DateTime                   @updatedAt
+  googleId             String?                    @unique
+  isActive             Boolean                    @default(true)
+  resetPasswordExpiry  DateTime?
+  resetPasswordToken   String?
+  isDemo               Boolean                    @default(false)
+  ownerRef             String?                    @unique
+  applicationsAsBuyer  Application[]              @relation("ApplicationBuyer")
+  applicationsAsSeller Application[]              @relation("ApplicationSeller")
+  statusChanges        ApplicationStatusHistory[]
+  appointments         Appointment[]
+  auditLogs            AuditLog[]
+  uploadedDocuments    Document[]
+  payments             Payment[]                  @relation("UserPayments")
+  ownedProperties      Property[]                 @relation("PropertyCurrentOwner")
+  ownershipRecords     PropertyOwner[]
+  verifications        VerificationRecord[]
+}
+
+model Property {
+  propertyId       String          @id
+  khasraNumber     String
+  state            String          @default("Madhya Pradesh")
+  district         String
+  tehsil           String
+  village          String
+  areaSqFt         Decimal         @db.Decimal(12, 2)
+  landType         LandType
+  status           PropertyStatus  @default(ACTIVE)
+  currentOwnerId   String?
+  chainPropertyId  String?         @unique
+  metadata         Json?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  chaturSeema      Json?
+  parentKhasra     String?
+  totalAreaBigha   Decimal?        @db.Decimal(12, 2)
+  areaHectares     Decimal?        @db.Decimal(10, 4)
+  areaSqM          Decimal?        @db.Decimal(12, 2)
+  geometry         Json?
+  plotNumber       String?         @unique
+  applications     Application[]
+  appointments     Appointment[]
+  currentOwner     User?           @relation("PropertyCurrentOwner", fields: [currentOwnerId], references: [id])
+  ownershipRecords PropertyOwner[]
+
+  @@unique([district, tehsil, village, khasraNumber])
+  @@index([currentOwnerId])
+  @@index([district])
+}
+
+model PropertyOwner {
+  id                      String                 @id @default(uuid())
+  propertyId              String
+  userId                  String
+  ownershipStart          DateTime
+  ownershipEnd            DateTime?
+  applicationId           String?
+  blockchainTransactionId String?
+  createdAt               DateTime               @default(now())
+  application             Application?           @relation(fields: [applicationId], references: [id])
+  blockchainTransaction   BlockchainTransaction? @relation(fields: [blockchainTransactionId], references: [id])
+  property                Property               @relation(fields: [propertyId], references: [propertyId])
+  user                    User                   @relation(fields: [userId], references: [id])
+
+  @@index([propertyId])
+  @@index([userId])
+}
+
+model Application {
+  id                     String                     @id @default(uuid())
+  applicationNo          Int                        @unique @default(autoincrement())
+  type                   ApplicationType            @default(TRANSFER)
+  status                 ApplicationStatus          @default(DRAFT)
+  propertyId             String
+  sellerId               String
+  buyerId                String
+  kycStatus              KycStatus                  @default(PENDING)
+  kycCheckedAt           DateTime?
+  rejectionReason        String?
+  rejectionComments      String?
+  resubmissionRemarks    String?
+  registryNumber         String?                    @unique
+  submittedAt            DateTime?
+  approvedAt             DateTime?
+  completedAt            DateTime?
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+  buyer                  User                       @relation("ApplicationBuyer", fields: [buyerId], references: [id])
+  property               Property                   @relation(fields: [propertyId], references: [propertyId])
+  seller                 User                       @relation("ApplicationSeller", fields: [sellerId], references: [id])
+  statusHistory          ApplicationStatusHistory[]
+  appointments           Appointment[]
+  blockchainTransactions BlockchainTransaction[]
+  documents              Document[]
+  payments               Payment[]
+  ownershipRecords       PropertyOwner[]
+  verifications          VerificationRecord[]
+
+  @@index([propertyId])
+  @@index([sellerId])
+  @@index([buyerId])
+  @@index([status])
+}
+
+model ApplicationStatusHistory {
+  id            String             @id @default(uuid())
+  applicationId String
+  fromStatus    ApplicationStatus?
+  toStatus      ApplicationStatus
+  changedById   String?
+  note          String?
+  createdAt     DateTime           @default(now())
+  application   Application        @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  changedBy     User?              @relation(fields: [changedById], references: [id])
+
+  @@index([applicationId, createdAt])
+}
+
+model Payment {
+  id               String        @id @default(uuid())
+  applicationId    String?
+  status           PaymentStatus @default(INITIATED)
+  amountPaise      Int?
+  failureReason    String?
+  mockReference    String?       @unique
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  appointmentId    String?       @unique
+  gatewayOrderId   String?       @unique
+  gatewayPaymentId String?
+  paidAt           DateTime?
+  payerId          String?
+  paymentHash      String?
+  royaltyAmountInr Float?
+  application      Application?  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  appointment      Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  payer            User?         @relation("UserPayments", fields: [payerId], references: [id])
+
+  @@index([applicationId])
+  @@index([appointmentId])
+  @@index([payerId])
+}
+
+model VerificationRecord {
+  id            String             @id @default(uuid())
+  applicationId String
+  verifiedById  String
+  type          VerificationType
+  result        VerificationResult
+  remarks       String?
+  createdAt     DateTime           @default(now())
+  application   Application        @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  verifiedBy    User               @relation(fields: [verifiedById], references: [id])
+
+  @@index([applicationId, type, createdAt])
+}
+
+model Document {
+  id               String        @id @default(uuid())
+  applicationId    String?
+  appointmentId    String?
+  uploadedById     String
+  type             DocumentType
+  state            DocumentState @default(STAGED)
+  fileName         String
+  mimeType         String
+  sizeBytes        Int
+  storageReference String
+  fileHash         String        @db.VarChar(66)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  application      Application?  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  appointment      Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  uploadedBy       User          @relation(fields: [uploadedById], references: [id])
+
+  @@index([applicationId])
+  @@index([appointmentId])
+  @@index([uploadedById, state])
+}
+
+model Appointment {
+  id                   String             @id @default(uuid())
+  referenceNo          Int                @unique @default(autoincrement())
+  userId               String
+  applicationId        String?
+  propertyId           String?
+  purpose              AppointmentPurpose
+  status               AppointmentStatus  @default(SCHEDULED)
+  office               String
+  date                 DateTime           @db.Date
+  slot                 String
+  attendeeType         AttendeeType       @default(SELF)
+  attendeeName         String?
+  attendeeMobile       String?
+  contactMobile        String?
+  assistanceNeeded     Boolean            @default(false)
+  notes                String?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  buyerAadhaarLast4    String?
+  buyerId              String?
+  buyerName            String?
+  buyerPhone           String?
+  chaturSeema          Json?
+  isPartialTransfer    Boolean            @default(false)
+  registrarId          String?
+  sellerAadhaarLast4   String?
+  sellerName           String?
+  sellerPhone          String?
+  transferArea         Decimal?           @db.Decimal(12, 2)
+  transferAreaUnit     String?            @default("BIGHA")
+  currentStage         Int                @default(1)
+  finalApprovedAt      DateTime?
+  finalApprovedById    String?
+  paymentConfirmedAt   DateTime?
+  paymentConfirmedById String?
+  application          Application?       @relation(fields: [applicationId], references: [id])
+  property             Property?          @relation(fields: [propertyId], references: [propertyId])
+  user                 User               @relation(fields: [userId], references: [id])
+  blockchainRecord     BlockchainRecord?
+  documents            Document[]
+  payment              Payment?
+  registryDocument     RegistryDocument?
+  stageEvents          StageEvent[]
+  verificationLog      VerificationLog?
+
+  @@index([office, date, slot])
+  @@index([userId])
+  @@index([applicationId])
+  @@index([currentStage])
+}
+
+model VerificationLog {
+  id                        String      @id @default(uuid())
+  appointmentId             String      @unique
+  registrarId               String
+  offlinePresenceVerified   Boolean     @default(false)
+  ekycVerified              Boolean     @default(false)
+  docsVerified              Boolean     @default(false)
+  mapAndChaturSeemaVerified Boolean     @default(false)
+  liveBuyerPhotoCid         String?
+  sellerSignatureHash       String?
+  buyerSignatureHash        String?
+  witnessSignatureHash      String?
+  generatedKhasraNumber     String?
+  remarks                   String?
+  verifiedAt                DateTime    @default(now())
+  liveSellerPhotoCid        String?
+  witness2SignatureHash     String?
+  appointment               Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([registrarId])
+}
+
+model RegistryDocument {
+  id               String                 @id @default(uuid())
+  appointmentId    String                 @unique
+  status           RegistryDocumentStatus @default(DRAFT)
+  fileName         String
+  storageReference String
+  sha256           String                 @db.VarChar(66)
+  generatedById    String?
+  generatedAt      DateTime               @default(now())
+  finalizedAt      DateTime?
+  isStale          Boolean                @default(false)
+  appointment      Appointment            @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+model StageEvent {
+  id            String      @id @default(uuid())
+  appointmentId String
+  stage         Int
+  action        StageAction
+  actorId       String?
+  note          String?
+  createdAt     DateTime    @default(now())
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([appointmentId, createdAt])
+}
+
+model BlockchainRecord {
+  id              String      @id @default(uuid())
+  appointmentId   String      @unique
+  khasraNumber    String
+  docHash         String
+  txHash          String      @unique
+  blockNumber     Int
+  contractAddress String?
+  gasUsed         String?
+  networkName     String?     @default("Ethereum Sepolia")
+  anchoredAt      DateTime    @default(now())
+  appointment     Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([khasraNumber])
+  @@index([txHash])
+}
+
+model BlockchainTransaction {
+  id               String            @id @default(uuid())
+  applicationId    String
+  txHash           String?           @unique
+  status           BlockchainStatus  @default(SUBMITTED)
+  error            String?
+  blockNumber      Int?
+  chainId          Int?
+  contractAddress  String?
+  submittedAt      DateTime?
+  confirmedAt      DateTime?
+  syncedAt         DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  events           BlockchainEvent[]
+  application      Application       @relation(fields: [applicationId], references: [id])
+  ownershipRecords PropertyOwner[]
+
+  @@index([applicationId])
+  @@index([status])
+}
+
+model BlockchainEvent {
+  id            String                @id @default(uuid())
+  transactionId String
+  eventType     String
+  logIndex      Int
+  eventData     Json
+  occurredAt    DateTime
+  createdAt     DateTime              @default(now())
+  transaction   BlockchainTransaction @relation(fields: [transactionId], references: [id])
+
+  @@unique([transactionId, logIndex])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  entityType String
+  entityId   String
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([userId])
+}
 
 enum Role {
   CITIZEN
@@ -33,12 +373,10 @@ enum Role {
   GOVERNMENT_HQ
 }
 
-// PRD: MVP supports transfer only. Kept as an enum so other types can be added later.
 enum ApplicationType {
   TRANSFER
 }
 
-// PRD section 11 plus RESUBMISSION (frontend statuses.js).
 enum ApplicationStatus {
   DRAFT
   SUBMITTED
@@ -51,41 +389,35 @@ enum ApplicationStatus {
   FAILED
 }
 
-// PRD FR-06
 enum KycStatus {
   PENDING
   VERIFIED
   FAILED
 }
 
-// PRD FR-07
 enum PaymentStatus {
   INITIATED
   SUCCESSFUL
   FAILED
 }
 
-// Frontend sends 'Agricultural' | 'Residential' | 'Commercial'; map to these in the API layer.
 enum LandType {
   AGRICULTURAL
   RESIDENTIAL
   COMMERCIAL
 }
 
-// Only ACTIVE is stored. "Transfer in progress" is derived from an open Application.
 enum PropertyStatus {
-  ACTIVE       // registered, has a current owner
-  UNREGISTERED // demo parcel with no owner yet (no currentOwnerId)
+  ACTIVE
+  UNREGISTERED
 }
 
 enum DocumentType {
-  // Application documents (required to submit an application)
   SALE_DEED
   IDENTITY_PROOF
   LAND_MAP
   ENCUMBRANCE_CERT
   TAX_RECEIPT
-  // Appointment documents (transfer appointment booking)
   AADHAAR
   PAN_CARD
   KHASRA_DOC
@@ -93,20 +425,17 @@ enum DocumentType {
   BUYER_IMAGE_PROOF
   CHATUR_SEEMA
   WITNESS_DOCS
-  // Registrar-captured items (7-stage workflow, stage 3). Signatures are uploaded images in the MVP demo.
   BUYER_PHOTO
   SELLER_PHOTO
   BUYER_SIGNATURE
   SELLER_SIGNATURE
   WITNESS1_SIGNATURE
   WITNESS2_SIGNATURE
-  // The generated registry document (stage 4) is stored in RegistryDocument, not here.
-  // E_REGISTRY  -- PENDING DECISION: generated on demand or stored as a document?
 }
 
 enum DocumentState {
-  STAGED // uploaded, not attached to anything yet
-  ATTACHED // attached to an application or an appointment
+  STAGED
+  ATTACHED
 }
 
 enum AppointmentPurpose {
@@ -119,6 +448,8 @@ enum AppointmentPurpose {
 
 enum AppointmentStatus {
   SCHEDULED
+  COMPLETED
+  CANCELLED
   PENDING
   OFFLINE_VERIFIED
   DOCS_VERIFIED
@@ -126,14 +457,11 @@ enum AppointmentStatus {
   KHASRA_GENERATED
   PAYMENT_PENDING
   PAID
+  REJECTED
   ANCHORING
   ANCHOR_FAILED
-  COMPLETED
-  CANCELLED
-  REJECTED
 }
 
-// Stage 4 document stays DRAFT until the chain confirms the transfer, then FINAL.
 enum RegistryDocumentStatus {
   DRAFT
   FINAL
@@ -150,11 +478,10 @@ enum AttendeeType {
   REPRESENTATIVE
 }
 
-// Registrar review checklist. KYC and payment are read from the Application / Payment.
 enum VerificationType {
-  DOCUMENT // frontend checklist: documentsReviewed
-  PROPERTY // propertyMatched
-  CONFLICT // noConflict
+  DOCUMENT
+  PROPERTY
+  CONFLICT
 }
 
 enum VerificationResult {
@@ -162,7 +489,6 @@ enum VerificationResult {
   FAIL
 }
 
-// Frontend BLOCKCHAIN_STATUSES. Architecture.md uses BLOCKCHAIN_* names; one set must be chosen.
 enum BlockchainStatus {
   SUBMITTED
   PENDING
@@ -170,469 +496,4 @@ enum BlockchainStatus {
   SYNCED
   SYNC_FAILED
   FAILED
-}
-
-// ─────────────────────────────────────────────────────────────
-// Users
-// ─────────────────────────────────────────────────────────────
-
-model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  phone        String?  @unique // 10 digits (optional for Google OAuth)
-  passwordHash String?  // bcrypt hash, optional for Google OAuth citizens
-  role         Role     @default(CITIZEN)
-  address      String?
-
-  // Blockchain identity. Citizens have no wallets; the backend maps a user to an
-  // address (or an opaque owner reference). OPEN QUESTION: custodial address vs bytes32 owner ref.
-  chainAddress String?  @unique
-
-  // Demo seed link to the Pasaiya GeoJSON owner (e.g. OWN-008). NULL for registrar/HQ and any non-seeded user.
-  ownerRef            String?   @unique
-  isDemo              Boolean   @default(false)
-
-  // Phase 1 Auth extensions
-  googleId            String?   @unique
-  resetPasswordToken  String?
-  resetPasswordExpiry DateTime?
-  isActive            Boolean   @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  applicationsAsSeller Application[]              @relation("ApplicationSeller")
-  applicationsAsBuyer  Application[]              @relation("ApplicationBuyer")
-  ownedProperties      Property[]                 @relation("PropertyCurrentOwner")
-  ownershipRecords     PropertyOwner[]
-  uploadedDocuments    Document[]
-  appointments         Appointment[]
-  payments             Payment[]                  @relation("UserPayments")
-  verifications        VerificationRecord[]
-  statusChanges        ApplicationStatusHistory[]
-  auditLogs            AuditLog[]
-}
-
-// ─────────────────────────────────────────────────────────────
-// Properties
-// ─────────────────────────────────────────────────────────────
-
-model Property {
-  // Business id, e.g. B.H.U.M.I-2026-MP-984210. It is the primary key.
-  propertyId     String         @id
-  khasraNumber   String
-  state          String         @default("Madhya Pradesh")
-  district       String
-  tehsil         String
-  village        String
-  areaSqFt       Decimal        @db.Decimal(12, 2)
-  landType       LandType
-  status         PropertyStatus @default(ACTIVE)
-  currentOwnerId String? // NULL for UNREGISTERED demo parcels
-
-  // Pasaiya demo parcels (from the GeoJSON). MP records use hectares; the GeoJSON gives sq m and hectares.
-  plotNumber     String?        @unique // e.g. PAS-001
-  areaSqM        Decimal?       @db.Decimal(12, 2)
-  areaHectares   Decimal?       @db.Decimal(10, 4)
-  geometry       Json?          // GeoJSON Polygon, WGS84 [lng, lat]. Demo boundaries, not official survey records.
-
-  // bytes32 hex used on-chain (for example keccak256 of propertyId). Fill when registered on-chain.
-  chainPropertyId String?       @unique
-  metadata        Json?
-
-  // Phase 3 Extensions (Khasra hierarchy & Chatur Seema)
-  parentKhasra    String?
-  totalAreaBigha  Decimal?       @db.Decimal(12, 2)
-  chaturSeema     Json?          // { north, south, east, west }
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  currentOwner     User?           @relation("PropertyCurrentOwner", fields: [currentOwnerId], references: [id])
-  ownershipRecords PropertyOwner[]
-  applications     Application[]
-  appointments     Appointment[]
-
-  // A Khasra number repeats across villages, so it is unique only within district/tehsil/village.
-  @@unique([district, tehsil, village, khasraNumber])
-  @@index([currentOwnerId])
-  @@index([district])
-}
-
-model PropertyOwner {
-  id                      String    @id @default(uuid())
-  propertyId              String
-  userId                  String
-  ownershipStart          DateTime
-  ownershipEnd            DateTime? // NULL = current owner
-  // Trace each history row back to the transfer and the chain event that created it.
-  applicationId           String?
-  blockchainTransactionId String?
-  createdAt               DateTime  @default(now())
-
-  property              Property               @relation(fields: [propertyId], references: [propertyId])
-  user                  User                   @relation(fields: [userId], references: [id])
-  application           Application?           @relation(fields: [applicationId], references: [id])
-  blockchainTransaction BlockchainTransaction? @relation(fields: [blockchainTransactionId], references: [id])
-
-  @@index([propertyId])
-  @@index([userId])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Application (one table for the whole transfer: decision 1)
-// ─────────────────────────────────────────────────────────────
-
-model Application {
-  id            String            @id @default(uuid())
-  // Display id APP-<year>-<NNN> is built in the API from createdAt and this number.
-  applicationNo Int               @unique @default(autoincrement())
-  type          ApplicationType   @default(TRANSFER)
-  status        ApplicationStatus @default(DRAFT)
-
-  propertyId String
-  sellerId   String // the citizen who creates the application (current owner)
-  buyerId    String
-
-  // KYC is simulated and recorded on the application (decision 7).
-  kycStatus    KycStatus @default(PENDING)
-  kycCheckedAt DateTime?
-
-  // Registrar decisions
-  rejectionReason     String?
-  rejectionComments   String?
-  resubmissionRemarks String?
-
-  // Issued after completion, from a database sequence (see partial-indexes.sql). Example REG/2026/001.
-  registryNumber String? @unique
-
-  submittedAt DateTime?
-  approvedAt  DateTime?
-  completedAt DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  property   Property @relation(fields: [propertyId], references: [propertyId])
-  seller     User     @relation("ApplicationSeller", fields: [sellerId], references: [id])
-  buyer      User     @relation("ApplicationBuyer", fields: [buyerId], references: [id])
-
-  payments               Payment[]
-  documents              Document[]
-  appointments           Appointment[]
-  verifications          VerificationRecord[]
-  statusHistory          ApplicationStatusHistory[]
-  blockchainTransactions BlockchainTransaction[]
-  ownershipRecords       PropertyOwner[]
-
-  @@index([propertyId])
-  @@index([sellerId])
-  @@index([buyerId])
-  @@index([status])
-}
-
-model ApplicationStatusHistory {
-  id            String             @id @default(uuid())
-  applicationId String
-  fromStatus    ApplicationStatus?
-  toStatus      ApplicationStatus
-  changedById   String? // NULL = changed by the system
-  note          String?
-  createdAt     DateTime           @default(now())
-
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  changedBy   User?       @relation(fields: [changedById], references: [id])
-
-  @@index([applicationId, createdAt])
-}
-
-// PENDING DECISION (decision 4): payments are not decided yet.
-// This model assumes a payments table (PRD FR-07, Architecture section 26: "Payment records are stored in PostgreSQL").
-// Alternative: drop this model and put paymentStatus + paymentFailureMessage on Application.
-model Payment {
-  id               String        @id @default(uuid())
-  applicationId    String?
-  appointmentId    String?       @unique
-  payerId          String?
-  status           PaymentStatus @default(INITIATED)
-  amountPaise      Int?          // in paise
-  royaltyAmountInr Float?        // in rupees
-  gatewayOrderId   String?       @unique
-  gatewayPaymentId String?
-  paymentHash      String?       // SHA-256 hash of payment receipt
-  failureReason    String?
-  mockReference    String?       @unique
-  paidAt           DateTime?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-
-  application Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  payer       User?        @relation("UserPayments", fields: [payerId], references: [id])
-
-  @@index([applicationId])
-  @@index([appointmentId])
-  @@index([payerId])
-}
-
-model VerificationRecord {
-  id            String             @id @default(uuid())
-  applicationId String
-  verifiedById  String
-  type          VerificationType
-  result        VerificationResult
-  remarks       String?
-  createdAt     DateTime           @default(now())
-
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  verifiedBy  User        @relation(fields: [verifiedById], references: [id])
-
-  // The latest record per application + type is the current result.
-  @@index([applicationId, type, createdAt])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Documents (staged uploads: decision 5)
-// ─────────────────────────────────────────────────────────────
-
-model Document {
-  id                String        @id @default(uuid())
-  // Both are NULL while STAGED. A document belongs to an application OR an appointment.
-  // OPEN: whether appointment documents later move onto the application.
-  applicationId     String?
-  appointmentId     String?
-  uploadedById      String
-  type              DocumentType
-  state             DocumentState @default(STAGED)
-
-  fileName          String
-  mimeType          String
-  sizeBytes         Int
-  storageReference  String // key/path in secure storage, never a public URL
-  fileHash          String        @db.VarChar(66) // SHA-256 of the exact original bytes, computed by the server
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  application Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-  uploadedBy  User         @relation(fields: [uploadedById], references: [id])
-
-  @@index([applicationId])
-  @@index([appointmentId])
-  @@index([uploadedById, state])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Appointments (standalone, optionally linked to an application)
-// ─────────────────────────────────────────────────────────────
-
-model Appointment {
-  id            String             @id @default(uuid())
-  // Display reference APT-<year>-<NNNN> is built in the API from this number.
-  referenceNo   Int                @unique @default(autoincrement())
-  userId        String
-  applicationId String?
-  propertyId    String?
-  purpose       AppointmentPurpose
-  status        AppointmentStatus  @default(SCHEDULED)
-
-  office String // Sub-Registrar Office name (frontend locations list)
-  date   DateTime @db.Date
-  slot   String // '10:00 AM' | '11:30 AM' | '02:00 PM' | '04:00 PM'
-
-  attendeeType   AttendeeType @default(SELF)
-  attendeeName   String?
-  attendeeMobile String?
-  contactMobile  String?
-  assistanceNeeded Boolean    @default(false)
-  notes          String?
-
-  // Phase 3 & 4 Extensions (Buyer/Seller details, Transfer Scope, Chatur Seema)
-  buyerId             String?
-  buyerName           String?
-  buyerAadhaarLast4   String?
-  buyerPhone          String?
-  sellerName          String?
-  sellerAadhaarLast4  String?
-  sellerPhone         String?
-  registrarId         String?
-  transferArea        Decimal?     @db.Decimal(12, 2)
-  transferAreaUnit    String?      @default("BIGHA")
-  isPartialTransfer   Boolean      @default(false)
-  chaturSeema         Json?
-
-  // 7-stage registrar workflow
-  // 1 Submitted, 2 Identity & document verification, 3 Biometrics & signatures,
-  // 4 Registry document (draft), 5 Payment confirmation, 6 Final review & approval, 7 Blockchain sync & completion
-  currentStage          Int       @default(1)
-  // Stage 5: payment is not integrated in the MVP. The registrar confirms fees were received.
-  paymentConfirmedAt    DateTime?
-  paymentConfirmedById  String?
-  // Stage 6: the commit point. After this the blockchain write is automatic and irreversible.
-  finalApprovedAt       DateTime?
-  finalApprovedById     String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user        User         @relation(fields: [userId], references: [id])
-  application Application? @relation(fields: [applicationId], references: [id])
-  property    Property?    @relation(fields: [propertyId], references: [propertyId])
-  documents   Document[]
-  verificationLog VerificationLog?
-  payment         Payment?
-  blockchainRecord BlockchainRecord?
-  registryDocument RegistryDocument?
-  stageEvents      StageEvent[]
-
-  // Slot availability is counted per office + date + slot.
-  @@index([office, date, slot])
-  @@index([userId])
-  @@index([applicationId])
-  @@index([currentStage])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Verification Logs (Sub-Registrar in-person e-KYC & approval)
-// ─────────────────────────────────────────────────────────────
-
-model VerificationLog {
-  id                        String   @id @default(uuid())
-  appointmentId             String   @unique
-  registrarId               String
-  offlinePresenceVerified   Boolean  @default(false)
-  ekycVerified              Boolean  @default(false)
-  docsVerified              Boolean  @default(false)
-  mapAndChaturSeemaVerified Boolean  @default(false)
-  liveBuyerPhotoCid         String?  // Encrypted CID
-  sellerSignatureHash       String?
-  buyerSignatureHash        String?
-  witnessSignatureHash      String? // witness 1
-  witness2SignatureHash     String?
-  liveSellerPhotoCid        String?
-  generatedKhasraNumber     String?
-  remarks                   String?
-  verifiedAt                DateTime @default(now())
-
-  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-
-  @@index([registrarId])
-}
-
-// ─────────────────────────────────────────────────────────────
-// 7-stage workflow support
-// ─────────────────────────────────────────────────────────────
-
-// The generated registry document. DRAFT at stage 4, FINAL once the chain confirms (stage 7).
-// The SHA-256 covers the exact PDF bytes, which embed the captured photos and signature images.
-model RegistryDocument {
-  id               String                 @id @default(uuid())
-  appointmentId    String                 @unique
-  status           RegistryDocumentStatus @default(DRAFT)
-  fileName         String
-  storageReference String // private storage key, never a public URL
-  sha256           String                 @db.VarChar(66)
-  generatedById    String?
-  generatedAt      DateTime               @default(now())
-  finalizedAt      DateTime?
-  // Stale = something from stage 3 changed after generation; the document must be regenerated.
-  isStale          Boolean                @default(false)
-
-  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-}
-
-// Audit trail of stage movements, including returns and rejections.
-model StageEvent {
-  id            String      @id @default(uuid())
-  appointmentId String
-  stage         Int // 1 to 7
-  action        StageAction
-  actorId       String?     // NULL = system
-  note          String?
-  createdAt     DateTime    @default(now())
-
-  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-
-  @@index([appointmentId, createdAt])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Blockchain Records (Immutable On-Chain Land Registry Anchors)
-// ─────────────────────────────────────────────────────────────
-
-model BlockchainRecord {
-  id              String   @id @default(uuid())
-  appointmentId   String   @unique
-  khasraNumber    String
-  docHash         String   // 66-character SHA-256 hash anchored in smart contract (Image 2 compliance)
-  txHash          String   @unique
-  blockNumber     Int
-  contractAddress String?
-  gasUsed         String?
-  networkName     String?  @default("Ethereum Sepolia")
-  anchoredAt      DateTime @default(now())
-
-  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
-
-  @@index([khasraNumber])
-  @@index([txHash])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Blockchain
-// ─────────────────────────────────────────────────────────────
-
-model BlockchainTransaction {
-  id              String           @id @default(uuid())
-  applicationId   String
-  txHash          String?          @unique
-  status          BlockchainStatus @default(SUBMITTED)
-  error           String?
-  blockNumber     Int?
-  chainId         Int?
-  contractAddress String?
-  submittedAt     DateTime?
-  confirmedAt     DateTime?
-  syncedAt        DateTime?
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-
-  application      Application     @relation(fields: [applicationId], references: [id])
-  events           BlockchainEvent[]
-  ownershipRecords PropertyOwner[]
-
-  // Several attempts per application are allowed (retry after a failure).
-  @@index([applicationId])
-  @@index([status])
-}
-
-model BlockchainEvent {
-  id            String   @id @default(uuid())
-  transactionId String
-  eventType     String
-  logIndex      Int
-  eventData     Json
-  occurredAt    DateTime
-  createdAt     DateTime @default(now())
-
-  transaction BlockchainTransaction @relation(fields: [transactionId], references: [id])
-
-  // Idempotent event sync: the same tx + log index is stored once.
-  @@unique([transactionId, logIndex])
-}
-
-// ─────────────────────────────────────────────────────────────
-// Audit
-// ─────────────────────────────────────────────────────────────
-
-model AuditLog {
-  id         String   @id @default(uuid())
-  userId     String? // NULL = system action (for example the event listener)
-  action     String
-  entityType String
-  entityId   String
-  createdAt  DateTime @default(now())
-
-  user User? @relation(fields: [userId], references: [id])
-
-  @@index([entityType, entityId])
-  @@index([userId])
 }

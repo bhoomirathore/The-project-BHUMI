@@ -34,6 +34,8 @@
 
 const prisma = require("../config/db");
 const { getDecryptedDocument, processAndStoreDocument } = require("../services/document.service");
+const { fetchFileFromIPFS } = require("../services/pinata.service");
+const { computeFileHash } = require("../utils/crypto.util");
 const { generateNextSubdivisionKhasra, calculateRemainingArea, validateChaturSeema } = require("../utils/khasra.util");
 
 /**
@@ -467,9 +469,210 @@ async function rejectAppointment(req, res, next) {
   }
 }
 
+/**
+ * Retrieves a document from Pinata using its stored CID, verifies its SHA-256 hash
+ * against the stored PostgreSQL fileHash, and streams the verified file for preview.
+ * Route: GET /api/registrar/documents/:docId/preview
+ */
+async function previewDocument(req, res, next) {
+  try {
+    const { docId } = req.params;
+
+    // 1. Retrieve existing document record and decrypt stored CID
+    const doc = await getDecryptedDocument(docId);
+
+    // 2. Fetch raw bytes from Pinata using the decrypted CID
+    const fileBuffer = await fetchFileFromIPFS(doc.cid);
+
+    // 3. Verify retrieved document hash against the already stored hash
+    const computedHash = computeFileHash(fileBuffer);
+    const storedHash = String(doc.fileHash || "");
+
+    if (!storedHash || computedHash.toLowerCase() !== storedHash.toLowerCase()) {
+      return res.status(422).json({
+        status: "error",
+        code: "INTEGRITY_VERIFICATION_FAILED",
+        message: "Document integrity verification failed: retrieved file hash does not match stored hash.",
+        data: {
+          docId: doc.id,
+          fileName: doc.fileName,
+          storedHash,
+          computedHash,
+        },
+      });
+    }
+
+    // 4. Hashes match — stream verified PDF/image for inline preview
+    const safeFileName = String(doc.fileName || "document").replace(/["\r\n]/g, "");
+    res.setHeader("Content-Type", doc.mimeType || "application/octet-stream");
+    res.setHeader("Content-Disposition", `inline; filename="${safeFileName}"`);
+    res.setHeader("X-Document-Hash", storedHash);
+    res.setHeader("X-Integrity-Status", "VERIFIED");
+    res.setHeader("Cache-Control", "no-store");
+
+    return res.status(200).send(fileBuffer);
+  } catch (error) {
+    next(error);
+  }
+}
+
+const BIOMETRIC_DOCUMENT_TYPES = [
+  "SELLER_PHOTO",
+  "BUYER_PHOTO",
+  "SELLER_SIGNATURE",
+  "BUYER_SIGNATURE",
+  "WITNESS1_SIGNATURE",
+  "WITNESS2_SIGNATURE",
+];
+
+/**
+ * Uploads one of the 6 Stage 3 biometric/signature images to Pinata IPFS via backend,
+ * computes its SHA-256 hash, encrypts the returned CID, and persists in PostgreSQL.
+ * Route: POST /api/registrar/appointments/:id/biometrics
+ */
+async function uploadBiometricDocument(req, res, next) {
+  try {
+    const registrarId = req.user.id;
+    const { id: appointmentId } = req.params;
+    const rawType = req.body.documentType || req.body.type || "";
+    const documentType = String(rawType).trim().toUpperCase();
+
+    if (!BIOMETRIC_DOCUMENT_TYPES.includes(documentType)) {
+      return res.status(400).json({
+        status: "error",
+        message: `Invalid biometric documentType '${rawType}'. Allowed: ${BIOMETRIC_DOCUMENT_TYPES.join(", ")}`,
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        status: "error",
+        message: "No image file uploaded. Please attach an image in the 'file' field.",
+      });
+    }
+
+    if (!req.file.mimetype || !req.file.mimetype.toLowerCase().startsWith("image/")) {
+      return res.status(415).json({
+        status: "error",
+        message: `Invalid file type '${req.file.mimetype}'. Only image files (PNG, JPG, JPEG) are accepted.`,
+      });
+    }
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+      include: { verificationLog: true },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment with ID '${appointmentId}' not found.`,
+      });
+    }
+
+    // Replace any previous upload for this biometric slot on this appointment
+    await prisma.document.deleteMany({
+      where: {
+        appointmentId,
+        type: documentType,
+      },
+    });
+
+    const uploadRes = await processAndStoreDocument({
+      fileBuffer: req.file.buffer,
+      fileName: req.file.originalname || `${documentType.toLowerCase()}_${appointmentId}.png`,
+      mimeType: req.file.mimetype,
+      sizeBytes: req.file.size,
+      uploadedById: registrarId,
+      documentType,
+      appointmentId,
+      state: "ATTACHED",
+    });
+
+    // Update VerificationLog metadata where applicable
+    const logUpdate = { registrarId };
+    if (documentType === "BUYER_PHOTO") {
+      logUpdate.liveBuyerPhotoCid = uploadRes.document.storageReference;
+    } else if (documentType === "SELLER_SIGNATURE") {
+      logUpdate.sellerSignatureHash = uploadRes.fileHash;
+    } else if (documentType === "BUYER_SIGNATURE") {
+      logUpdate.buyerSignatureHash = uploadRes.fileHash;
+    } else if (documentType === "WITNESS1_SIGNATURE" || documentType === "WITNESS2_SIGNATURE") {
+      logUpdate.witnessSignatureHash = uploadRes.fileHash;
+    }
+
+    await prisma.verificationLog.upsert({
+      where: { appointmentId },
+      update: logUpdate,
+      create: {
+        appointmentId,
+        ...logUpdate,
+      },
+    });
+
+    return res.status(201).json({
+      status: "success",
+      message: `${documentType} uploaded to Pinata IPFS and saved.`,
+      data: {
+        document: {
+          id: uploadRes.document.id,
+          docId: uploadRes.document.id,
+          appointmentId,
+          type: uploadRes.document.type,
+          fileName: uploadRes.document.fileName,
+          mimeType: uploadRes.document.mimeType,
+          sizeBytes: uploadRes.document.sizeBytes,
+          fileHash: uploadRes.fileHash,
+          cid: uploadRes.cid,
+          gatewayUrl: uploadRes.gatewayUrl,
+          state: uploadRes.document.state,
+          createdAt: uploadRes.document.createdAt,
+        },
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Removes a previously uploaded Stage 3 biometric/signature document from an appointment.
+ * Route: DELETE /api/registrar/appointments/:id/biometrics/:documentType
+ */
+async function removeBiometricDocument(req, res, next) {
+  try {
+    const { id: appointmentId, documentType: rawType } = req.params;
+    const documentType = String(rawType || "").trim().toUpperCase();
+
+    if (!BIOMETRIC_DOCUMENT_TYPES.includes(documentType)) {
+      return res.status(400).json({
+        status: "error",
+        message: `Invalid biometric documentType '${rawType}'.`,
+      });
+    }
+
+    await prisma.document.deleteMany({
+      where: {
+        appointmentId,
+        type: documentType,
+      },
+    });
+
+    return res.status(200).json({
+      status: "success",
+      message: `${documentType} removed.`,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getQueue,
   getAppointmentDocuments,
+  previewDocument,
+  uploadBiometricDocument,
+  removeBiometricDocument,
   verifyIdentity,
   initiateTransfer,
   generateKhasraAndApprove,

@@ -146,7 +146,7 @@ export default function BookAppointment() {
         setApplications(apps);
         setUpcomingAppointments(appts);
 
-        if (initialPropId && props.some((p) => p.propertyId === initialPropId && p.status === 'Active')) {
+        if (initialPropId && props.some((p) => p.propertyId === initialPropId && p.status?.toUpperCase() === 'ACTIVE')) {
           setSelectedPropertyId(initialPropId);
         }
         if (initialAppId && apps.some((a) => a.id === initialAppId)) {
@@ -296,6 +296,11 @@ export default function BookAppointment() {
       setSlotErrors((prev) => ({ ...prev, [slotId]: '' }));
       setStepError('');
       return docRecord;
+    } catch (err) {
+      const msg = err.message || 'Document upload failed. Please try again.';
+      setSlotErrors((prev) => ({ ...prev, [slotId]: msg }));
+      toast.error(msg);
+      throw err;
     } finally {
       setDocumentUploading((prev) => ({ ...prev, [slotId]: false }));
     }
@@ -336,7 +341,7 @@ export default function BookAppointment() {
           setStepError('Please select a property to transfer.');
           return;
         }
-        if (selectedProperty?.status !== 'Active') {
+        if (selectedProperty?.status?.toUpperCase() !== 'ACTIVE') {
           setStepError('The selected property is not active for new transfers.');
           return;
         }
@@ -456,30 +461,39 @@ export default function BookAppointment() {
 
         let app = pendingApplication;
 
-        // If transfer app wasn't created yet, create it in DRAFT mode
+        // If transfer app wasn't created yet, create it in DRAFT mode (skip gracefully if endpoint not mounted)
         if (!app) {
-          app = await applicationService.createApplication({
-            propertyId: selectedPropertyId,
-            seller: {
-              id: user.id,
-              name: user.name,
-              phone: user.phone || '9876543210',
-            },
-            buyer: {
-              id: buyerResult.id,
-              name: buyerResult.name,
-              phone: buyerResult.phone,
-            },
-            documents: documentsPayload,
-          });
-          setPendingApplication(app);
+          try {
+            app = await applicationService.createApplication({
+              propertyId: selectedPropertyId,
+              seller: {
+                id: user.id,
+                name: user.name,
+                phone: user.phone || '9876543210',
+              },
+              buyer: {
+                id: buyerResult.id,
+                name: buyerResult.name,
+                phone: buyerResult.phone,
+              },
+              documents: documentsPayload,
+            });
+            setPendingApplication(app);
+          } catch (appErr) {
+            if (appErr?.status !== 404) {
+              throw appErr;
+            }
+          }
         }
 
         // Create appointment record linked to application and holding document metadata
         const apt = await appointmentService.createAppointment({
           purpose: APPOINTMENT_PURPOSES.TRANSFER,
-          applicationId: app.id,
+          applicationId: app?.id || null,
           propertyId: selectedPropertyId,
+          buyerId: buyerResult?.id || null,
+          buyerName: buyerResult?.name || null,
+          buyerPhone: buyerResult?.phone || null,
           office: visitDetails.office,
           date: visitDetails.date,
           slot: visitDetails.slot,

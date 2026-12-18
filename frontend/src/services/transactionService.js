@@ -21,8 +21,19 @@ export const transactionService = {
           submittedAt: a.approvedAt || a.submittedAt,
         }));
     }
-    // TODO(api-contract): path not yet defined in docs
-    return await apiClient.get('/authority/transactions');
+    const res = await apiClient.get('/registrar/appointments');
+    const appointments = res?.data?.appointments || [];
+    return appointments
+      .filter((a) => ['ANCHORING', 'ANCHOR_FAILED', 'COMPLETED'].includes(a.status))
+      .map((a) => ({
+        applicationId: a.id,
+        propertyId: a.propertyId,
+        sellerName: a.sellerName || a.user?.name || 'Seller',
+        buyerName: a.buyerName || 'Buyer',
+        txHash: null,
+        status: a.status === 'COMPLETED' ? 'SYNCED' : a.status === 'ANCHORING' ? 'PENDING' : 'FAILED',
+        submittedAt: a.updatedAt || a.createdAt,
+      }));
   },
 
   async retry(applicationId) {

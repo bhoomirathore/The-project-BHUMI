@@ -40,6 +40,18 @@ router.use(authorizeRoles("REGISTRAR"));
 // ── Queue & Document Inspection ───────────────────────────────────────────────
 router.get("/appointments", registrarController.getQueue);
 router.get("/appointments/:id/documents", registrarController.getAppointmentDocuments);
+router.get("/documents/:docId/preview", registrarController.previewDocument);
+
+// ── Stage 3 Biometrics & Signatures (Pinata IPFS + DB Persistence) ────────────
+router.post(
+  "/appointments/:id/biometrics",
+  uploadSingle("file"),
+  registrarController.uploadBiometricDocument
+);
+router.delete(
+  "/appointments/:id/biometrics/:documentType",
+  registrarController.removeBiometricDocument
+);
 
 // ── Verification Pipeline ─────────────────────────────────────────────────────
 router.patch("/appointments/:id/verify-identity", registrarController.verifyIdentity);

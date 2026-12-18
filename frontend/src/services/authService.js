@@ -1,7 +1,7 @@
 // Authentication Service
 // Citizen login uses real Backend /api/auth/login; Registrar & HQ use MVP mock demo sessions.
 
-import apiClient from '../api/client';
+import apiClient, { isMockMode } from '../api/client';
 import mockStore from '../api/mock/store';
 
 const SESSION_STORAGE_KEY = 'bhumi_session';
@@ -16,7 +16,7 @@ function saveSession(res, extra = {}) {
 
 export const authService = {
   async login(email, password, portal = 'citizen') {
-    if (portal === 'registrar' || portal === 'hq') {
+    if (isMockMode() && (portal === 'registrar' || portal === 'hq')) {
       const expectedRole = portal === 'registrar' ? 'REGISTRAR' : 'GOVERNMENT_HQ';
       const user = await mockStore.login(email, password);
       if (user.role !== expectedRole) {
@@ -28,7 +28,21 @@ export const authService = {
     }
 
     const res = await apiClient.post('/auth/login', { email, password });
-    return saveSession(res);
+    const sessionUser = saveSession(res);
+
+    if (portal === 'registrar' && sessionUser?.role !== 'REGISTRAR') {
+      this.logout();
+      const err = new Error('This account does not have Registrar access.');
+      err.status = 403;
+      throw err;
+    }
+    if (portal === 'hq' && sessionUser?.role !== 'GOVERNMENT_HQ') {
+      this.logout();
+      const err = new Error('This account does not have Government HQ access.');
+      err.status = 403;
+      throw err;
+    }
+    return sessionUser;
   },
 
   async getMe() {
