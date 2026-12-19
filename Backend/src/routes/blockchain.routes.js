@@ -40,6 +40,27 @@ router.post(
   blockchainController.anchorMutation
 );
 
+// Prepare ABI-encoded calldata for MetaMask / browser wallet signing
+router.get(
+  "/anchor/:appointmentId/tx-data",
+  authorizeRoles("REGISTRAR", "GOVERNMENT_HQ", "HQ"),
+  blockchainController.getAnchorTxData
+);
+
+// Record a MetaMask-signed anchor transaction in PostgreSQL
+router.post(
+  "/anchor/:appointmentId/confirm",
+  authorizeRoles("REGISTRAR", "GOVERNMENT_HQ", "HQ"),
+  blockchainController.confirmExternalAnchor
+);
+
+// Grant RELAYER_ROLE to an authenticated official's MetaMask wallet
+router.post(
+  "/grant-relayer",
+  authorizeRoles("REGISTRAR", "GOVERNMENT_HQ", "HQ"),
+  blockchainController.grantRelayerToWallet
+);
+
 // Poll async anchor status (ANCHORING | COMPLETED | ANCHOR_FAILED)
 router.get(
   "/anchor/:appointmentId/status",

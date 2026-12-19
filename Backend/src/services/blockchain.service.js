@@ -38,6 +38,7 @@ const LAND_REGISTRY_ABI = [
   "function anchor(bytes32 landKey, bytes32 docHash) external",
   "function getLandRecord(bytes32 landKey) external view returns (bytes32 docHash, address relayer, uint64 timestamp, uint32 version)",
   "function hasRole(bytes32 role, address account) external view returns (bool)",
+  "function grantRole(bytes32 role, address account) external",
   "function RELAYER_ROLE() external view returns (bytes32)",
   "event LandRecordAnchored(bytes32 indexed landKey, bytes32 docHash, uint32 version, address indexed relayer, uint64 timestamp)",
 ];
@@ -176,8 +177,11 @@ async function anchorLandRecordOnChain({ khasraNumber, docHash }) {
 
   console.log(`[BLOCKCHAIN] Relayer ${relayerWallet.address} broadcasting anchor for Khasra ${khasraNumber}...`);
 
-  // Call smart contract method (Image 2: anchors khasraNumber + docHash only)
-  const tx = await contract.registerLandRecord(khasraNumber, docHash);
+  const landKey = ethers.keccak256(ethers.toUtf8Bytes(khasraNumber));
+  const formattedDocHash = docHash.startsWith("0x") ? docHash : `0x${docHash}`;
+
+  // Call smart contract method anchor(bytes32 landKey, bytes32 docHash)
+  const tx = await contract.anchor(landKey, formattedDocHash);
   console.log(`[BLOCKCHAIN] Transaction submitted: ${tx.hash}. Waiting for confirmation...`);
 
   // Wait for 1 block confirmation
@@ -222,8 +226,57 @@ async function getLandRecordOnChain(landKey) {
   return { status: "CHAIN_UNAVAILABLE", simulated: false };
 }
 
+/**
+ * Builds ABI-encoded calldata for MetaMask / external wallet signing of LandRegistry.anchor().
+ */
+function prepareAnchorTxData({ khasraNumber, docHash }) {
+  const config = getBlockchainConfig();
+  const landKey = ethers.keccak256(ethers.toUtf8Bytes(khasraNumber));
+  const formattedDocHash = docHash.startsWith("0x") ? docHash : `0x${docHash}`;
+  const iface = new ethers.Interface(LAND_REGISTRY_ABI);
+  const data = iface.encodeFunctionData("anchor", [landKey, formattedDocHash]);
+
+  return {
+    to: config.contractAddress,
+    chainId: config.chainId,
+    data,
+    landKey,
+    docHash: formattedDocHash,
+    khasraNumber,
+  };
+}
+
+/**
+ * Grants RELAYER_ROLE to an external MetaMask address using the contract admin wallet
+ * if the address does not already hold RELAYER_ROLE.
+ */
+async function ensureRelayerRole(accountAddress) {
+  if (!ethers.isAddress(accountAddress)) {
+    throw new Error("Invalid wallet address.");
+  }
+  const config = getBlockchainConfig();
+  if (!config.hasLiveKeys) {
+    return { granted: false, simulated: true, address: accountAddress };
+  }
+  const provider = new ethers.JsonRpcProvider(config.rpcUrl);
+  const adminWallet = new ethers.Wallet(config.privateKey, provider);
+  const contract = new ethers.Contract(config.contractAddress, LAND_REGISTRY_ABI, adminWallet);
+
+  const relayerRole = await contract.RELAYER_ROLE();
+  const alreadyHas = await contract.hasRole(relayerRole, accountAddress);
+  if (alreadyHas) {
+    return { alreadyAuthorized: true, address: accountAddress };
+  }
+
+  const tx = await contract.grantRole(relayerRole, accountAddress);
+  await tx.wait(1);
+  return { granted: true, txHash: tx.hash, address: accountAddress };
+}
+
 module.exports = {
   anchorLandRecordOnChain,
+  prepareAnchorTxData,
+  ensureRelayerRole,
   getLandRecordOnChain,
   getBlockchainConfig,
   runStartupSelfCheck,

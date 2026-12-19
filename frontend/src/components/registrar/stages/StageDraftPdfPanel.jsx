@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AlertTriangle, Download, FileCheck2, FileText, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import { generateRegistryPdf } from '@/utils/registryPdf';
 export default function StageDraftPdfPanel({
   application,
   property,
+  isFinal = false,
   onSaveDraft,
 }) {
   const [generating, setGenerating] = useState(false);
@@ -20,9 +22,11 @@ export default function StageDraftPdfPanel({
         application,
         property,
         biometrics: application.biometrics || {},
-        isFinal: false,
+        isFinal,
       });
       await onSaveDraft({ sha256, blobUrl });
+    } catch (err) {
+      toast.error(err?.message || 'Failed to generate registry PDF.');
     } finally {
       setGenerating(false);
     }
@@ -32,11 +36,13 @@ export default function StageDraftPdfPanel({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          Generate a client-side Draft Registry PDF with property details, party photos, signatures, and a DRAFT watermark.
+          {isFinal
+            ? 'Generate the Final Registry PDF with property details, party photos, signatures, and the confirmed Blockchain Transaction record.'
+            : 'Generate a client-side Draft Registry PDF with property details, party photos, signatures, and a DRAFT watermark.'}
         </p>
         {draft && (
           <Badge variant={draft.stale ? 'warning' : 'success'}>
-            {draft.stale ? 'Stale — Regeneration Required' : `${draft.status || 'DRAFT'} Ready`}
+            {draft.stale ? 'Stale — Regeneration Required' : `${isFinal ? 'FINAL' : draft.status || 'DRAFT'} Ready`}
           </Badge>
         )}
       </div>
@@ -65,14 +71,20 @@ export default function StageDraftPdfPanel({
           ) : (
             <FileText className="h-3.5 w-3.5" />
           )}
-          {draft ? 'Regenerate registry document' : 'Generate registry document'}
+          {draft
+            ? isFinal
+              ? 'Regenerate Final Registry PDF'
+              : 'Regenerate registry document'
+            : isFinal
+            ? 'Generate Final Registry PDF'
+            : 'Generate registry document'}
         </Button>
 
         {draft?.blobUrl && (
           <Button asChild size="sm" variant="outline" className="gap-1.5 text-xs">
-            <a href={draft.blobUrl} download={`${application.id}_DRAFT.pdf`}>
+            <a href={draft.blobUrl} download={`${application.id}_${isFinal ? 'FINAL' : 'DRAFT'}.pdf`}>
               <Download className="h-3.5 w-3.5" />
-              Download Draft PDF
+              {isFinal ? 'Download Final PDF' : 'Download Draft PDF'}
             </a>
           </Button>
         )}

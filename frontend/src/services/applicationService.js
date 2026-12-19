@@ -34,14 +34,14 @@ function mapAppointmentStatusToStage(status) {
     case 'DOCS_VERIFIED':
       return 3;
     case 'TRANSFER_INITIATED':
-      return 4;
     case 'KHASRA_GENERATED':
     case 'PAYMENT_PENDING':
-      return 5;
+      return 4;
     case 'PAID':
-      return 6;
+      return 5;
     case 'ANCHORING':
     case 'ANCHOR_FAILED':
+      return 6;
     case 'COMPLETED':
       return 7;
     case 'PENDING':
@@ -79,9 +79,45 @@ function extractBiometricsFromDocuments(docs = []) {
   return biometrics;
 }
 
+function extractPaymentReceiptFromDocuments(docs = []) {
+  const receipt = docs.find((d) => d?.type === 'TAX_RECEIPT');
+  if (!receipt) return null;
+  return {
+    docId: receipt.docId || receipt.id,
+    type: receipt.type,
+    fileName: receipt.fileName,
+    mimeType: receipt.mimeType,
+    fileHash: receipt.fileHash || receipt.hash || null,
+    cid: receipt.cid || null,
+    gatewayUrl: receipt.gatewayUrl || null,
+  };
+}
+
+function getPersistedDraftDocument(appointmentId, stage, fallbackHash) {
+  try {
+    const raw = localStorage.getItem(`bhumi_draft_${appointmentId}`);
+    if (raw) {
+      return JSON.parse(raw);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  if (stage >= 5) {
+    return {
+      sha256: fallbackHash || '0x_draft_verified',
+      stale: false,
+      status: 'DRAFT',
+    };
+  }
+  return null;
+}
+
 function normalizeAppointmentAsApplication(apt) {
   if (!apt) return null;
   const dateStr = apt.date ? String(apt.date).slice(0, 10) : '';
+  const stage = mapAppointmentStatusToStage(apt.status);
+  const stage2Done = Boolean(apt.verificationLog?.docsVerified) || stage >= 3;
+  const identityDone = Boolean(apt.verificationLog?.ekycVerified) || stage >= 3;
   return {
     id: apt.id,
     propertyId: apt.propertyId,
@@ -90,7 +126,9 @@ function normalizeAppointmentAsApplication(apt) {
     property: apt.property || null,
     applicationStatus: mapAppointmentStatusToAppStatus(apt.status),
     appointmentStatus: apt.status,
-    currentStage: mapAppointmentStatusToStage(apt.status),
+    currentStage: stage,
+    identityVerified: identityDone,
+    draftDocument: getPersistedDraftDocument(apt.id, stage, apt.verificationLog?.sellerSignatureHash),
     blockchainStatus:
       apt.status === 'COMPLETED'
         ? 'SYNCED'
@@ -99,6 +137,9 @@ function normalizeAppointmentAsApplication(apt) {
         : apt.status === 'ANCHOR_FAILED'
         ? 'FAILED'
         : null,
+    txHash: apt.blockchainRecord?.txHash || null,
+    registryNumber: apt.blockchainRecord?.propertyId || apt.propertyId || null,
+    blockchainRecord: apt.blockchainRecord || null,
     sellerName: apt.sellerName || apt.user?.name || 'Seller',
     buyerName: apt.buyerName || 'Buyer',
     seller: {
@@ -119,13 +160,20 @@ function normalizeAppointmentAsApplication(apt) {
       status: apt.status,
     },
     documents: (apt.documents || [])
-      .filter((d) => !BIOMETRIC_TYPE_TO_KEY[d?.type])
+      .filter((d) => !BIOMETRIC_TYPE_TO_KEY[d?.type] && d?.type !== 'TAX_RECEIPT')
       .map((d) => ({
         ...d,
         docId: d.docId || d.id,
         hash: d.hash || d.fileHash,
+        opened: d.opened ?? stage2Done,
+        reviewStatus: d.reviewStatus || (stage2Done ? 'OK' : undefined),
       })),
     biometrics: extractBiometricsFromDocuments(apt.documents || []),
+    paymentReceipt: extractPaymentReceiptFromDocuments(apt.documents || []),
+    paymentHash: apt.payment?.paymentHash || null,
+    paymentConfirmed:
+      ['PAID', 'ANCHORING', 'COMPLETED'].includes(apt.status) || Boolean(apt.paymentConfirmedAt),
+    paymentConfirmedAt: apt.paymentConfirmedAt || apt.payment?.paidAt || null,
     verificationLog: apt.verificationLog || null,
     submittedAt: apt.createdAt,
   };
@@ -170,14 +218,20 @@ export const applicationService = {
     try {
       const docsRes = await apiClient.get(`/registrar/appointments/${encodeURIComponent(id)}/documents`);
       if (Array.isArray(docsRes?.data?.documents)) {
+        const stage2Done =
+          Boolean(match.verificationLog?.docsVerified) || normalized.currentStage >= 3;
         normalized.documents = docsRes.data.documents
-          .filter((d) => !BIOMETRIC_TYPE_TO_KEY[d?.type])
+          .filter((d) => !BIOMETRIC_TYPE_TO_KEY[d?.type] && d?.type !== 'TAX_RECEIPT')
           .map((d) => ({
             ...d,
             docId: d.docId || d.id,
             hash: d.hash || d.fileHash,
+            opened: d.opened ?? stage2Done,
+            reviewStatus: d.reviewStatus || (stage2Done ? 'OK' : undefined),
           }));
         normalized.biometrics = extractBiometricsFromDocuments(docsRes.data.documents);
+        const receipt = extractPaymentReceiptFromDocuments(docsRes.data.documents);
+        if (receipt) normalized.paymentReceipt = receipt;
       }
     } catch {
       // Fallback to raw documents included on appointment

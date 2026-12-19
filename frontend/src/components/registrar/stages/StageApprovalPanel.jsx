@@ -38,12 +38,7 @@ export default function StageApprovalPanel({ application }) {
       detail: biometricsOk ? '2 photos & 4 signatures captured' : 'Missing photos or signatures',
     },
     {
-      label: 'Stage 4 · Registry Document (Draft)',
-      ok: draftOk,
-      detail: draft?.sha256 ? `${draft.sha256.slice(0, 18)}…` : 'Not generated',
-    },
-    {
-      label: 'Stage 5 · Payment Confirmation',
+      label: 'Stage 4 · Payment Confirmation',
       ok: paymentOk,
       detail: paymentOk
         ? `Payment: confirmed by ${application?.paymentConfirmedBy || 'Sub-Registrar'} on ${paymentDate}`
@@ -79,7 +74,7 @@ export default function StageApprovalPanel({ application }) {
         <ShieldAlert className="h-4 w-4" />
         <AlertTitle>Irreversible Blockchain Record</AlertTitle>
         <AlertDescription className="text-xs">
-          Approving this application triggers an irreversible blockchain ownership record in Stage 7. Verify all details above before clicking Approve.
+          Approving this application triggers an irreversible blockchain ownership record in Stage 6, followed by the final Registry Document in Stage 7. Verify all details above before clicking Approve.
         </AlertDescription>
       </Alert>
     </div>

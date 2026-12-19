@@ -30,7 +30,12 @@
  */
 
 const prisma = require("../config/db");
-const { anchorLandRecordOnChain } = require("../services/blockchain.service");
+const {
+  anchorLandRecordOnChain,
+  prepareAnchorTxData,
+  ensureRelayerRole,
+  getBlockchainConfig,
+} = require("../services/blockchain.service");
 
 /**
  * Aggregates complete pre-settlement preview for an appointment.
@@ -140,6 +145,97 @@ async function getFinalPreview(req, res, next) {
  * Anchors land mutation on-chain via Government Gas Relayer and executes atomic ownership transfer.
  * Route: POST /api/registry/anchor/:appointmentId
  */
+async function finalizeAppointmentAnchor({ appointment, targetKhasra, docHash, onChainResult }) {
+  return prisma.$transaction(async (tx) => {
+    // 1. Create BlockchainRecord
+    const blockchainRecord = await tx.blockchainRecord.create({
+      data: {
+        appointmentId: appointment.id,
+        khasraNumber: targetKhasra,
+        docHash,
+        txHash: onChainResult.txHash,
+        blockNumber: onChainResult.blockNumber,
+        contractAddress: onChainResult.contractAddress,
+        gasUsed: onChainResult.gasUsed,
+        networkName: onChainResult.networkName,
+      },
+    });
+
+    // 2. Ownership Mutation & Khasra Subdivision
+    const buyerUserId = appointment.buyerId || appointment.userId;
+    let finalPropertyRecord = appointment.property;
+
+    if (appointment.isPartialTransfer && appointment.property) {
+      const childPropertyId = `BHUMI-${targetKhasra.replace("/", "-")}-${Date.now()}`;
+      const newAreaBigha = appointment.transferArea ? parseFloat(appointment.transferArea) : 1;
+      const newAreaSqFt = newAreaBigha * 27225;
+
+      finalPropertyRecord = await tx.property.create({
+        data: {
+          propertyId: childPropertyId,
+          khasraNumber: targetKhasra,
+          parentKhasra: appointment.property.khasraNumber,
+          state: appointment.property.state,
+          district: appointment.property.district,
+          tehsil: appointment.property.tehsil,
+          village: appointment.property.village,
+          areaSqFt: newAreaSqFt,
+          totalAreaBigha: newAreaBigha,
+          landType: appointment.property.landType,
+          status: "ACTIVE",
+          currentOwnerId: buyerUserId,
+          chaturSeema: appointment.chaturSeema || appointment.property.chaturSeema,
+        },
+      });
+
+      const currentParentBigha = appointment.property.totalAreaBigha
+        ? parseFloat(appointment.property.totalAreaBigha)
+        : parseFloat(appointment.property.areaSqFt) / 27225;
+      const updatedParentBigha = Math.max(0, currentParentBigha - newAreaBigha);
+
+      await tx.property.update({
+        where: { propertyId: appointment.property.propertyId },
+        data: {
+          totalAreaBigha: updatedParentBigha,
+          areaSqFt: updatedParentBigha * 27225,
+        },
+      });
+    } else if (appointment.property) {
+      finalPropertyRecord = await tx.property.update({
+        where: { propertyId: appointment.property.propertyId },
+        data: {
+          currentOwnerId: buyerUserId,
+        },
+      });
+    }
+
+    // 3. Record historical ownership entry
+    if (finalPropertyRecord) {
+      await tx.propertyOwner.create({
+        data: {
+          propertyId: finalPropertyRecord.propertyId,
+          userId: buyerUserId,
+          ownershipStart: new Date(),
+        },
+      });
+    }
+
+    // 4. Mark Appointment as COMPLETED
+    const updatedAppointment = await tx.appointment.update({
+      where: { id: appointment.id },
+      data: {
+        status: "COMPLETED",
+      },
+    });
+
+    return {
+      blockchainRecord,
+      property: finalPropertyRecord,
+      appointment: updatedAppointment,
+    };
+  });
+}
+
 async function anchorMutation(req, res, next) {
   try {
     const { appointmentId } = req.params;
@@ -203,96 +299,11 @@ async function anchorMutation(req, res, next) {
     });
 
     // Execute atomic PostgreSQL updates inside a transaction
-    const transactionResults = await prisma.$transaction(async (tx) => {
-      // 1. Create BlockchainRecord
-      const blockchainRecord = await tx.blockchainRecord.create({
-        data: {
-          appointmentId: appointment.id,
-          khasraNumber: targetKhasra,
-          docHash,
-          txHash: onChainResult.txHash,
-          blockNumber: onChainResult.blockNumber,
-          contractAddress: onChainResult.contractAddress,
-          gasUsed: onChainResult.gasUsed,
-          networkName: onChainResult.networkName,
-        },
-      });
-
-      // 2. Ownership Mutation & Khasra Subdivision
-      const buyerUserId = appointment.buyerId || appointment.userId;
-      let finalPropertyRecord = appointment.property;
-
-      if (appointment.isPartialTransfer && appointment.property) {
-        // Create new child property for the buyer
-        const childPropertyId = `BHUMI-${targetKhasra.replace("/", "-")}-${Date.now()}`;
-        const newAreaBigha = appointment.transferArea ? parseFloat(appointment.transferArea) : 1;
-        const newAreaSqFt = newAreaBigha * 27225;
-
-        finalPropertyRecord = await tx.property.create({
-          data: {
-            propertyId: childPropertyId,
-            khasraNumber: targetKhasra,
-            parentKhasra: appointment.property.khasraNumber,
-            state: appointment.property.state,
-            district: appointment.property.district,
-            tehsil: appointment.property.tehsil,
-            village: appointment.property.village,
-            areaSqFt: newAreaSqFt,
-            totalAreaBigha: newAreaBigha,
-            landType: appointment.property.landType,
-            status: "ACTIVE",
-            currentOwnerId: buyerUserId,
-            chaturSeema: appointment.chaturSeema || appointment.property.chaturSeema,
-          },
-        });
-
-        // Reduce remaining area on parent property
-        const currentParentBigha = appointment.property.totalAreaBigha
-          ? parseFloat(appointment.property.totalAreaBigha)
-          : parseFloat(appointment.property.areaSqFt) / 27225;
-        const updatedParentBigha = Math.max(0, currentParentBigha - newAreaBigha);
-
-        await tx.property.update({
-          where: { propertyId: appointment.property.propertyId },
-          data: {
-            totalAreaBigha: updatedParentBigha,
-            areaSqFt: updatedParentBigha * 27225,
-          },
-        });
-      } else if (appointment.property) {
-        // Full transfer: reassign currentOwnerId
-        finalPropertyRecord = await tx.property.update({
-          where: { propertyId: appointment.property.propertyId },
-          data: {
-            currentOwnerId: buyerUserId,
-          },
-        });
-      }
-
-      // 3. Record historical ownership entry
-      if (finalPropertyRecord) {
-        await tx.propertyOwner.create({
-          data: {
-            propertyId: finalPropertyRecord.propertyId,
-            userId: buyerUserId,
-            ownershipStart: new Date(),
-          },
-        });
-      }
-
-      // 4. Mark Appointment as COMPLETED
-      const updatedAppointment = await tx.appointment.update({
-        where: { id: appointment.id },
-        data: {
-          status: "COMPLETED",
-        },
-      });
-
-      return {
-        blockchainRecord,
-        property: finalPropertyRecord,
-        appointment: updatedAppointment,
-      };
+    const transactionResults = await finalizeAppointmentAnchor({
+      appointment,
+      targetKhasra,
+      docHash,
+      onChainResult,
     });
 
     res.status(200).json({
@@ -351,8 +362,173 @@ async function getAnchorStatus(req, res, next) {
   }
 }
 
+/**
+ * Returns ABI-encoded calldata for MetaMask / browser wallet signing of LandRegistry.anchor().
+ * Route: GET /api/registry/anchor/:appointmentId/tx-data
+ */
+async function getAnchorTxData(req, res, next) {
+  try {
+    const { appointmentId } = req.params;
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+      include: {
+        property: true,
+        verificationLog: true,
+        documents: true,
+        blockchainRecord: true,
+      },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment '${appointmentId}' not found.`,
+      });
+    }
+
+    if (appointment.blockchainRecord) {
+      return res.status(400).json({
+        status: "error",
+        message: "This appointment has already been anchored on the blockchain.",
+      });
+    }
+
+    const targetKhasra =
+      appointment.verificationLog?.generatedKhasraNumber ||
+      appointment.property?.khasraNumber;
+
+    if (!targetKhasra) {
+      return res.status(400).json({
+        status: "error",
+        message: "No valid target Khasra number found.",
+      });
+    }
+
+    const primaryDoc =
+      appointment.documents.find((d) => d.type === "SALE_DEED") ||
+      appointment.documents[0];
+    const docHash = primaryDoc ? primaryDoc.fileHash : "0x" + "1".repeat(64);
+
+    const txData = prepareAnchorTxData({ khasraNumber: targetKhasra, docHash });
+
+    res.status(200).json({
+      status: "success",
+      data: txData,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Records a MetaMask-signed on-chain anchor transaction in PostgreSQL.
+ * Route: POST /api/registry/anchor/:appointmentId/confirm
+ */
+async function confirmExternalAnchor(req, res, next) {
+  try {
+    const { appointmentId } = req.params;
+    const { txHash, blockNumber, gasUsed, networkName } = req.body || {};
+
+    if (!txHash || !/^0x[0-9a-fA-F]{64}$/.test(String(txHash))) {
+      return res.status(400).json({
+        status: "error",
+        message: "Valid transaction hash (txHash) is required.",
+      });
+    }
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+      include: {
+        property: true,
+        verificationLog: true,
+        documents: true,
+        blockchainRecord: true,
+      },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment '${appointmentId}' not found.`,
+      });
+    }
+
+    if (appointment.blockchainRecord) {
+      return res.status(400).json({
+        status: "error",
+        message: "This appointment has already been anchored on the blockchain.",
+        data: appointment.blockchainRecord,
+      });
+    }
+
+    const targetKhasra =
+      appointment.verificationLog?.generatedKhasraNumber ||
+      appointment.property?.khasraNumber;
+    const primaryDoc =
+      appointment.documents.find((d) => d.type === "SALE_DEED") ||
+      appointment.documents[0];
+    const docHash = primaryDoc ? primaryDoc.fileHash : "0x" + "1".repeat(64);
+    const config = getBlockchainConfig();
+
+    const onChainResult = {
+      txHash: String(txHash),
+      blockNumber: Number(blockNumber) || 0,
+      gasUsed: gasUsed ? String(gasUsed) : "0",
+      contractAddress: config.contractAddress,
+      networkName: networkName || "Ethereum Sepolia (MetaMask)",
+    };
+
+    const transactionResults = await finalizeAppointmentAnchor({
+      appointment,
+      targetKhasra,
+      docHash,
+      onChainResult,
+    });
+
+    res.status(200).json({
+      status: "success",
+      message: "MetaMask transaction recorded. Appointment marked COMPLETED.",
+      data: {
+        appointmentStatus: "COMPLETED",
+        khasraNumber: targetKhasra,
+        docHash,
+        ...onChainResult,
+        blockchainRecord: transactionResults.blockchainRecord,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Grants RELAYER_ROLE on-chain to the authenticated Registrar/HQ's MetaMask address.
+ * Route: POST /api/registry/grant-relayer
+ */
+async function grantRelayerToWallet(req, res, next) {
+  try {
+    const { address } = req.body || {};
+    if (!address) {
+      return res.status(400).json({
+        status: "error",
+        message: "Wallet address is required.",
+      });
+    }
+    const result = await ensureRelayerRole(address);
+    res.status(200).json({
+      status: "success",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getFinalPreview,
   anchorMutation,
+  getAnchorTxData,
+  confirmExternalAnchor,
+  grantRelayerToWallet,
   getAnchorStatus,
 };

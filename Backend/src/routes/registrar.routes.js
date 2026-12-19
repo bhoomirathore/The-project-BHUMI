@@ -39,6 +39,7 @@ router.use(authorizeRoles("REGISTRAR"));
 
 // ── Queue & Document Inspection ───────────────────────────────────────────────
 router.get("/appointments", registrarController.getQueue);
+router.get("/parcels", registrarController.getParcels);
 router.get("/appointments/:id/documents", registrarController.getAppointmentDocuments);
 router.get("/documents/:docId/preview", registrarController.previewDocument);
 
@@ -53,6 +54,17 @@ router.delete(
   registrarController.removeBiometricDocument
 );
 
+// ── Stage 5 Payment Receipt (Pinata IPFS + CID+Hash Persistence) ──────────────
+router.post(
+  "/appointments/:id/payment-receipt",
+  uploadSingle("file"),
+  registrarController.uploadPaymentReceipt
+);
+router.post(
+  "/appointments/:id/confirm-payment",
+  registrarController.confirmPayment
+);
+
 // ── Verification Pipeline ─────────────────────────────────────────────────────
 router.patch("/appointments/:id/verify-identity", registrarController.verifyIdentity);
 router.post(
@@ -61,6 +73,7 @@ router.post(
   registrarController.initiateTransfer
 );
 router.post("/appointments/:id/generate-khasra", registrarController.generateKhasraAndApprove);
+router.patch("/appointments/:id/return-stage", registrarController.returnToStage);
 router.patch("/appointments/:id/reject", registrarController.rejectAppointment);
 
 module.exports = router;

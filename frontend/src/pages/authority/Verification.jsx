@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Ban,
   Check,
+  CheckCircle2,
   Copy,
   FileText,
   Landmark,
@@ -234,23 +235,35 @@ export default function Verification() {
         ];
       case 4:
         return [
-          { label: 'Draft Registry PDF generated', ok: Boolean(draft) },
-          { label: 'Document hash is up to date (not stale)', ok: Boolean(draft && !draft.stale) },
+          {
+            label: 'Payment receipt uploaded to Pinata',
+            ok: isMockMode() ? true : Boolean(application.paymentReceipt?.docId),
+          },
+          { label: 'Payment confirmed by registrar', ok: isPaymentConfirmed },
         ];
       case 5:
-        return [{ label: 'Payment confirmed by registrar', ok: isPaymentConfirmed }];
-      case 6:
         return [
-          { label: 'Stages 2–5 verified & complete', ok: Boolean(draft && !draft.stale && isPaymentConfirmed) },
-          { label: 'Ready for irreversible approval', ok: Boolean(draft && !draft.stale && isPaymentConfirmed) },
+          { label: 'Stages 2–4 verified & complete', ok: isPaymentConfirmed },
+          { label: 'Ready for irreversible approval', ok: isPaymentConfirmed },
         ];
-      case 7:
-      default:
+      case 6:
         return [
           { label: 'Application approved', ok: true },
           {
             label: 'Blockchain sync completed',
-            ok: application.applicationStatus === 'COMPLETED',
+            ok: application.applicationStatus === 'COMPLETED' || application.blockchainStatus === 'SYNCED',
+          },
+        ];
+      case 7:
+      default:
+        return [
+          {
+            label: 'Blockchain transaction anchored',
+            ok: application.applicationStatus === 'COMPLETED' || application.blockchainStatus === 'SYNCED',
+          },
+          {
+            label: 'Final Registry PDF generated',
+            ok: Boolean(draft && !draft.stale),
           },
         ];
     }
@@ -323,40 +336,72 @@ export default function Verification() {
             appointmentStatus: 'TRANSFER_INITIATED',
             currentStage: 4,
           };
-        }, 'Stage 3 complete — moved to Registry Document (Draft)');
+        }, 'Stage 3 complete — moved to Payment Confirmation (Stage 4)');
       }
       return runAction(
         () => verificationService.completeStage3(application.id),
-        'Stage 3 complete — moved to Registry Document (Draft)'
+        'Stage 3 complete — moved to Payment Confirmation (Stage 4)'
       );
     }
     if (stage === 4) {
+      if (!isMockMode()) {
+        return runAction(async () => {
+          await registrarService.confirmPayment(application.id);
+          return {
+            ...application,
+            applicationStatus: 'UNDER_VERIFICATION',
+            appointmentStatus: 'PAID',
+            paymentConfirmed: true,
+            paymentConfirmedAt: new Date().toISOString(),
+            currentStage: 5,
+          };
+        }, 'Stage 4 complete — moved to Final Review & Approval');
+      }
       return runAction(
-        () => verificationService.completeStage4(application.id),
-        'Stage 4 complete — moved to Payment Confirmation'
+        () => verificationService.completeStage5(application.id),
+        'Stage 4 complete — moved to Final Review & Approval'
       );
     }
     if (stage === 5) {
+      if (!isMockMode()) {
+        setApplication((prev) =>
+          prev
+            ? {
+                ...prev,
+                applicationStatus: 'APPROVED',
+                currentStage: 6,
+              }
+            : prev
+        );
+        toast.success('Application approved — ready for Blockchain Sync (Stage 6)');
+        return;
+      }
       return runAction(
-        () => verificationService.completeStage5(application.id),
-        'Stage 5 complete — moved to Final Review & Approval'
+        () => verificationService.approveStage6(application.id),
+        'Application approved — ready for Blockchain Sync (Stage 6)'
       );
     }
     if (stage === 6) {
-      return runAction(
-        () => verificationService.approveStage6(application.id),
-        'Application approved — ready for Blockchain Sync'
+      setApplication((prev) =>
+        prev
+          ? {
+              ...prev,
+              currentStage: 7,
+            }
+          : prev
       );
+      toast.success('Moved to Final Registry Document (Stage 7)');
+      return;
     }
   };
 
   const primaryButtonLabel = {
     1: 'Begin Verification (Stage 2)',
     2: 'Complete Document Verification',
-    3: 'Continue to Registry Draft',
-    4: 'Continue to Payment Confirmation (Stage 5)',
-    5: 'Proceed to Final Review',
-    6: 'Approve Application',
+    3: 'Continue to Payment Confirmation (Stage 4)',
+    4: 'Proceed to Final Review (Stage 5)',
+    5: 'Approve & Proceed to Blockchain Sync (Stage 6)',
+    6: 'Continue to Final Registry Document (Stage 7)',
   }[stage];
 
   if (loading) {
@@ -593,24 +638,39 @@ export default function Verification() {
                 )}
 
                 {stage === 4 && (
-                  <StageDraftPdfPanel
-                    application={application}
-                    property={property}
-                    onSaveDraft={(payload) =>
-                      runAction(
-                        () => verificationService.saveDraftDocument(application.id, payload),
-                        'Draft registry PDF generated and hashed'
-                      )
-                    }
-                  />
-                )}
-
-                {stage === 5 && (
                   <StagePaymentPanel
                     application={application}
                     busy={busy}
-                    onToggleConfirm={(confirmed) =>
-                      runAction(
+                    onUploadReceipt={async (file) => {
+                      const res = await registrarService.uploadPaymentReceipt(application.id, file);
+                      setApplication((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              paymentReceipt: res.document,
+                              paymentHash: res.paymentHash,
+                            }
+                          : prev
+                      );
+                      toast.success('Payment receipt uploaded to Pinata and CID+Hash saved.');
+                    }}
+                    onToggleConfirm={(confirmed) => {
+                      if (!isMockMode()) {
+                        setApplication((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                paymentConfirmed: confirmed,
+                                paymentConfirmedAt: confirmed ? new Date().toISOString() : null,
+                                paymentConfirmedBy: confirmed
+                                  ? authService.getCurrentUser()?.name || 'Sub-Registrar'
+                                  : null,
+                              }
+                            : prev
+                        );
+                        return;
+                      }
+                      return runAction(
                         () =>
                           verificationService.toggleStage5PaymentConfirmation(
                             application.id,
@@ -620,22 +680,58 @@ export default function Verification() {
                         confirmed
                           ? 'Payment confirmed by registrar'
                           : 'Payment confirmation unchecked'
-                      )
-                    }
+                      );
+                    }}
                   />
                 )}
 
-                {stage === 6 && <StageApprovalPanel application={application} />}
+                {stage === 5 && <StageApprovalPanel application={application} />}
 
-                {stage === 7 && (
+                {stage === 6 && (
                   <StageBlockchainPanel
                     application={application}
                     syncing={busy}
-                    onStartSync={(simulateFailure) =>
-                      runAction(() =>
-                        verificationService.runStage7Sync(application.id, { simulateFailure })
-                      )
+                    onMetaMaskConfirm={
+                      !isMockMode()
+                        ? (payload) =>
+                            runAction(async () => {
+                              const res = await registrarService.confirmExternalAnchor(
+                                application.id,
+                                payload
+                              );
+                              const record = res?.blockchainRecord || res;
+                              return {
+                                ...application,
+                                applicationStatus: 'COMPLETED',
+                                appointmentStatus: 'COMPLETED',
+                                blockchainStatus: 'SYNCED',
+                                txHash: record?.txHash || payload.txHash,
+                                registryNumber: record?.propertyId || application.propertyId,
+                                blockchainRecord: record || payload,
+                              };
+                            }, 'MetaMask transaction confirmed & recorded!')
+                        : undefined
                     }
+                    onStartSync={(simulateFailure) => {
+                      if (!isMockMode()) {
+                        return runAction(async () => {
+                          const res = await registrarService.anchorRegistry(application.id);
+                          const record = res?.blockchainRecord || res;
+                          return {
+                            ...application,
+                            applicationStatus: 'COMPLETED',
+                            appointmentStatus: 'COMPLETED',
+                            blockchainStatus: 'SYNCED',
+                            txHash: record?.txHash || res?.txHash || application.txHash || null,
+                            registryNumber: record?.propertyId || application.propertyId,
+                            blockchainRecord: record || res || null,
+                          };
+                        }, 'Land record anchored on blockchain!');
+                      }
+                      return runAction(() =>
+                        verificationService.runStage7Sync(application.id, { simulateFailure })
+                      );
+                    }}
                     onSimulateFailure={() =>
                       runAction(
                         () =>
@@ -648,8 +744,71 @@ export default function Verification() {
                   />
                 )}
 
+                {stage === 7 && (
+                  <StageDraftPdfPanel
+                    application={application}
+                    property={property}
+                    isFinal
+                    onSaveDraft={(payload) => {
+                      if (!isMockMode()) {
+                        const finalMeta = {
+                          sha256: payload.sha256,
+                          blobUrl: payload.blobUrl,
+                          stale: false,
+                          status: 'FINAL',
+                          generatedAt: new Date().toISOString(),
+                        };
+                        try {
+                          localStorage.setItem(
+                            `bhumi_draft_${application.id}`,
+                            JSON.stringify({
+                              sha256: payload.sha256,
+                              stale: false,
+                              status: 'FINAL',
+                              generatedAt: finalMeta.generatedAt,
+                            })
+                          );
+                        } catch {
+                          // ignore storage errors
+                        }
+                        setApplication((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                draftDocument: finalMeta,
+                              }
+                            : prev
+                        );
+                        toast.success('Final registry PDF generated with blockchain proof!');
+                        return;
+                      }
+                      return runAction(
+                        () => verificationService.saveDraftDocument(application.id, payload),
+                        'Final registry PDF generated and hashed'
+                      );
+                    }}
+                  />
+                )}
+
+                {stage === 7 && stageConditionsMet && (
+                  <div className="flex items-center justify-end border-t pt-4">
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => {
+                        toast.success('Registry process completed!');
+                        navigate('/authority/dashboard');
+                      }}
+                      className="gap-1.5 text-xs"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      Done · Go to Dashboard
+                    </Button>
+                  </div>
+                )}
+
                 {/* Stage Action Bar */}
-                {!isTerminal && stage < 7 && (
+                {stage < 7 && (!isTerminal || (stage === 6 && application.applicationStatus === 'COMPLETED')) && (
                   <div className="flex flex-col gap-2 border-t pt-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -717,148 +876,6 @@ export default function Verification() {
               </CardContent>
             </Card>
 
-            {/* Reference Tabs (Overview, Documents, Parties & KYC, Blockchain) */}
-            <Tabs defaultValue="overview">
-              <TabsList className="w-full justify-start overflow-x-auto">
-                <TabsTrigger value="overview" className="gap-1.5">
-                  <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
-                  Overview
-                </TabsTrigger>
-                <TabsTrigger value="documents" className="gap-1.5">
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  Documents ({application.documents?.length || 0})
-                </TabsTrigger>
-                <TabsTrigger value="parties" className="gap-1.5">
-                  <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  Parties &amp; KYC
-                </TabsTrigger>
-                <TabsTrigger value="blockchain" className="gap-1.5">
-                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Blockchain
-                </TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="overview">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">Property &amp; Application Summary</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <dl className="divide-y">
-                      <DetailRow label="Property ID" mono>
-                        <span className="inline-flex items-center gap-1">
-                          {application.propertyId}
-                          <CopyButton value={application.propertyId} label="Property ID" />
-                        </span>
-                      </DetailRow>
-                      <DetailRow label="Plot / Khasra" mono>
-                        {application.plotNumber || property?.plotNumber || '—'} ·{' '}
-                        {application.khasraNumber || property?.khasraNumber || '—'}
-                      </DetailRow>
-                      <DetailRow label="Surface Area" mono>
-                        {formatArea(property?.areaSqFt)}
-                      </DetailRow>
-                      <DetailRow label="Submitted On">
-                        {formatSubmittedOn(application.submittedAt)}
-                      </DetailRow>
-                      <DetailRow label="Payment Confirmation">
-                        {application.paymentConfirmed
-                          ? `Confirmed by ${application.paymentConfirmedBy || 'Sub-Registrar'}${
-                              application.paymentConfirmedAt
-                                ? ` on ${new Date(application.paymentConfirmedAt).toLocaleDateString('en-IN', {
-                                    day: '2-digit',
-                                    month: 'short',
-                                    year: 'numeric',
-                                  })}`
-                                : ''
-                            }`
-                          : 'Pending registrar confirmation'}
-                      </DetailRow>
-                    </dl>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="documents">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">Uploaded Citizen Documents</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <StageDocumentsPanel
-                      documents={application.documents || []}
-                      identityVerified={Boolean(application.identityVerified)}
-                      disabled={stage !== 2 || busy || isTerminal}
-                      onOpenDoc={(docId) =>
-                        runAction(() => verificationService.markDocumentOpened(application.id, docId))
-                      }
-                      onReviewDoc={(docId, status) =>
-                        runAction(() =>
-                          verificationService.reviewDocument(application.id, docId, status)
-                        )
-                      }
-                      onToggleIdentity={(val) =>
-                        runAction(() => verificationService.setIdentityVerified(application.id, val))
-                      }
-                    />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="parties">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">Transfer Parties</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3 text-xs">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="rounded-lg border bg-background/40 p-3">
-                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                          Seller (Current Owner)
-                        </p>
-                        <p className="mt-1 font-semibold text-foreground">
-                          {application.sellerName || '—'}
-                        </p>
-                        <p className="text-muted-foreground">{application.sellerPhone || '—'}</p>
-                      </div>
-                      <div className="rounded-lg border bg-background/40 p-3">
-                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                          Buyer (Transferee)
-                        </p>
-                        <p className="mt-1 font-semibold text-foreground">
-                          {application.buyerName || '—'}
-                        </p>
-                        <p className="text-muted-foreground">{application.buyerPhone || '—'}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="blockchain">
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">Ledger &amp; Registry Record</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <dl className="divide-y">
-                      <DetailRow label="Blockchain Status">
-                        {application.blockchainStatus || 'Not anchored yet'}
-                      </DetailRow>
-                      <DetailRow label="Registry Number" mono>
-                        {application.registryNumber || '—'}
-                      </DetailRow>
-                      <DetailRow label="Transaction Hash" mono>
-                        <span className="inline-flex items-center gap-1 break-all">
-                          {application.txHash || '—'}
-                          <CopyButton value={application.txHash} label="TX Hash" />
-                        </span>
-                      </DetailRow>
-                    </dl>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
           </div>
 
           {/* Right Column: Per-stage Checklist for CURRENT stage only */}
@@ -1043,14 +1060,36 @@ export default function Verification() {
             <Button
               disabled={busy}
               onClick={async () => {
+                const target = Number(returnTarget);
+                const reason = returnReason.trim();
+                if (!isMockMode()) {
+                  await runAction(async () => {
+                    await registrarService.returnToStage(application.id, target, reason);
+                    return {
+                      ...application,
+                      currentStage: target,
+                      applicationStatus: target <= 2 ? 'SUBMITTED' : 'UNDER_VERIFICATION',
+                      appointmentStatus:
+                        target === 2
+                          ? 'PENDING'
+                          : target === 3
+                          ? 'OFFLINE_VERIFIED'
+                          : target === 4
+                          ? 'TRANSFER_INITIATED'
+                          : 'PAID',
+                    };
+                  }, `Returned to Stage ${target}`);
+                  setReturnOpen(false);
+                  return;
+                }
                 await runAction(
                   () =>
                     verificationService.returnToStage(
                       application.id,
-                      Number(returnTarget),
-                      returnReason.trim()
+                      target,
+                      reason
                     ),
-                  `Returned to Stage ${returnTarget}`
+                  `Returned to Stage ${target}`
                 );
                 setReturnOpen(false);
               }}

@@ -13,6 +13,11 @@ export const registrarService = {
     return res?.data?.appointments || [];
   },
 
+  async getParcels() {
+    const res = await apiClient.get('/registrar/parcels');
+    return res?.data?.parcels || [];
+  },
+
   async getAppointmentDocuments(appointmentId) {
     const res = await apiClient.get(
       `/registrar/appointments/${encodeURIComponent(appointmentId)}/documents`
@@ -81,6 +86,14 @@ export const registrarService = {
     return res?.data || res;
   },
 
+  async returnToStage(appointmentId, targetStage, remarks) {
+    const res = await apiClient.patch(
+      `/registrar/appointments/${encodeURIComponent(appointmentId)}/return-stage`,
+      { targetStage, remarks }
+    );
+    return res?.data || res;
+  },
+
   async uploadBiometric(appointmentId, file, documentType) {
     const formData = new FormData();
     formData.append('file', file);
@@ -96,6 +109,59 @@ export const registrarService = {
     const res = await apiClient.delete(
       `/registrar/appointments/${encodeURIComponent(appointmentId)}/biometrics/${encodeURIComponent(documentType)}`
     );
+    return res?.data || res;
+  },
+
+  async uploadPaymentReceipt(appointmentId, file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await apiClient.postForm(
+      `/registrar/appointments/${encodeURIComponent(appointmentId)}/payment-receipt`,
+      formData
+    );
+    return res?.data || res;
+  },
+
+  async confirmPayment(appointmentId) {
+    const res = await apiClient.post(
+      `/registrar/appointments/${encodeURIComponent(appointmentId)}/confirm-payment`,
+      {}
+    );
+    return res?.data || res;
+  },
+
+  async anchorRegistry(appointmentId) {
+    const res = await apiClient.post(
+      `/registry/anchor/${encodeURIComponent(appointmentId)}`,
+      {}
+    );
+    return res?.data || res;
+  },
+
+  async getAnchorStatus(appointmentId) {
+    const res = await apiClient.get(
+      `/registry/anchor/${encodeURIComponent(appointmentId)}/status`
+    );
+    return res?.data || res;
+  },
+
+  async getAnchorTxData(appointmentId) {
+    const res = await apiClient.get(
+      `/registry/anchor/${encodeURIComponent(appointmentId)}/tx-data`
+    );
+    return res?.data || res;
+  },
+
+  async confirmExternalAnchor(appointmentId, payload) {
+    const res = await apiClient.post(
+      `/registry/anchor/${encodeURIComponent(appointmentId)}/confirm`,
+      payload
+    );
+    return res?.data || res;
+  },
+
+  async grantRelayerRole(address) {
+    const res = await apiClient.post('/registry/grant-relayer', { address });
     return res?.data || res;
   },
 

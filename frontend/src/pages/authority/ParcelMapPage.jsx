@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import ParcelMap from '@/components/map/ParcelMap';
 import ParcelDetailPanel from '@/components/map/ParcelDetailPanel';
 import applicationService from '@/services/applicationService';
+import registrarService from '@/services/registrarService';
 
 const DEMO_GEOJSON_URL =
   '/data/bhumi_pasaiya_parcels_with_owners_chatur_seema.geojson';
@@ -19,6 +20,7 @@ export default function ParcelMapPage() {
 
   const [geojson, setGeojson] = useState(null);
   const [applications, setApplications] = useState([]);
+  const [parcels, setParcels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedPlotNumber, setSelectedPlotNumber] = useState(null);
@@ -27,7 +29,7 @@ export default function ParcelMapPage() {
     setLoading(true);
     setError(null);
     try {
-      const [geoRes, apps] = await Promise.all([
+      const [geoRes, apps, liveParcels] = await Promise.all([
         fetch(DEMO_GEOJSON_URL).then((res) => {
           if (!res.ok) {
             throw new Error(`Failed to load parcel GeoJSON (${res.status})`);
@@ -35,9 +37,11 @@ export default function ParcelMapPage() {
           return res.json();
         }),
         applicationService.getAllApplications().catch(() => []),
+        registrarService.getParcels().catch(() => []),
       ]);
       setGeojson(geoRes);
       setApplications(Array.isArray(apps) ? apps : []);
+      setParcels(Array.isArray(liveParcels) ? liveParcels : []);
     } catch (err) {
       setError(err?.message || 'Unable to load parcel map data.');
     } finally {
@@ -49,7 +53,50 @@ export default function ParcelMapPage() {
     loadData();
   }, [loadData]);
 
-  const features = useMemo(() => geojson?.features || [], [geojson]);
+  const features = useMemo(() => {
+    const rawFeatures = geojson?.features || [];
+    if (rawFeatures.length === 0) return [];
+
+    const parcelByKey = new Map();
+    for (const p of parcels) {
+      if (p.plotNumber) parcelByKey.set(p.plotNumber, p);
+      if (p.khasraNumber) parcelByKey.set(p.khasraNumber, p);
+    }
+
+    const completedByKey = new Map();
+    for (const a of applications) {
+      if (a?.applicationStatus === 'COMPLETED' || a?.blockchainStatus === 'SYNCED') {
+        if (a.plotNumber) completedByKey.set(a.plotNumber, a);
+        if (a.khasraNumber) completedByKey.set(a.khasraNumber, a);
+      }
+    }
+
+    return rawFeatures.map((f) => {
+      const plotNo = f.properties?.plotNumber;
+      const khasraNo = f.properties?.khasraNumber;
+      const liveParcel = parcelByKey.get(plotNo) || parcelByKey.get(khasraNo);
+      const completedApp = completedByKey.get(plotNo) || completedByKey.get(khasraNo);
+
+      if (!liveParcel && !completedApp) return f;
+
+      return {
+        ...f,
+        properties: {
+          ...f.properties,
+          ownerName:
+            liveParcel?.currentOwner?.name ||
+            completedApp?.buyerName ||
+            f.properties?.ownerName,
+          registrationStatus: liveParcel ? 'REGISTERED' : f.properties?.registrationStatus,
+          mutationStatus: completedApp ? 'COMPLETED' : f.properties?.mutationStatus,
+          blockchainStatus:
+            completedApp?.blockchainStatus === 'SYNCED'
+              ? 'ANCHORED'
+              : f.properties?.blockchainStatus,
+        },
+      };
+    });
+  }, [geojson, parcels, applications]);
 
   const selectedFeature = useMemo(
     () =>

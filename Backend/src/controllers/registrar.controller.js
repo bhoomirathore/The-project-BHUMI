@@ -35,7 +35,7 @@
 const prisma = require("../config/db");
 const { getDecryptedDocument, processAndStoreDocument } = require("../services/document.service");
 const { fetchFileFromIPFS } = require("../services/pinata.service");
-const { computeFileHash } = require("../utils/crypto.util");
+const { computeFileHash, computeHash } = require("../utils/crypto.util");
 const { generateNextSubdivisionKhasra, calculateRemainingArea, validateChaturSeema } = require("../utils/khasra.util");
 
 /**
@@ -62,6 +62,8 @@ async function getQueue(req, res, next) {
           select: { id: true, name: true, email: true, phone: true },
         },
         verificationLog: true,
+        payment: true,
+        blockchainRecord: true,
         documents: {
           select: { id: true, type: true, fileName: true, fileHash: true, createdAt: true },
         },
@@ -667,12 +669,241 @@ async function removeBiometricDocument(req, res, next) {
   }
 }
 
+/**
+ * Uploads a Stage 5 payment receipt to Pinata IPFS, computes the combined
+ * SHA-256 hash of (CID + fileHash), and saves both Document and Payment in PostgreSQL.
+ * Route: POST /api/registrar/appointments/:id/payment-receipt
+ */
+async function uploadPaymentReceipt(req, res, next) {
+  try {
+    const registrarId = req.user.id;
+    const { id: appointmentId } = req.params;
+
+    if (!req.file) {
+      return res.status(400).json({
+        status: "error",
+        message: "No payment receipt file uploaded. Please attach a PDF, JPG, or PNG in the 'file' field.",
+      });
+    }
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+      include: { payment: true },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment with ID '${appointmentId}' not found.`,
+      });
+    }
+
+    // Replace any previous TAX_RECEIPT upload for this appointment
+    await prisma.document.deleteMany({
+      where: {
+        appointmentId,
+        type: "TAX_RECEIPT",
+      },
+    });
+
+    const uploadRes = await processAndStoreDocument({
+      fileBuffer: req.file.buffer,
+      fileName: req.file.originalname || `payment_receipt_${appointmentId}.pdf`,
+      mimeType: req.file.mimetype,
+      sizeBytes: req.file.size,
+      uploadedById: registrarId,
+      documentType: "TAX_RECEIPT",
+      appointmentId,
+      state: "ATTACHED",
+    });
+
+    // Hash (CID + fileHash) and store in Payment.paymentHash
+    const combinedCidAndHash = computeHash(`${uploadRes.cid}:${uploadRes.fileHash}`);
+
+    const payment = await prisma.payment.upsert({
+      where: { appointmentId },
+      update: {
+        paymentHash: combinedCidAndHash,
+        status: "SUCCESSFUL",
+        paidAt: new Date(),
+      },
+      create: {
+        appointmentId,
+        payerId: appointment.userId,
+        paymentHash: combinedCidAndHash,
+        status: "SUCCESSFUL",
+        paidAt: new Date(),
+      },
+    });
+
+    return res.status(201).json({
+      status: "success",
+      message: "Payment receipt uploaded to Pinata IPFS and CID+Hash saved.",
+      data: {
+        document: {
+          id: uploadRes.document.id,
+          docId: uploadRes.document.id,
+          appointmentId,
+          type: uploadRes.document.type,
+          fileName: uploadRes.document.fileName,
+          mimeType: uploadRes.document.mimeType,
+          sizeBytes: uploadRes.document.sizeBytes,
+          fileHash: uploadRes.fileHash,
+          cid: uploadRes.cid,
+          gatewayUrl: uploadRes.gatewayUrl,
+          createdAt: uploadRes.document.createdAt,
+        },
+        paymentHash: combinedCidAndHash,
+        payment,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Confirms Stage 5 payment and advances appointment to PAID (Stage 6).
+ * Route: POST /api/registrar/appointments/:id/confirm-payment
+ */
+async function confirmPayment(req, res, next) {
+  try {
+    const registrarId = req.user.id;
+    const { id: appointmentId } = req.params;
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+      include: { payment: true },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment with ID '${appointmentId}' not found.`,
+      });
+    }
+
+    const updated = await prisma.appointment.update({
+      where: { id: appointmentId },
+      data: {
+        status: "PAID",
+        registrarId,
+        paymentConfirmedAt: new Date(),
+        paymentConfirmedById: registrarId,
+        currentStage: 6,
+      },
+    });
+
+    return res.status(200).json({
+      status: "success",
+      message: "Payment confirmed. Appointment advanced to Final Review.",
+      data: {
+        appointment: updated,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Lists all registered properties with their current owner for the GIS Parcel Map.
+ * Route: GET /api/registrar/parcels
+ */
+async function getParcels(req, res, next) {
+  try {
+    const parcels = await prisma.property.findMany({
+      select: {
+        propertyId: true,
+        plotNumber: true,
+        khasraNumber: true,
+        status: true,
+        currentOwner: {
+          select: { id: true, name: true, email: true },
+        },
+      },
+    });
+
+    res.status(200).json({
+      status: "success",
+      count: parcels.length,
+      data: { parcels },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Returns an appointment to an earlier workflow stage (Stages 2–5).
+ * Route: PATCH /api/registrar/appointments/:id/return-stage
+ */
+async function returnToStage(req, res, next) {
+  try {
+    const registrarId = req.user.id;
+    const { id: appointmentId } = req.params;
+    const targetStage = Number(req.body?.targetStage);
+    const remarks = req.body?.remarks ? String(req.body.remarks).trim() : null;
+
+    if (!Number.isInteger(targetStage) || targetStage < 2 || targetStage > 5) {
+      return res.status(400).json({
+        status: "error",
+        message: "Validation Error: 'targetStage' must be between 2 and 5.",
+      });
+    }
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id: appointmentId },
+    });
+
+    if (!appointment) {
+      return res.status(404).json({
+        status: "error",
+        message: `Appointment with ID '${appointmentId}' not found.`,
+      });
+    }
+
+    const STAGE_TO_STATUS = {
+      2: "PENDING",
+      3: "OFFLINE_VERIFIED",
+      4: "TRANSFER_INITIATED",
+      5: "PAID",
+    };
+
+    const nextStatus = STAGE_TO_STATUS[targetStage] || "PENDING";
+
+    const updated = await prisma.appointment.update({
+      where: { id: appointmentId },
+      data: {
+        status: nextStatus,
+        currentStage: targetStage,
+        registrarId,
+        ...(remarks ? { notes: remarks } : {}),
+      },
+    });
+
+    return res.status(200).json({
+      status: "success",
+      message: `Appointment returned to Stage ${targetStage}.`,
+      data: {
+        appointment: updated,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getQueue,
+  getParcels,
+  returnToStage,
   getAppointmentDocuments,
   previewDocument,
   uploadBiometricDocument,
   removeBiometricDocument,
+  uploadPaymentReceipt,
+  confirmPayment,
   verifyIdentity,
   initiateTransfer,
   generateKhasraAndApprove,

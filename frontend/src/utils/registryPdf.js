@@ -1,17 +1,45 @@
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 
-async function embedImageSafe(pdfDoc, dataUrl) {
-  if (!dataUrl || typeof dataUrl !== 'string') return null;
+async function embedImageSafe(pdfDoc, source) {
+  if (!source) return null;
   try {
-    const res = await fetch(dataUrl);
-    const bytes = await res.arrayBuffer();
-    if (dataUrl.startsWith('data:image/png')) {
+    let bytes;
+    let hint = '';
+
+    if (typeof source === 'string') {
+      hint = source;
+      const res = await fetch(source);
+      bytes = await res.arrayBuffer();
+    } else if (source.previewUrl) {
+      hint = source.mimeType || source.previewUrl;
+      const res = await fetch(source.previewUrl);
+      bytes = await res.arrayBuffer();
+    } else if (source.docId) {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+      let token = null;
+      try {
+        const session = sessionStorage.getItem('bhumi_session');
+        if (session) token = JSON.parse(session)?.token || null;
+      } catch {
+        token = null;
+      }
+      const res = await fetch(
+        `${baseUrl}/registrar/documents/${encodeURIComponent(source.docId)}/preview`,
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+      );
+      if (!res.ok) return null;
+      hint = res.headers.get('content-type') || source.mimeType || '';
+      bytes = await res.arrayBuffer();
+    } else {
+      return null;
+    }
+
+    if (hint.includes('png')) {
       return await pdfDoc.embedPng(bytes);
     }
-    if (dataUrl.startsWith('data:image/jpeg') || dataUrl.startsWith('data:image/jpg')) {
+    if (hint.includes('jpeg') || hint.includes('jpg')) {
       return await pdfDoc.embedJpg(bytes);
     }
-    // Try PNG then JPG for other image data URLs
     try {
       return await pdfDoc.embedPng(bytes);
     } catch {
@@ -109,7 +137,7 @@ export async function generateRegistryPdf({
 
   // Photos section
   y -= 14;
-  page.drawText('Verified Party Photos (Demo)', {
+  page.drawText('Verified Party Photos', {
     x: left,
     y,
     size: 11,
@@ -143,7 +171,7 @@ export async function generateRegistryPdf({
 
   // Signatures section
   y -= 42;
-  page.drawText('Signatures (Simulated for Demo)', {
+  page.drawText('Signatures', {
     x: left,
     y,
     size: 11,
@@ -175,6 +203,34 @@ export async function generateRegistryPdf({
       page.drawText('Signed (demo)', { x: spec.x + 22, y: y + 22, size: 8, font: fontRegular, color: rgb(0.45, 0.45, 0.5) });
     }
     page.drawText(spec.label, { x: spec.x, y: y - 12, size: 7.5, font: fontRegular, color: rgb(0.3, 0.3, 0.35) });
+  }
+
+  // Blockchain Verification Record (when anchored / final)
+  const bc = application.blockchainRecord || {};
+  const txHash = application.txHash || bc.txHash;
+  if (isFinal || txHash) {
+    y -= 36;
+    page.drawText('Blockchain Verification Record', {
+      x: left,
+      y,
+      size: 11,
+      font: fontBold,
+      color: rgb(0.08, 0.42, 0.25),
+    });
+    y -= 16;
+    const bcRows = [
+      ['Network', bc.networkName || 'Ethereum Sepolia'],
+      ['Transaction Hash', txHash || '—'],
+      ['Block Number', bc.blockNumber != null ? String(bc.blockNumber) : '—'],
+      ['Contract Address', bc.contractAddress || '—'],
+      ['Anchored Doc Hash', bc.docHash || '—'],
+      ['Gas Used', bc.gasUsed ? String(bc.gasUsed) : '—'],
+    ];
+    for (const [k, v] of bcRows) {
+      page.drawText(`${k}:`, { x: left, y, size: 8.5, font: fontBold, color: rgb(0.25, 0.25, 0.3) });
+      page.drawText(String(v || '—'), { x: left + 125, y, size: 8, font: fontRegular, color: rgb(0.1, 0.1, 0.12) });
+      y -= 14;
+    }
   }
 
   // Footer
