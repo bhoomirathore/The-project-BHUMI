@@ -74,6 +74,7 @@ async function getQueue(req, res, next) {
       ],
     });
 
+    res.set("Cache-Control", "no-store");
     res.status(200).json({
       status: "success",
       count: appointments.length,
@@ -817,13 +818,28 @@ async function getParcels(req, res, next) {
         propertyId: true,
         plotNumber: true,
         khasraNumber: true,
+        parentKhasra: true,
         status: true,
+        areaSqFt: true,
+        totalAreaBigha: true,
+        areaHectares: true,
+        areaSqM: true,
         currentOwner: {
           select: { id: true, name: true, email: true },
+        },
+        ownershipRecords: {
+          orderBy: { ownershipStart: "desc" },
+          take: 2,
+          select: {
+            userId: true,
+            ownershipStart: true,
+            user: { select: { id: true, name: true } },
+          },
         },
       },
     });
 
+    res.set("Cache-Control", "no-store");
     res.status(200).json({
       status: "success",
       count: parcels.length,

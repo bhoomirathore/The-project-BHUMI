@@ -118,8 +118,19 @@ function normalizeAppointmentAsApplication(apt) {
   const stage = mapAppointmentStatusToStage(apt.status);
   const stage2Done = Boolean(apt.verificationLog?.docsVerified) || stage >= 3;
   const identityDone = Boolean(apt.verificationLog?.ekycVerified) || stage >= 3;
+  const createdYear = apt.createdAt
+    ? new Date(apt.createdAt).getFullYear()
+    : new Date().getFullYear();
+  const referenceCode =
+    apt.referenceNo != null
+      ? `APP-${createdYear}-${String(apt.referenceNo).padStart(3, '0')}`
+      : `APT-${String(apt.id).slice(0, 8).toUpperCase()}`;
   return {
     id: apt.id,
+    referenceNo: apt.referenceNo ?? null,
+    referenceCode,
+    isPartialTransfer: Boolean(apt.isPartialTransfer),
+    transferArea: apt.transferArea ?? null,
     propertyId: apt.propertyId,
     plotNumber: apt.property?.plotNumber || null,
     khasraNumber: apt.property?.khasraNumber || null,
@@ -201,7 +212,9 @@ export const applicationService = {
       return await mockStore.getAllApplications(statusFilter);
     }
     const query = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : '';
-    const res = await apiClient.get(`/registrar/appointments${query}`);
+    const res = await apiClient.get(`/registrar/appointments${query}`, {
+      cache: 'no-store',
+    });
     const appointments = res?.data?.appointments || [];
     return appointments.map(normalizeAppointmentAsApplication);
   },
