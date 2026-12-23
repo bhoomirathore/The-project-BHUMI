@@ -118,12 +118,15 @@ function MapController({ geojson, selectedFeature, fitTrigger, onZoomChange }) {
 
 export function getMatchingApplications(feature, applications = []) {
   if (!feature?.properties || !applications.length) return [];
-  const { khasraNumber, plotNumber, id } = feature.properties;
+  const { khasraNumber, plotNumber, propertyId, id } = feature.properties;
   return applications.filter((app) => {
     const appKhasra = app?.khasraNumber || app?.property?.khasraNumber;
+    const appPlot = app?.plotNumber || app?.property?.plotNumber;
     const appPropId = app?.propertyId || app?.property?.propertyId;
     return (
+      (plotNumber && appPlot && String(appPlot) === String(plotNumber)) ||
       (khasraNumber && appKhasra && String(appKhasra) === String(khasraNumber)) ||
+      (propertyId && appPropId && String(appPropId) === String(propertyId)) ||
       (id && appPropId && String(appPropId) === String(id)) ||
       (plotNumber && appPropId && String(appPropId) === String(plotNumber))
     );
@@ -341,11 +344,14 @@ export default function ParcelMap({
             const positions = geoJsonCoordsToLatLngs(feature.geometry);
             const isSelected = p.plotNumber === selectedPlotNumber;
             const matchingApps = getMatchingApplications(feature, applications);
-            const hasOpenApp = matchingApps.some(
-              (a) =>
-                a.applicationStatus !== 'COMPLETED' &&
-                a.applicationStatus !== 'REJECTED'
-            );
+            const hasOpenApp =
+              typeof p.hasOpenApp === 'boolean'
+                ? p.hasOpenApp
+                : matchingApps.some(
+                    (a) =>
+                      a.applicationStatus !== 'COMPLETED' &&
+                      a.applicationStatus !== 'REJECTED'
+                  );
             const style = getPolygonStyle(feature, isSelected, hasOpenApp);
             const center =
               zoom >= LABEL_MIN_ZOOM ? getFeatureCenter(feature) : null;

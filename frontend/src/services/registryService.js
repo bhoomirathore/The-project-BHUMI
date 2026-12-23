@@ -23,6 +23,10 @@ export const registryService = {
       `/registry/anchor/${encodeURIComponent(appointmentId)}`,
       payload
     );
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bhumi:transfer-completed', { detail: { appointmentId } }));
+      try { localStorage.setItem('bhumi_last_transfer_at', String(Date.now())); } catch {}
+    }
     return res?.data || res;
   },
 
