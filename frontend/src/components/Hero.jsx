@@ -19,7 +19,7 @@ function FloatingCard({ title, sub, Icon, pos, delay, depth, mx, my }) {
     <motion.div
       style={{ x, y }}
       className={cn(
-        'card-interactive group rounded-2xl border bg-card p-5 shadow-card md:absolute md:min-w-[200px] md:animate-float',
+        'glass-surface glass-card-3d group rounded-2xl p-5 md:absolute md:min-w-[200px] md:animate-float',
         pos
       )}
     >
@@ -60,23 +60,22 @@ export default function Hero() {
 
   return (
     <section id="about" className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 sm:pt-32 md:pb-24 md:pt-40 lg:px-8">
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/5 blur-[120px]" />
+      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]" />
 
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-8">
         <motion.div variants={container} initial="hidden" animate="show" className="text-left">
           <motion.div variants={item}>
-            <Badge variant="outline" className="mb-5 gap-2 border-primary/20 bg-card py-1 pl-1.5 pr-3 text-xs font-semibold">
+            <Badge variant="outline" className="glass-surface mb-5 gap-2 py-1 pl-1.5 pr-3 text-xs font-semibold text-[#FAF5F0]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#52B788] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#52B788]" />
               </span>
               Ledger synced · Prototype build
             </Badge>
           </motion.div>
-          <motion.h1 variants={item} className="mb-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+          <motion.h1 variants={item} className="mb-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#FAF5F0] [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.6rem]">
             Securing Land Rights
-            <span className="mt-1 block bg-gradient-to-r from-muted-foreground via-foreground to-muted-foreground bg-clip-text text-transparent">
+            <span className="mt-1 block bg-gradient-to-r from-[#FAF5F0] via-[#F2C078] to-[#E5A95C] bg-clip-text text-transparent">
               Through Blockchain
             </span>
           </motion.h1>
@@ -95,9 +94,9 @@ export default function Hero() {
             </Button>
           </motion.div>
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
-            <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-success" /> Immutable records</span>
-            <span className="flex items-center gap-1.5"><Blocks className="h-4 w-4 text-info" /> Smart-contract mutations</span>
-            <span className="flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-warning" /> Registrar-verified</span>
+            <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-[#52B788]" /> Immutable records</span>
+            <span className="flex items-center gap-1.5"><Blocks className="h-4 w-4 text-[#38BDF8]" /> Smart-contract mutations</span>
+            <span className="flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-[#E5A95C]" /> Registrar-verified</span>
           </motion.div>
         </motion.div>
 
@@ -110,8 +109,8 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="w-full"
         >
-          <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-3 md:block md:h-[380px]">
-            <div className="pointer-events-none absolute inset-6 hidden rounded-[32px] border border-dashed border-primary/15 md:block" />
+          <div className="perspective-stage relative grid grid-cols-1 gap-4 sm:grid-cols-3 md:block md:h-[380px]">
+            <div className="pointer-events-none absolute inset-6 hidden rounded-[32px] border border-dashed border-[rgba(229,169,92,0.22)] md:block" />
             {CARDS.map((c, i) => (
               <FloatingCard key={c.title} {...c} depth={0.5 + i * 0.35} mx={mx} my={my} />
             ))}

@@ -15,7 +15,7 @@ const featuresData = [
 
 export default function Features() {
   return (
-    <section className="bg-card/60 px-4 py-16 sm:px-6 sm:py-24 lg:px-8" id="features">
+    <section className="glass-panel border-y px-4 py-16 sm:px-6 sm:py-24 lg:px-8" id="features">
       <div className="mx-auto max-w-[1300px]">
         <Reveal className="mb-10 text-center sm:mb-14">
           <div className="mb-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">Features</div>
@@ -28,11 +28,11 @@ export default function Features() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+          className="perspective-stage grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
         >
           {featuresData.map(({ Icon, title, description }) => (
             <motion.div key={title} variants={staggerItem}>
-              <Card className="card-interactive group relative h-full overflow-hidden bg-background shadow-card">
+              <Card className="group relative h-full overflow-hidden">
                 <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-[1.8]" />
                 <CardContent className="flex h-full flex-col p-6 sm:p-7">
                   <div className="mb-4 flex items-center justify-between">

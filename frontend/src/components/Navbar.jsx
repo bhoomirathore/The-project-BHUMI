@@ -54,11 +54,11 @@ export default function Navbar() {
   return (
     <nav
       className={cn(
-        'fixed inset-x-0 top-0 z-[60] border-b backdrop-blur-xl transition-all duration-300',
-        isScrolled ? 'bg-background/90 py-2.5 shadow-soft' : 'border-transparent bg-background/70 py-4'
+        'glass-panel fixed inset-x-0 top-0 z-[60] border-b transition-[background-color,padding,box-shadow,border-color] duration-300 ease-glass',
+        isScrolled ? 'bg-[rgba(24,19,16,0.62)] py-2.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.68)]' : 'border-transparent bg-[rgba(24,19,16,0.34)] py-4'
       )}
     >
-      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-primary" aria-hidden="true" />
+      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-[#E5A95C] shadow-[0_0_12px_rgba(229,169,92,0.5)]" aria-hidden="true" />
       <div className="page-container flex items-center justify-between">
         <BrandLogo size="md" to={null} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
 

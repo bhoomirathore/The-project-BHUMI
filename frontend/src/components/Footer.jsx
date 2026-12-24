@@ -20,7 +20,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t bg-card/60 px-4 pb-8 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+    <footer className="glass-panel border-t px-4 pb-8 pt-12 sm:px-6 sm:pt-14 lg:px-8">
       <div className="mx-auto mb-10 grid max-w-[1300px] grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <BrandLogo size="md" to={null} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="mb-3.5" />

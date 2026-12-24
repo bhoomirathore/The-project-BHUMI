@@ -21,7 +21,7 @@ export default function AppShell({ portal: portalProp = 'citizen', children, cla
   });
 
   return (
-    <div className={cn('flex min-h-screen bg-background text-foreground', className)}>
+    <div className={cn('flex min-h-screen bg-transparent text-foreground', className)}>
       <Sidebar portal={portal} onOpenSearch={() => setPaletteOpen(true)} collapsed={collapsed} onCollapsedChange={setCollapsed} />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} portal={portal} />
       <motion.main
@@ -38,7 +38,7 @@ export default function AppShell({ portal: portalProp = 'citizen', children, cla
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="mx-auto w-full max-w-[1400px]"
+          className="perspective-stage mx-auto w-full max-w-[1400px]"
         >
           {children}
         </motion.div>

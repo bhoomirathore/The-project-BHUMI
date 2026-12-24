@@ -47,9 +47,9 @@ export default function PublicVerify() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-transparent text-foreground">
       {/* Simple public top bar */}
-      <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="glass-panel sticky top-0 z-30 border-b">
         <div className="mx-auto flex h-16 w-full max-w-[1100px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <BrandLogo size="sm" subtitle="Public Verify" />
           <div className="flex items-center gap-2">

@@ -24,7 +24,7 @@ export default function Modal({ isOpen, onClose, title, description, children, f
   return (
     <Dialog open={!!isOpen} onOpenChange={(open) => { if (!open) onClose?.(); }}>
       <DialogContent className={cn('max-h-[90vh] gap-0 overflow-hidden p-0', SIZE[size] || SIZE.md, className)}>
-        <DialogHeader className="border-b bg-background/70 px-5 py-4 text-left">
+        <DialogHeader className="border-b border-[rgba(229,169,92,0.14)] bg-[rgba(28,22,19,0.45)] px-5 py-4 text-left">
           <DialogTitle className="text-base font-bold sm:text-lg">{title}</DialogTitle>
           {description ? (
             <DialogDescription>{description}</DialogDescription>
@@ -34,7 +34,7 @@ export default function Modal({ isOpen, onClose, title, description, children, f
         </DialogHeader>
         <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
         {footer && (
-          <DialogFooter className="border-t bg-background/50 px-4 py-3 sm:justify-end">
+          <DialogFooter className="border-t border-[rgba(229,169,92,0.14)] bg-[rgba(28,22,19,0.40)] px-4 py-3 sm:justify-end">
             {footer}
           </DialogFooter>
         )}

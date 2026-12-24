@@ -74,10 +74,15 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      transitionTimingFunction: {
+        glass: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
       boxShadow: {
-        soft: '0 8px 25px -8px hsl(var(--shadow-color) / 0.12)',
-        card: '0 1px 2px hsl(var(--shadow-color) / 0.04), 0 8px 24px -12px hsl(var(--shadow-color) / 0.12)',
-        lift: '0 20px 40px -16px hsl(var(--shadow-color) / 0.25)',
+        soft: '0 8px 20px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35)',
+        card: 'inset 0 1px 0 0 rgba(255, 240, 220, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.65)',
+        lift: 'inset 0 1px 0 0 rgba(255, 240, 220, 0.18), 0 22px 44px -12px rgba(0, 0, 0, 0.78), 0 0 24px -6px rgba(229, 169, 92, 0.20)',
+        'glow-gold': '0 0 20px rgba(229, 169, 92, 0.30)',
+        'inset-recess': 'inset 0 2px 6px rgba(0, 0, 0, 0.45)',
       },
       keyframes: {
         float: {
@@ -85,7 +90,11 @@ export default {
           '50%': { transform: 'translateY(-8px)' },
         },
         'fade-in': {
-          from: { opacity: '0', transform: 'translateY(6px)' },
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'glass-rise': {
+          from: { opacity: '0', transform: 'translateY(16px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
         shimmer: {
@@ -106,7 +115,8 @@ export default {
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
-        'fade-in': 'fade-in 0.35s ease-out both',
+        'fade-in': 'fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'glass-rise': 'glass-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both',
         shimmer: 'shimmer 1.6s infinite',
         'pulse-ring': 'pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',

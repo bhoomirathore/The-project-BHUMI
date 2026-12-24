@@ -31,14 +31,14 @@ export default function Services() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="perspective-stage grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {servicesData.map(({ number, Icon, title, featured, route, items }) => (
             <motion.div key={number} variants={staggerItem} className={cn(featured && 'lg:-mt-4 lg:mb-4')}>
               <Card
                 className={cn(
-                  'card-interactive group relative h-full overflow-hidden shadow-card',
-                  featured ? 'border-2 border-primary/30 bg-card' : 'bg-card/70'
+                  'group relative h-full overflow-hidden',
+                  featured && 'border-[rgba(229,169,92,0.34)] ring-1 ring-[rgba(229,169,92,0.18)]'
                 )}
               >
                 {featured && (

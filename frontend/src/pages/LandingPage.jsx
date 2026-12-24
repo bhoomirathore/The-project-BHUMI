@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-transparent text-foreground">
       <Navbar />
       <main className="w-full">
         <Hero />

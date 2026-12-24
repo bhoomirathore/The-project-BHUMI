@@ -110,9 +110,9 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
   const displayBadge = user?.role || meta.badge;
 
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div className="flex h-full flex-col bg-transparent text-sidebar-foreground">
       {/* Header */}
-      <div className={cn('flex items-center border-b border-sidebar-border bg-background/50 p-4', collapsed ? 'justify-center' : 'justify-between')}>
+      <div className={cn('flex items-center border-b border-[rgba(229,169,92,0.14)] bg-[rgba(22,17,14,0.32)] p-4', collapsed ? 'justify-center' : 'justify-between')}>
         <BrandLogo size="sm" subtitle={collapsed ? undefined : meta.sub} showText={!collapsed} to="/" />
         {!collapsed && (
           <Tooltip>
@@ -138,7 +138,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
           <button
             type="button"
             className={cn(
-              'flex w-full items-center gap-3 border-b border-sidebar-border bg-muted/30 p-3 text-left outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+              'flex w-full items-center gap-3 border-b border-[rgba(229,169,92,0.14)] bg-[rgba(28,22,19,0.28)] p-3 text-left outline-none transition-colors duration-200 hover:bg-[rgba(229,169,92,0.10)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
               collapsed && 'justify-center'
             )}
             aria-label="Account menu"
@@ -187,7 +187,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
               <Button
                 variant="outline"
                 size="icon"
-                className="w-full border-sidebar-border bg-sidebar text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground dark:text-slate-300 dark:hover:text-white"
+                className="w-full border-[rgba(255,228,196,0.14)] bg-[rgba(16,12,10,0.42)] text-sidebar-muted hover:bg-[rgba(229,169,92,0.10)] hover:text-[#FAF5F0]"
                 onClick={onOpenSearch}
                 aria-label="Search (Ctrl+K)"
               >
@@ -199,7 +199,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
         ) : (
           <Button
             variant="outline"
-            className="w-full justify-between border-sidebar-border bg-sidebar text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground dark:text-slate-300 dark:hover:text-white"
+            className="w-full justify-between border-[rgba(255,228,196,0.14)] bg-[rgba(16,12,10,0.42)] text-sidebar-muted hover:bg-[rgba(229,169,92,0.10)] hover:text-[#FAF5F0]"
             onClick={onOpenSearch}
           >
             <span className="flex items-center gap-2"><Search className="h-4 w-4" /> Quick search…</span>
@@ -320,7 +320,7 @@ export default function Sidebar({ portal: portalProp = 'citizen', onOpenSearch, 
 
       {/* Mobile sheet */}
       <Sheet open={isMobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-[290px] border-r border-sidebar-border bg-sidebar p-0 [&>button]:z-20">
+        <SheetContent side="left" className="glass-modal w-[290px] border-r p-0 [&>button]:z-20">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">Portal navigation menu</SheetDescription>
           <SidebarBody {...bodyProps} collapsed={false} onToggleCollapse={() => {}} onNavigate={() => setMobileOpen(false)} />
@@ -332,7 +332,7 @@ export default function Sidebar({ portal: portalProp = 'citizen', onOpenSearch, 
         initial={false}
         animate={{ width: collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH }}
         transition={{ type: 'spring', stiffness: 300, damping: 32 }}
-        className="fixed left-0 top-0 z-40 hidden h-screen border-r border-sidebar-border bg-sidebar shadow-[4px_0_30px_hsl(var(--shadow-color)/0.06)] md:block"
+        className="glass-panel fixed left-0 top-0 z-40 hidden h-screen border-r md:block"
       >
         <SidebarBody {...bodyProps} collapsed={collapsed} onToggleCollapse={() => setCollapsed(!collapsed)} onNavigate={undefined} />
       </motion.aside>

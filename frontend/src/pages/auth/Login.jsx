@@ -109,14 +109,14 @@ export default function Login() {
   const demoAccount = DEMO_ACCOUNTS_BY_PORTAL[portal] || null;
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-background p-3 text-foreground sm:p-4 md:p-6">
+    <div className="perspective-stage relative flex min-h-screen items-center justify-center bg-transparent p-3 text-foreground sm:p-4 md:p-6">
       <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
         <ThemeToggle variant="outline" />
       </div>
 
-      <div className="grid w-full max-w-[1200px] grid-cols-1 overflow-hidden rounded-2xl border bg-card shadow-card md:min-h-[720px] md:grid-cols-2">
+      <div className="glass-surface grid w-full max-w-[1200px] grid-cols-1 overflow-hidden rounded-2xl md:min-h-[720px] md:grid-cols-2">
         {/* Left panel (desktop only) */}
-        <div className="bg-grid relative hidden flex-col justify-center overflow-hidden border-r bg-muted/40 p-12 md:flex lg:p-16">
+        <div className="bg-grid relative hidden flex-col justify-center overflow-hidden border-r border-[rgba(229,169,92,0.14)] bg-[rgba(28,22,19,0.28)] p-12 md:flex lg:p-16">
           <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
 
@@ -137,7 +137,7 @@ export default function Login() {
             >
               {TRUST_POINTS.map(({ icon: Icon, title, text }) => (
                 <motion.li key={title} variants={staggerItem} className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-card text-primary shadow-sm">
+                  <span className="glass-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-primary">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>
@@ -151,7 +151,7 @@ export default function Login() {
         </div>
 
         {/* Right panel / form */}
-        <div className="flex flex-col justify-center bg-background p-4 sm:p-8 md:p-10 lg:p-14">
+        <div className="flex flex-col justify-center bg-[rgba(18,14,12,0.24)] p-4 sm:p-8 md:p-10 lg:p-14">
           <div className="mb-6 flex justify-center md:hidden">
             <BrandLogo size="md" />
           </div>
@@ -171,7 +171,7 @@ export default function Login() {
                 <div
                   role="tablist"
                   aria-label="Portal login selector"
-                  className="mb-5 grid grid-cols-3 gap-1 rounded-lg border bg-muted/40 p-1"
+                  className="mb-5 grid grid-cols-3 gap-1 rounded-lg border border-[rgba(255,228,196,0.14)] bg-[rgba(16,12,10,0.42)] p-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)]"
                 >
                   {PORTAL_TABS.map(({ id, label, icon: TabIcon }) => {
                     const selected = portal === id;
@@ -185,7 +185,7 @@ export default function Login() {
                         className={cn(
                           'flex items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
                           selected
-                            ? 'bg-background text-foreground shadow-sm'
+                            ? 'bg-[rgba(229,169,92,0.18)] text-[#FAF5F0] shadow-[inset_0_1px_0_0_rgba(255,235,205,0.22),0_4px_12px_rgba(0,0,0,0.45)]'
                             : 'text-muted-foreground hover:text-foreground'
                         )}
                       >
