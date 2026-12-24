@@ -139,7 +139,7 @@ export default function ReviewStep({
                 Edit
               </Button>
             </div>
-            <dl className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
+            <dl className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
               <div>
                 <dt className="text-muted-foreground">Buyer Name</dt>
                 <dd className="font-semibold text-foreground">{buyer.maskedName || buyer.name}</dd>
@@ -147,10 +147,6 @@ export default function ReviewStep({
               <div>
                 <dt className="text-muted-foreground">Email</dt>
                 <dd className="break-all font-semibold text-foreground">{buyer.email}</dd>
-              </div>
-              <div>
-                <dt className="text-muted-foreground">Mobile Phone</dt>
-                <dd className="font-mono font-semibold text-foreground">+91 {buyer.phone}</dd>
               </div>
             </dl>
           </div>
@@ -220,16 +216,10 @@ export default function ReviewStep({
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Contact Mobile</dt>
-              <dd className="font-mono font-semibold text-foreground mt-0.5">
-                +91 {visitDetails.contactMobile}
-              </dd>
-            </div>
-            <div>
               <dt className="text-muted-foreground">Attendee</dt>
               <dd className="font-semibold text-foreground mt-0.5">
                 {visitDetails.attendeeType === 'REPRESENTATIVE'
-                  ? `Representative: ${visitDetails.repName} (+91 ${visitDetails.repMobile})`
+                  ? `Representative: ${visitDetails.repName}`
                   : 'Self (Registered Citizen)'}
               </dd>
             </div>
