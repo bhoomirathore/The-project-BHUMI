@@ -124,6 +124,14 @@ export default function ParcelDetailPanel({
                 {p.ownerType && (
                   <p className="text-xs text-muted-foreground">{p.ownerType}</p>
                 )}
+                {p.previousOwnerName && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Previous owner:{' '}
+                    <span className="font-medium text-foreground">
+                      {p.previousOwnerName}
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
             <Separator />
@@ -186,6 +194,11 @@ export default function ParcelDetailPanel({
                 </Badge>
               </div>
             </div>
+            {p.partialTransferNote && (
+              <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                {p.partialTransferNote}
+              </div>
+            )}
           </div>
 
           {/* Linked Applications (only if real match exists) */}
@@ -203,9 +216,11 @@ export default function ParcelDetailPanel({
                     className="flex items-center justify-between rounded-lg border bg-background/50 p-2.5 text-xs transition-colors hover:bg-accent"
                   >
                     <div>
-                      <p className="font-semibold text-foreground">{app.id}</p>
+                      <p className="font-semibold text-foreground">
+                        {app.referenceCode || app.id}
+                      </p>
                       <p className="text-[11px] text-muted-foreground">
-                        {app.applicationStatus}
+                        {app.appointmentStatus || app.applicationStatus}
                       </p>
                     </div>
                     <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />

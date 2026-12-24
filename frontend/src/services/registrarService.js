@@ -14,7 +14,9 @@ export const registrarService = {
   },
 
   async getParcels() {
-    const res = await apiClient.get('/registrar/parcels');
+    const res = await apiClient.get('/registrar/parcels', {
+      cache: 'no-store',
+    });
     return res?.data?.parcels || [];
   },
 
@@ -135,6 +137,10 @@ export const registrarService = {
       `/registry/anchor/${encodeURIComponent(appointmentId)}`,
       {}
     );
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bhumi:transfer-completed', { detail: { appointmentId } }));
+      try { localStorage.setItem('bhumi_last_transfer_at', String(Date.now())); } catch {}
+    }
     return res?.data || res;
   },
 
@@ -157,6 +163,10 @@ export const registrarService = {
       `/registry/anchor/${encodeURIComponent(appointmentId)}/confirm`,
       payload
     );
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bhumi:transfer-completed', { detail: { appointmentId } }));
+      try { localStorage.setItem('bhumi_last_transfer_at', String(Date.now())); } catch {}
+    }
     return res?.data || res;
   },
 
