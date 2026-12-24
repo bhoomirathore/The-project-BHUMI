@@ -80,18 +80,14 @@ export default function BuyerStep({
               </h3>
               <Badge variant="success">KYC: {buyerResult.kycStatus}</Badge>
             </div>
-            <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
               <div>
                 <dt className="text-muted-foreground">Legal Name</dt>
-                <dd className="font-semibold text-foreground text-sm mt-0.5">{buyerResult.maskedName}</dd>
+                <dd className="font-semibold text-foreground text-sm mt-0.5">{buyerResult.maskedName || buyerResult.name}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Email</dt>
                 <dd className="break-all font-semibold text-foreground mt-0.5">{buyerResult.email}</dd>
-              </div>
-              <div>
-                <dt className="text-muted-foreground">Phone</dt>
-                <dd className="font-mono font-semibold text-foreground mt-0.5">+91 {buyerResult.phone}</dd>
               </div>
             </dl>
           </motion.div>

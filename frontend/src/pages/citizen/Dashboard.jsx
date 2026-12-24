@@ -12,7 +12,6 @@ import {
   UploadCloud,
   AlertCircle,
   User,
-  Phone,
   Mail,
   MapPin,
   RefreshCw,
@@ -439,13 +438,6 @@ export default function CitizenDashboard() {
                             <User className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                             <dt className="text-muted-foreground text-xs w-20 shrink-0">Full Name</dt>
                             <dd className="font-semibold text-foreground truncate">{activeUser.name}</dd>
-                          </div>
-                        )}
-                        {activeUser?.phone && (
-                          <div className="flex items-center gap-2.5">
-                            <Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                            <dt className="text-muted-foreground text-xs w-20 shrink-0">Phone</dt>
-                            <dd className="font-mono text-foreground">{activeUser.phone}</dd>
                           </div>
                         )}
                         {activeUser?.email && (

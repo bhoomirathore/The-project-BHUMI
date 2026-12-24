@@ -107,7 +107,7 @@ export default function BookAppointment() {
     office: 'Huzur Sub-Registrar Office',
     date: '',
     slot: '',
-    contactMobile: user?.phone || '9876543210',
+    contactMobile: '',
     attendeeType: 'SELF',
     repName: '',
     repMobile: '',

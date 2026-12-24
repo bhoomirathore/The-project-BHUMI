@@ -263,12 +263,10 @@ export default function CitizenApplicationDetail() {
               <div className="rounded-xl border bg-muted/30 p-3.5">
                 <span className="mb-1 block text-[0.68rem] font-bold uppercase text-muted-foreground">Transferor (Seller)</span>
                 <strong className="block text-sm text-foreground">{application.sellerName}</strong>
-                <span className="mt-1 block font-mono text-muted-foreground">+91 {application.sellerPhone}</span>
               </div>
               <div className="rounded-xl border bg-muted/30 p-3.5">
                 <span className="mb-1 block text-[0.68rem] font-bold uppercase text-muted-foreground">Transferee (Buyer)</span>
                 <strong className="block text-sm text-foreground">{application.buyerName}</strong>
-                <span className="mt-1 block font-mono text-muted-foreground">+91 {application.buyerPhone}</span>
               </div>
             </CardContent>
           </Card>
