@@ -268,7 +268,7 @@ async function anchorMutation(req, res, next) {
     }
 
     // Validation 2: Payment must be completed
-    if (appointment.status !== "PAID" && !req.body.bypassPaymentCheck) {
+    if (appointment.status !== "PAID") {
       return res.status(400).json({
         status: "error",
         message: `Cannot anchor: Appointment is in '${appointment.status}' status. Payment must be confirmed (PAID) first.`,
