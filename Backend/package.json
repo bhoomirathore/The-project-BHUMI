@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "test": "jest --testPathPattern=__tests__/citizen.routes.test.js --forceExit --detectOpenHandles",
+    "db:push": "prisma generate && prisma db push",
+    "test": "jest --testPathPatterns=__tests__/citizen.routes.test.js --forceExit --detectOpenHandles",
     "test:citizen": "jest --testPathPattern=__tests__/citizen.routes.test.js --forceExit --detectOpenHandles --verbose"
   },
   "keywords": [],
