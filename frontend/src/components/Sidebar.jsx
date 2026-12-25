@@ -59,22 +59,28 @@ function NavItem({ link, collapsed, onNavigate }) {
       to={link.to}
       onClick={onNavigate}
       className={cn(
-        'group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.9rem] font-medium outline-none transition-all duration-200',
-        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar',
+        'group relative flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[0.9rem] font-medium outline-none transition-colors duration-200',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
         isActive
-          ? 'bg-primary text-primary-foreground shadow-sm'
-          : 'text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground dark:text-slate-300 dark:hover:text-white',
+          ? 'text-[#FAF5F0]'
+          : 'text-[#C8B9AD] hover:bg-[rgba(255,228,196,0.06)] hover:text-[#FAF5F0]',
         collapsed && 'justify-center px-0'
       )}
     >
       {isActive && (
         <motion.span
           layoutId="sidebar-active-pill"
-          className="absolute inset-0 rounded-lg bg-primary"
-          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+          className="absolute inset-0 rounded-lg border border-[rgba(229,169,92,0.28)] bg-[rgba(229,169,92,0.14)] shadow-[inset_0_1px_0_0_rgba(255,235,205,0.12)]"
+          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
         />
       )}
-      <Icon className="relative z-10 h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+      <Icon
+        className={cn(
+          'relative z-10 h-[18px] w-[18px] shrink-0 transition-colors duration-200',
+          isActive ? 'text-[#E5A95C]' : 'text-[#C8B9AD] group-hover:text-[#FAF5F0]'
+        )}
+        aria-hidden="true"
+      />
       {!collapsed && <span className="relative z-10 truncate">{link.label}</span>}
     </NavLink>
   );
@@ -112,7 +118,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
   return (
     <div className="flex h-full flex-col bg-transparent text-sidebar-foreground">
       {/* Header */}
-      <div className={cn('flex items-center border-b border-[rgba(229,169,92,0.14)] bg-[rgba(22,17,14,0.32)] p-4', collapsed ? 'justify-center' : 'justify-between')}>
+      <div className={cn('flex items-center border-b border-[rgba(229,169,92,0.12)] bg-[rgba(22,17,14,0.24)] px-5 py-4', collapsed ? 'justify-center px-3' : 'justify-between')}>
         <BrandLogo size="sm" subtitle={collapsed ? undefined : meta.sub} showText={!collapsed} to="/" />
         {!collapsed && (
           <Tooltip>
@@ -138,8 +144,8 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
           <button
             type="button"
             className={cn(
-              'flex w-full items-center gap-3 border-b border-[rgba(229,169,92,0.14)] bg-[rgba(28,22,19,0.28)] p-3 text-left outline-none transition-colors duration-200 hover:bg-[rgba(229,169,92,0.10)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-              collapsed && 'justify-center'
+              'flex w-full items-center gap-3.5 border-b border-[rgba(229,169,92,0.12)] bg-[rgba(28,22,19,0.20)] px-5 py-4 text-left outline-none transition-colors duration-200 hover:bg-[rgba(255,228,196,0.05)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+              collapsed && 'justify-center px-3'
             )}
             aria-label="Account menu"
           >
@@ -180,7 +186,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
       </DropdownMenu>
 
       {/* Search trigger */}
-      <div className={cn('px-3 pt-3', collapsed && 'px-2')}>
+      <div className={cn('px-4 pt-4', collapsed && 'px-2.5')}>
         {collapsed ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -210,13 +216,13 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
 
       {/* Navigation */}
       <ScrollArea className="flex-1">
-        <nav className={cn('flex flex-col gap-4 px-3 py-4', collapsed && 'px-2')} aria-label="Portal navigation">
+        <nav className={cn('flex flex-col gap-5 px-4 py-5', collapsed && 'px-2.5')} aria-label="Portal navigation">
           {sections.map((sec) => (
-            <div key={sec.label} className="flex flex-col gap-1">
+            <div key={sec.label} className="flex flex-col gap-1.5">
               {collapsed ? (
-                <Separator className="my-1 bg-sidebar-border" />
+                <Separator className="my-1 bg-[rgba(229,169,92,0.12)]" />
               ) : (
-                <div className="mb-1 px-3 text-[0.66rem] font-bold uppercase tracking-wider text-sidebar-muted/80">{sec.label}</div>
+                <div className="mb-1 px-3.5 text-[0.66rem] font-semibold uppercase tracking-wider text-[#C8B9AD]/75">{sec.label}</div>
               )}
               {sec.links.map((link) => (
                 <NavItem key={link.to} link={link} collapsed={collapsed} onNavigate={onNavigate} />
@@ -227,7 +233,7 @@ function SidebarBody({ portal: portalProp, collapsed, onToggleCollapse, onNaviga
       </ScrollArea>
 
       {/* Footer */}
-      <div className={cn('flex items-center gap-2 border-t border-sidebar-border p-3', collapsed ? 'flex-col' : 'justify-between')}>
+      <div className={cn('flex items-center gap-2 border-t border-[rgba(229,169,92,0.12)] px-4 py-3.5', collapsed ? 'flex-col' : 'justify-between')}>
         <ThemeToggle className="text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground dark:text-slate-300 dark:hover:text-white" />
         {collapsed ? (
           <>

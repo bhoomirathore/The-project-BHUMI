@@ -12,12 +12,12 @@ const buttonVariants = cva(
         default:
           "glass-btn-primary font-semibold",
         destructive:
-          "bg-destructive text-destructive-foreground border border-[rgba(255,200,196,0.28)] shadow-[inset_0_1px_0_0_rgba(255,230,228,0.28),0_6px_16px_-4px_rgba(0,0,0,0.5)] hover:bg-destructive/90 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(239,111,108,0.35)]",
+          "bg-destructive/90 text-destructive-foreground border border-[rgba(255,200,196,0.22)] shadow-[inset_0_1px_0_0_rgba(255,230,228,0.20),0_4px_12px_-4px_rgba(0,0,0,0.45)] hover:bg-destructive hover:-translate-y-px",
         outline:
           "glass-btn-secondary",
         secondary:
           "glass-btn-secondary",
-        ghost: "text-foreground hover:bg-[rgba(229,169,92,0.12)] hover:text-[#FAF5F0]",
+        ghost: "text-foreground hover:bg-[rgba(255,228,196,0.06)] hover:text-[#FAF5F0]",
         link: "text-primary underline-offset-4 hover:underline hover:text-[#F2C078]",
       },
       size: {

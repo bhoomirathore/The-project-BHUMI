@@ -26,10 +26,9 @@ export default function AppShell({ portal: portalProp = 'citizen', children, cla
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} portal={portal} />
       <motion.main
         initial={false}
-        animate={{ paddingLeft: 0 }}
         style={{ '--sidebar-w': `${collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH}px` }}
         className={cn(
-          'min-w-0 flex-1 overflow-x-hidden p-4 pt-16 transition-[margin] duration-300 ease-out sm:p-6 md:ml-[var(--sidebar-w)] md:p-8 md:pt-8 lg:p-10',
+          'min-w-0 flex-1 overflow-x-hidden px-5 py-6 pt-16 transition-[margin] duration-300 ease-out sm:px-8 sm:py-8 md:ml-[var(--sidebar-w)] md:px-10 md:py-8 md:pt-8 lg:px-12 lg:py-10',
           contentClassName
         )}
       >

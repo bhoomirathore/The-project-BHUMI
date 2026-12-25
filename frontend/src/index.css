@@ -130,6 +130,18 @@
     color: var(--text-placeholder);
   }
 
+  /* Keep browser autofill consistent with dark glass inputs (Safari/Chrome) */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: #faf5f0;
+    caret-color: #faf5f0;
+    -webkit-box-shadow: 0 0 0 1000px #1a1411 inset;
+    box-shadow: 0 0 0 1000px #1a1411 inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
   :focus-visible {
     outline: 2px solid #e5a95c;
     outline-offset: 2px;
@@ -185,39 +197,38 @@
   .glass-surface {
     background: linear-gradient(
       145deg,
-      rgba(38, 30, 26, 0.50) 0%,
-      rgba(28, 22, 19, 0.42) 100%
+      rgba(34, 26, 22, 0.42) 0%,
+      rgba(24, 19, 16, 0.34) 100%
     );
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(255, 228, 196, 0.14);
-    border-top-color: rgba(255, 235, 205, 0.26);
-    border-left-color: rgba(255, 235, 205, 0.20);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    border: 1px solid rgba(255, 228, 196, 0.12);
+    border-top-color: rgba(255, 235, 205, 0.20);
+    border-left-color: rgba(255, 235, 205, 0.15);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.12),
-      0 12px 32px -8px rgba(0, 0, 0, 0.65),
-      0 8px 20px rgba(0, 0, 0, 0.45),
-      0 2px 6px rgba(0, 0, 0, 0.35);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.08),
+      0 10px 26px -10px rgba(0, 0, 0, 0.56),
+      0 4px 12px rgba(0, 0, 0, 0.30);
     transform-style: preserve-3d;
     transition:
-      transform 340ms var(--glass-ease),
-      box-shadow 340ms var(--glass-ease),
-      border-color 300ms var(--glass-ease),
-      background-color 300ms var(--glass-ease);
+      transform 280ms var(--glass-ease),
+      box-shadow 280ms var(--glass-ease),
+      border-color 260ms var(--glass-ease),
+      background-color 260ms var(--glass-ease);
   }
 
   .glass-panel {
     background: linear-gradient(
       180deg,
-      rgba(34, 26, 22, 0.50) 0%,
-      rgba(24, 19, 16, 0.44) 100%
+      rgba(28, 22, 18, 0.44) 0%,
+      rgba(20, 16, 13, 0.38) 100%
     );
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border-color: rgba(255, 228, 196, 0.14);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border-color: rgba(255, 228, 196, 0.12);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.10),
-      0 12px 32px -8px rgba(0, 0, 0, 0.65);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.08),
+      0 10px 28px -10px rgba(0, 0, 0, 0.55);
   }
 
   .glass-modal {
@@ -237,51 +248,47 @@
       0 8px 24px rgba(0, 0, 0, 0.52);
   }
 
-  /* 3D Interactive Elevation for cards & panels ------------------------ */
+  /* Subtle Interactive Elevation for cards & panels -------------------- */
   .glass-card-3d {
     transform-style: preserve-3d;
-    will-change: transform, box-shadow;
     transition:
-      transform 340ms var(--glass-ease),
-      box-shadow 340ms var(--glass-ease),
-      border-color 300ms var(--glass-ease),
-      background 300ms var(--glass-ease);
+      transform 280ms var(--glass-ease),
+      box-shadow 280ms var(--glass-ease),
+      border-color 260ms var(--glass-ease),
+      background 260ms var(--glass-ease);
   }
   .glass-card-3d:hover {
-    transform: translateY(-4px) translateZ(12px) rotateX(1.5deg) rotateY(-1.5deg);
-    border-color: rgba(229, 169, 92, 0.30);
-    border-top-color: rgba(255, 235, 205, 0.38);
+    transform: translateY(-2px);
+    border-color: rgba(229, 169, 92, 0.22);
+    border-top-color: rgba(255, 235, 205, 0.28);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.18),
-      0 22px 44px -12px rgba(0, 0, 0, 0.76),
-      0 10px 24px -6px rgba(0, 0, 0, 0.52),
-      0 0 24px -6px rgba(229, 169, 92, 0.16);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.12),
+      0 14px 30px -12px rgba(0, 0, 0, 0.62),
+      0 6px 14px -6px rgba(0, 0, 0, 0.36);
   }
   .glass-card-3d:active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(0px) scale(0.995);
     transition-duration: 140ms;
   }
 
   /* Interactive card alias used across landing & dashboards */
   .card-interactive {
-    transform-style: preserve-3d;
     transition:
-      transform 340ms var(--glass-ease),
-      box-shadow 340ms var(--glass-ease),
-      border-color 300ms var(--glass-ease),
-      background-color 300ms var(--glass-ease);
+      transform 280ms var(--glass-ease),
+      box-shadow 280ms var(--glass-ease),
+      border-color 260ms var(--glass-ease),
+      background-color 260ms var(--glass-ease);
   }
   .card-interactive:hover {
-    transform: translateY(-4px) translateZ(12px) rotateX(1.5deg) rotateY(-1.5deg);
-    border-color: rgba(229, 169, 92, 0.34);
-    border-top-color: rgba(255, 235, 205, 0.40);
+    transform: translateY(-2px);
+    border-color: rgba(229, 169, 92, 0.24);
+    border-top-color: rgba(255, 235, 205, 0.30);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.20),
-      0 24px 48px -12px rgba(0, 0, 0, 0.78),
-      0 0 22px -6px rgba(229, 169, 92, 0.20);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.13),
+      0 14px 30px -12px rgba(0, 0, 0, 0.64);
   }
   .card-interactive:active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(0px) scale(0.995);
   }
 
   /* Tactile 3D Glass Buttons ------------------------------------------- */
@@ -317,18 +324,18 @@
     pointer-events: none;
   }
   .glass-btn-primary:hover {
-    background: linear-gradient(180deg, #f6c989 0%, #f2c078 65%, #e5a95c 100%);
-    transform: translateY(-2px);
+    background: linear-gradient(180deg, #f1c17f 0%, #eab267 65%, #d99b4f 100%);
+    transform: translateY(-1px);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 250, 238, 0.62),
-      0 12px 26px -6px rgba(0, 0, 0, 0.65),
-      0 0 20px rgba(229, 169, 92, 0.30);
+      inset 0 1px 0 0 rgba(255, 250, 238, 0.50),
+      0 8px 20px -6px rgba(0, 0, 0, 0.58),
+      0 0 12px rgba(229, 169, 92, 0.16);
   }
   .glass-btn-primary:hover::after {
     transform: translateX(130%) skewX(-18deg);
   }
   .glass-btn-primary:active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(0px) scale(0.99);
     box-shadow:
       inset 0 2px 4px rgba(0, 0, 0, 0.25),
       0 2px 6px rgba(0, 0, 0, 0.45);
@@ -337,44 +344,42 @@
   .glass-btn-secondary {
     background: linear-gradient(
       180deg,
-      rgba(48, 38, 32, 0.56) 0%,
-      rgba(30, 23, 19, 0.48) 100%
+      rgba(44, 35, 29, 0.46) 0%,
+      rgba(26, 20, 17, 0.38) 100%
     );
     color: #faf5f0;
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid rgba(255, 228, 196, 0.16);
-    border-top-color: rgba(255, 235, 205, 0.30);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid rgba(255, 228, 196, 0.14);
+    border-top-color: rgba(255, 235, 205, 0.22);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.14),
-      0 6px 16px -4px rgba(0, 0, 0, 0.50),
-      0 2px 4px rgba(0, 0, 0, 0.35);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.10),
+      0 4px 12px -4px rgba(0, 0, 0, 0.44);
     transition:
-      transform 280ms var(--glass-ease),
-      box-shadow 300ms var(--glass-ease),
-      background 280ms var(--glass-ease),
-      border-color 280ms var(--glass-ease),
-      color 280ms var(--glass-ease);
+      transform 260ms var(--glass-ease),
+      box-shadow 260ms var(--glass-ease),
+      background 260ms var(--glass-ease),
+      border-color 260ms var(--glass-ease),
+      color 260ms var(--glass-ease);
   }
   .glass-btn-secondary:hover {
     background: linear-gradient(
       180deg,
-      rgba(62, 48, 40, 0.66) 0%,
-      rgba(38, 30, 25, 0.58) 100%
+      rgba(54, 43, 36, 0.54) 0%,
+      rgba(34, 27, 22, 0.46) 100%
     );
-    border-color: rgba(229, 169, 92, 0.34);
-    border-top-color: rgba(255, 235, 205, 0.42);
-    transform: translateY(-2px);
+    border-color: rgba(229, 169, 92, 0.24);
+    border-top-color: rgba(255, 235, 205, 0.30);
+    transform: translateY(-1px);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 240, 220, 0.20),
-      0 10px 24px -6px rgba(0, 0, 0, 0.62),
-      0 0 16px -6px rgba(229, 169, 92, 0.22);
+      inset 0 1px 0 0 rgba(255, 240, 220, 0.14),
+      0 8px 18px -6px rgba(0, 0, 0, 0.50);
   }
   .glass-btn-secondary:active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(0px) scale(0.99);
     box-shadow:
-      inset 0 2px 5px rgba(0, 0, 0, 0.45),
-      0 2px 4px rgba(0, 0, 0, 0.35);
+      inset 0 2px 5px rgba(0, 0, 0, 0.40),
+      0 2px 4px rgba(0, 0, 0, 0.32);
   }
 
   /* Recessed 3D Glass Inputs ------------------------------------------- */

@@ -170,7 +170,7 @@ export default function GovernmentDisputes() {
       </section>
 
       {/* Filters */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Tabs value={filter} onValueChange={setFilter}>
           <div className="overflow-x-auto pb-1">
             <TabsList>

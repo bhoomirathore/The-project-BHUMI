@@ -322,7 +322,7 @@ export default function CitizenDashboard() {
       />
 
       {/* Collapsible About you section as a single styled Card */}
-      <Card className="mb-8 sm:mb-10 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-card transition-all hover:border-border hover:shadow-md">
+      <Card className="mb-8 sm:mb-10 overflow-hidden rounded-2xl">
         <button
           type="button"
           id="about-you-toggle"
@@ -645,46 +645,46 @@ export default function CitizenDashboard() {
           {/* Hero Card: Book Appointment (2/3 width on lg) */}
           <Link
             to="/citizen/book-appointment"
-            className="group block lg:col-span-2 rounded-2xl bg-primary text-primary-foreground p-6 sm:p-7 shadow-card transition-all hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="glass-surface group block lg:col-span-2 rounded-2xl border-[rgba(229,169,92,0.26)] bg-[linear-gradient(145deg,rgba(229,169,92,0.14)_0%,rgba(28,22,19,0.42)_65%)] text-[#FAF5F0] p-6 sm:p-7 transition-[transform,border-color,box-shadow] duration-300 ease-glass hover:-translate-y-0.5 hover:border-[rgba(229,169,92,0.38)] hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.62)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-foreground/15 text-primary-foreground shadow-sm transition-transform duration-300 group-hover:scale-110">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(229,169,92,0.28)] bg-[rgba(229,169,92,0.14)] text-[#E5A95C]">
                     <CalendarDays className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <Badge variant="outline" className="border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground text-xs font-semibold">
+                  <Badge variant="outline" className="border-[rgba(229,169,92,0.28)] bg-[rgba(229,169,92,0.12)] text-[#F2C078] text-xs font-medium">
                     Primary Service
                   </Badge>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight">Book an appointment</h3>
-                <p className="mt-2 text-sm text-primary-foreground/80 max-w-xl leading-relaxed">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#FAF5F0]">Book an appointment</h3>
+                <p className="mt-2 text-sm text-[#C8B9AD] max-w-xl leading-relaxed">
                   Start a property transfer or visit your Sub-Registrar Office. Pick a purpose, a date and a slot.
                 </p>
 
                 {/* Outline chips */}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-primary-foreground/30 bg-primary-foreground/5 px-2.5 py-1 text-xs font-medium text-primary-foreground">
+                  <span className="rounded-full border border-[rgba(255,228,196,0.14)] bg-[rgba(28,22,19,0.35)] px-2.5 py-1 text-xs font-medium text-[#C8B9AD]">
                     Transfer
                   </span>
-                  <span className="rounded-full border border-primary-foreground/30 bg-primary-foreground/5 px-2.5 py-1 text-xs font-medium text-primary-foreground">
+                  <span className="rounded-full border border-[rgba(255,228,196,0.14)] bg-[rgba(28,22,19,0.35)] px-2.5 py-1 text-xs font-medium text-[#C8B9AD]">
                     Verification
                   </span>
-                  <span className="rounded-full border border-primary-foreground/30 bg-primary-foreground/5 px-2.5 py-1 text-xs font-medium text-primary-foreground">
+                  <span className="rounded-full border border-[rgba(255,228,196,0.14)] bg-[rgba(28,22,19,0.35)] px-2.5 py-1 text-xs font-medium text-[#C8B9AD]">
                     Record query
                   </span>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-primary-foreground/15 pt-4">
+              <div className="mt-6 border-t border-[rgba(229,169,92,0.14)] pt-4">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-background text-foreground px-4 py-2.5 text-xs font-bold shadow transition-transform group-hover:translate-x-0.5">
+                  <span className="glass-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold">
                     Book an appointment
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
 
                   {nextAppt && (
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-primary-foreground/90 font-medium">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8B9AD] font-medium">
                       <span>
                         Next appointment: {String(nextAppt.date).slice(0, 10)}, {nextAppt.slot}, {nextAppt.office}
                       </span>
@@ -705,7 +705,7 @@ export default function CitizenDashboard() {
           {/* Secondary Card: Verify Land (1/3 width on lg) */}
           <Link
             to="/citizen/verify-land"
-            className="group block lg:col-span-1 rounded-2xl border-2 border-primary/30 bg-card p-6 sm:p-7 shadow-card transition-all hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="glass-surface group block lg:col-span-1 rounded-2xl p-6 sm:p-7 transition-[transform,border-color,box-shadow] duration-300 ease-glass hover:-translate-y-0.5 hover:border-[rgba(229,169,92,0.24)] hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.62)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex h-full flex-col justify-between">
               <div>

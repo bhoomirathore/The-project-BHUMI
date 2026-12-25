@@ -200,7 +200,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <div className="flex flex-col gap-6 p-4 md:p-6">
+      <div className="flex flex-col gap-6">
         <PageHeader
           eyebrow="Registrar Portal"
           title={headerTitle}

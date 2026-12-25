@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Calendar, Clock, MapPin, AlertCircle, FileCheck, Info } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -102,8 +103,8 @@ export default function VisitStep({
     onChangeVisitDetails({ office: o });
   };
 
-  const handleDateChange = (e) => {
-    onChangeVisitDetails({ date: e.target.value, slot: '' });
+  const handleDateChange = (dateStr) => {
+    onChangeVisitDetails({ date: dateStr, slot: '' });
   };
 
   const handleSlotSelect = (s) => {
@@ -144,10 +145,10 @@ export default function VisitStep({
               className={cn(
                 'flex items-center justify-between rounded-xl border p-3.5 text-left text-sm transition-all min-h-[44px]',
                 isFull
-                  ? 'cursor-not-allowed bg-muted/40 opacity-60'
+                  ? 'cursor-not-allowed border-[rgba(255,228,196,0.08)] bg-[rgba(28,22,19,0.28)] opacity-55'
                   : isSelected
-                  ? 'border-primary bg-primary text-primary-foreground shadow-sm'
-                  : 'border-border/80 bg-card hover:border-primary/50'
+                  ? 'border-[rgba(229,169,92,0.42)] bg-[rgba(229,169,92,0.16)] text-[#FAF5F0] shadow-[inset_0_1px_0_0_rgba(255,235,205,0.14)]'
+                  : 'border-[rgba(255,228,196,0.12)] bg-[rgba(28,22,19,0.34)] text-[#FAF5F0] hover:border-[rgba(229,169,92,0.24)] hover:bg-[rgba(38,30,26,0.42)]'
               )}
             >
               <span className="flex items-center gap-2 font-mono font-bold">
@@ -239,16 +240,17 @@ export default function VisitStep({
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="visit-date">Appointment Date *</Label>
-        <Input
+        <DatePicker
           id="visit-date"
-          type="date"
           min={minDate}
           max={maxDate}
+          disableSundays
           value={visitDetails.date}
           onChange={handleDateChange}
-          aria-invalid={!!dateError}
-          aria-describedby={dateError ? 'date-error' : 'date-hint'}
-          className={cn('w-full sm:w-1/2', dateError && 'border-destructive focus-visible:ring-destructive')}
+          invalid={!!dateError}
+          ariaDescribedBy={dateError ? 'date-error' : 'date-hint'}
+          placeholder="Choose appointment date"
+          className="w-full sm:w-1/2"
         />
         {dateError ? (
           <p id="date-error" role="alert" className="text-xs text-destructive font-semibold">
