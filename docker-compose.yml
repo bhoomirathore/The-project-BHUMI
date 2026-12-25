@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bhumi-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bhumi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bhumi}
+      POSTGRES_DB: ${POSTGRES_DB:-bhumi_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - bhumi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bhumi} -d ${POSTGRES_DB:-bhumi_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: bhumi-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./Backend/.env
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-bhumi}:${POSTGRES_PASSWORD:-bhumi}@postgres:5432/${POSTGRES_DB:-bhumi_db}
+      CLIENT_URL: http://localhost:5173
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:3000/api
+        VITE_USE_MOCK: "false"
+    container_name: bhumi-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  bhumi_pgdata:
